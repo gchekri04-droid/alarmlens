@@ -1,5 +1,7 @@
 # AlarmLens
 
+[![tests](https://github.com/gchekri04-droid/alarmlens/actions/workflows/tests.yml/badge.svg)](https://github.com/gchekri04-droid/alarmlens/actions/workflows/tests.yml)
+
 **Find the alarms that are overloading your operators.** AlarmLens reads a SCADA alarm-log
 export (CSV), measures it against ISA-18.2 / EEMUA 191 style alarm-management benchmarks,
 and produces a one-page HTML report with the bad actors, chattering alarms, flood episodes,
