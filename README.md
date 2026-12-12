@@ -28,6 +28,8 @@ Drag-and-drop uses the small `tkinterdnd2` add-on. If it can't be installed, the
 Command line:
 ```
 python -m alarmlens my_alarm_log.csv --open
+python -m alarmlens my_alarm_log.csv --excel --pdf
+python -m alarmlens watch "D:\Alarm exports"
 python -m alarmlens log.csv --col-time "Raise Time" --col-tag "Source" --priority-map "1=High,2=Medium,3=Low"
 ```
 
@@ -79,6 +81,24 @@ python -m alarmlens compare sample/alarm_log_sample.csv sample/alarm_log_sample_
 ```
 
 ![Before / after report](docs/compare.png)
+
+## Excel and PDF reports
+Every analysis in the window also saves the report as an **Excel workbook** (one sheet per table: KPIs,
+bad actors, chattering, stale, floods, consequential alarms, operator response, alarms per 10 minutes)
+and a **PDF** you can print or send. Click **Show files** to open the folder. From the command line:
+```
+python -m alarmlens my_alarm_log.csv --excel --pdf
+```
+
+## Watch a folder
+Point AlarmLens at the folder your SCADA exports are saved to and it analyzes each new CSV by itself.
+In the window click **Watch a folder…**; from the command line:
+```
+python -m alarmlens watch "D:\Alarm exports"
+```
+Files already in the folder are left alone. A new file is read only once it has stopped growing, so a
+half-written export is never analyzed. HTML, Excel and PDF reports go into an `AlarmLens reports`
+folder inside the watched folder.
 
 ## AI summary (optional, free, offline)
 If [Ollama](https://ollama.com) is running with `llama3.2`, AlarmLens asks it for a short

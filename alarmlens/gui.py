@@ -17,6 +17,8 @@ from .load import load_alarm_log
 from .metrics import analyze
 from .report import render
 from .compare import compare, render_compare, summary_lines, tag_changes
+from .export import to_excel, to_pdf
+from .watch import FolderWatcher, analyze_file
 
 try:
     from tkinterdnd2 import DND_FILES, TkinterDnD
@@ -29,6 +31,7 @@ SAMPLE = os.path.join(HERE, "sample", "alarm_log_sample.csv")
 BG, PANEL, LINE, FG, MUTED, ACCENT = hud.BG, hud.PANEL, hud.LINE, hud.TEXT, hud.MUTED, hud.CYAN
 STATUS_COLOR = {"ok": hud.OK, "warn": hud.WARN, "bad": hud.ERR}
 STATUS_TEXT = {"ok": "OK", "warn": "Watch", "bad": "Action"}
+WATCH_EVERY_MS = 5000  # how often a watched folder is checked
 
 
 class AlarmLensApp:
@@ -38,8 +41,11 @@ class AlarmLensApp:
         self.report_path = None
         self.q = queue.Queue()
         self._reveal_job = None
+        self.watcher = None       # FolderWatcher while "Watch a folder" is on
+        self.watch_todo = []      # new CSVs found, analyzed one at a time
+        self.watch_busy = False
         root.title("AlarmLens")
-        root.geometry("860x700")
+        root.geometry("1000x700")
         root.minsize(580, 560)
         root.configure(bg=BG)
         hud.fade_in(root)
@@ -105,6 +111,11 @@ class AlarmLensApp:
         self.open_btn = hud.GlowButton(btns, "Open full report  ↗", self._open, font=(self.f_body, 10))
         self.open_btn.pack(side="left")
         self.open_btn.set_enabled(False)
+        self.files_btn = hud.GlowButton(btns, "Show files", self._show_files, font=(self.f_body, 10))
+        self.files_btn.pack(side="left", padx=8)
+        self.files_btn.set_enabled(False)
+        self.watch_btn = hud.GlowButton(btns, "Watch a folder…", self._toggle_watch, font=(self.f_body, 10))
+        self.watch_btn.pack(side="left")
 
         self.status = tk.Label(self.root, text="CHOOSE A FILE TO START", bg=BG, fg=MUTED, font=(self.f_mono, 9), anchor="w")
         self.status.pack(fill="x", padx=20)
@@ -254,7 +265,15 @@ class AlarmLensApp:
             out = os.path.splitext(path)[0] + "_report.html"
             with open(out, "w", encoding="utf-8") as fh:
                 fh.write(render(a, recs, ai_text, note, os.path.basename(path), sample))
-            self.q.put(("done", (a, recs, out)))
+            problems = []
+            stem = os.path.splitext(out)[0]
+            for fn, extra in ((to_excel, ()), (to_pdf, (sample, ai_text))):
+                ext = ".xlsx" if fn is to_excel else ".pdf"
+                try:
+                    fn(a, recs, stem + ext, os.path.basename(path), *extra)
+                except Exception as e:  # e.g. the old file is still open in Excel
+                    problems.append(f"{os.path.basename(stem + ext)} not saved: {e}")
+            self.q.put(("done", (a, recs, out, problems)))
         except Exception as e:  # show any problem in the window rather than crashing
             self.q.put(("error", str(e)))
 
@@ -271,6 +290,11 @@ class AlarmLensApp:
                     self._show([(payload, "bad")])
                 elif kind == "compared":
                     self._show_compare(*payload)
+                elif kind == "watched":
+                    self._show_watched(*payload)
+                elif kind == "watch_error":
+                    self.watch_busy = False
+                    self._show([(payload, "bad")])
                 else:
                     self._show_result(*payload)
         except queue.Empty:
@@ -302,13 +326,15 @@ class AlarmLensApp:
             self._reveal_job = self.root.after(22 if text.endswith("\n") else 0, step, i + 1)
         step()
 
-    def _show_result(self, a, recs, out):
+    def _show_result(self, a, recs, out, problems=(), heading=None, where="next to the CSV"):
         self.report_path = out
         self.open_btn.set_enabled(True)
+        self.files_btn.set_enabled(True)
         self.core.set_state("ok")
+        saved = "HTML, Excel and PDF" if not problems else "HTML (see the note below)"
         self._status(f"Done · {a.total_activations:,} activations · "
-                     f"{a.start:%d %b} to {a.end:%d %b %Y} · report saved next to the CSV", STATUS_COLOR["ok"])
-        parts = [("ALARM KPIs\n", "h")]
+                     f"{a.start:%d %b} to {a.end:%d %b %Y} · {saved} saved {where}", STATUS_COLOR["ok"])
+        parts = ([(heading + "\n\n", "h")] if heading else []) + [("ALARM KPIs\n", "h")]
         for k in a.kpis:
             parts += [(f"  {STATUS_TEXT[k.status]:<7}", k.status), (f"{k.name:<24}{k.display:>9}\n", None)]
         r = a.response
@@ -319,8 +345,76 @@ class AlarmLensApp:
         parts.append(("\nTOP ACTIONS\n", "h"))
         for i, rec in enumerate(recs[:4], 1):
             parts.append((f"  {i}. {rec}\n", None))
-        parts.append(("\nOpen the full report for charts and tables.", "m"))
+        for prob in problems:
+            parts.append(("\n" + prob + "\n", "warn"))
+        parts.append(("\nOpen the full report for charts and tables, or Show files for the Excel and PDF.", "m"))
         self._show(parts, animate=True)
+
+    # ---------- watch a folder ----------
+    def _toggle_watch(self):
+        if self.watcher:
+            self.watcher = None
+            self.watch_todo.clear()
+            self.watch_btn.configure(text="Watch a folder…")
+            self._status("Stopped watching.")
+            return
+        folder = filedialog.askdirectory(title="Watch which folder for new alarm-log CSV files?")
+        if not folder:
+            return
+        self.watcher = FolderWatcher(folder)
+        self.watch_btn.configure(text="Stop watching")
+        self._status(f"Watching {folder} · new CSV files are analyzed automatically", ACCENT)
+        self._show([("WATCHING A FOLDER\n", "h"),
+                    (f"  {folder}\n\n", None),
+                    ("  Save or copy a new alarm-log CSV into this folder and AlarmLens analyzes it\n"
+                     "  as soon as it has finished saving. Files already there are left alone.\n"
+                     "  Reports (HTML, Excel, PDF) go into its 'AlarmLens reports' folder.\n", "m")])
+        self.root.after(WATCH_EVERY_MS, self._watch_tick)
+
+    def _watch_tick(self):
+        if not self.watcher:
+            return
+        self.watch_todo += [p for p in self.watcher.check() if p not in self.watch_todo]
+        if self.watch_todo and not self.watch_busy:
+            path = self.watch_todo.pop(0)
+            self.watch_busy = True
+            try:
+                flood = int(self.flood.get())
+            except ValueError:
+                flood = 10
+            self._status(f"New file: {os.path.basename(path)} · analyzing…", ACCENT)
+            self.core.set_state("think")
+            threading.Thread(target=self._work_watch, args=(path, flood), daemon=True).start()
+        self.root.after(WATCH_EVERY_MS, self._watch_tick)
+
+    def _work_watch(self, path, flood):
+        try:
+            a, recs, written, problems = analyze_file(path, flood)
+            self.q.put(("watched", (path, a, recs, written, problems)))
+        except Exception as e:
+            self.q.put(("watch_error", f"{os.path.basename(path)}: couldn't analyze ({e})"))
+
+    def _show_watched(self, path, a, recs, written, problems):
+        self.watch_busy = False
+        bad = sum(k.status == "bad" for k in a.kpis)
+        self._show_result(a, recs, written[0], problems,
+                          heading=f"NEW FILE · {os.path.basename(path)} · {bad} KPI(s) need action",
+                          where="in 'AlarmLens reports'")
+        self.root.bell()
+        try:  # bring the window forward so a new result is noticed
+            self.root.deiconify()
+            self.root.lift()
+        except tk.TclError:
+            pass
+
+    def _show_files(self):
+        if not self.report_path:
+            return
+        folder = os.path.dirname(os.path.abspath(self.report_path))
+        if hasattr(os, "startfile"):
+            os.startfile(folder)  # Windows: open the folder in File Explorer
+        else:
+            webbrowser.open("file://" + folder)
 
     def _open(self):
         if self.report_path:

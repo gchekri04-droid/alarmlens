@@ -7,9 +7,14 @@ if not exist ".venv\Scripts\python.exe" (
   ".venv\Scripts\python.exe" -m pip install -q -r requirements.txt
   ".venv\Scripts\python.exe" -m pip install -q tkinterdnd2 || echo Drag-and-drop add-on not installed - use the Choose button instead.
 )
+REM add any libraries a newer AlarmLens needs (Excel and PDF export) to an existing install
+".venv\Scripts\python.exe" -c "import openpyxl, reportlab" 2>nul || (
+  echo Adding Excel and PDF export...
+  ".venv\Scripts\python.exe" -m pip install -q -r requirements.txt
+)
 if "%~1"=="" (
   start "" ".venv\Scripts\pythonw.exe" -m alarmlens.gui
   exit /b
 )
-".venv\Scripts\python.exe" -m alarmlens "%~1" --open -o "%~dpn1_report.html"
+".venv\Scripts\python.exe" -m alarmlens "%~1" --open --excel --pdf -o "%~dpn1_report.html"
 pause
