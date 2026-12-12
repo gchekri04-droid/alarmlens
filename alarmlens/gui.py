@@ -16,6 +16,7 @@ from .ai import ai_summary, rule_recommendations
 from .load import load_alarm_log
 from .metrics import analyze
 from .report import render
+from .compare import compare, render_compare, summary_lines, tag_changes
 
 try:
     from tkinterdnd2 import DND_FILES, TkinterDnD
@@ -38,7 +39,7 @@ class AlarmLensApp:
         self.q = queue.Queue()
         self._reveal_job = None
         root.title("AlarmLens")
-        root.geometry("760x700")
+        root.geometry("860x700")
         root.minsize(580, 560)
         root.configure(bg=BG)
         hud.fade_in(root)
@@ -99,6 +100,8 @@ class AlarmLensApp:
         self.go = hud.GlowButton(btns, "Analyze", self._analyze, font=(self.f_body, 10, "bold"), primary=True)
         self.go.pack(side="left")
         hud.GlowButton(btns, "Try sample data", self._sample, font=(self.f_body, 10)).pack(side="left", padx=8)
+        self.cmp_btn = hud.GlowButton(btns, "Compare before / after", self._compare, font=(self.f_body, 10))
+        self.cmp_btn.pack(side="left", padx=(0, 8))
         self.open_btn = hud.GlowButton(btns, "Open full report  ↗", self._open, font=(self.f_body, 10))
         self.open_btn.pack(side="left")
         self.open_btn.set_enabled(False)
@@ -167,6 +170,65 @@ class AlarmLensApp:
         self._set_file(SAMPLE)
         self._analyze(sample=True)
 
+    # ---------- before / after comparison ----------
+    def _compare(self):
+        before = self.path
+        if not before:
+            before = filedialog.askopenfilename(title="Choose the BEFORE alarm-log CSV",
+                                                filetypes=[("CSV files", "*.csv"), ("All files", "*.*")])
+            if not before:
+                return
+        after = filedialog.askopenfilename(title="Choose the AFTER alarm-log CSV (to compare with "
+                                           + os.path.basename(before) + ")",
+                                           filetypes=[("CSV files", "*.csv"), ("All files", "*.*")])
+        if not after:
+            return
+        try:
+            flood = int(self.flood.get())
+        except ValueError:
+            flood = 10
+        self.go.set_enabled(False)
+        self.cmp_btn.set_enabled(False)
+        self.open_btn.set_enabled(False)
+        self._status("Comparing…", ACCENT)
+        self.core.set_state("think")
+        self._bar_start()
+        sample = os.path.abspath(before) == os.path.abspath(SAMPLE)
+        threading.Thread(target=self._work_compare, args=(before, after, flood, sample), daemon=True).start()
+
+    def _work_compare(self, before_path, after_path, flood, sample):
+        try:
+            before, after = load_alarm_log(before_path), load_alarm_log(after_path)
+            ab, aa = analyze(before, flood_threshold=flood), analyze(after, flood_threshold=flood)
+            rows = compare(ab, aa)
+            reduced, increased, gone, new = tag_changes(before, after, ab, aa)
+            out = os.path.splitext(after_path)[0] + "_compare.html"
+            with open(out, "w", encoding="utf-8") as fh:
+                fh.write(render_compare(ab, aa, rows, reduced, increased, gone, new,
+                                        os.path.basename(before_path), os.path.basename(after_path), sample))
+            self.q.put(("compared", (rows, reduced, out)))
+        except Exception as e:
+            self.q.put(("error", str(e)))
+
+    def _show_compare(self, rows, reduced, out):
+        self.report_path = out
+        self.open_btn.set_enabled(True)
+        self.core.set_state("ok")
+        better = sum(r["improved"] for r in rows)
+        self._status(f"Done · {better} of {len(rows)} KPIs improved · report saved next to the AFTER file",
+                     STATUS_COLOR["ok"])
+        parts = [("BEFORE → AFTER\n", "h")]
+        for r in rows:
+            tag = None if r["same"] else ("ok" if r["improved"] else "bad")
+            mark = "  =      " if r["same"] else ("  BETTER " if r["improved"] else "  WORSE  ")
+            parts += [(mark, tag), (f"{r['kpi']:<24}{r['before']:>8} → {r['after']}\n", None)]
+        if not reduced.empty:
+            parts.append(("\nBIGGEST REDUCTIONS (per day)\n", "h"))
+            for _, t in reduced.head(5).iterrows():
+                parts.append((f"  {t['tag']:<26}{t['before_per_day']:>7} → {t['after_per_day']}\n", None))
+        parts.append(("\nOpen the full report for every tag that changed.", "m"))
+        self._show(parts, animate=True)
+
     # ---------- analysis (runs in a worker thread) ----------
     def _analyze(self, sample=False):
         if not self.path:
@@ -201,11 +263,14 @@ class AlarmLensApp:
             while True:
                 kind, payload = self.q.get_nowait()
                 self.go.set_enabled(True)
+                self.cmp_btn.set_enabled(True)
                 self._bar_stop()
                 if kind == "error":
                     self.core.set_state("offline")
                     self._status("Couldn't analyze that file.", STATUS_COLOR["bad"])
                     self._show([(payload, "bad")])
+                elif kind == "compared":
+                    self._show_compare(*payload)
                 else:
                     self._show_result(*payload)
         except queue.Empty:

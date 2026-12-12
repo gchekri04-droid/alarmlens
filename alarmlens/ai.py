@@ -25,6 +25,13 @@ def rule_recommendations(a):
         recs.append(f"Investigate the {len(a.floods)} flood episode(s). The largest started "
                     f"{f['start']:%d %b %H:%M} with {int(f['alarms'])} alarms. Consider "
                     "state-based suppression or first-out logic for that upset.")
+    cq = getattr(a, "consequential", None)
+    if cq is not None and not cq.empty:
+        top = cq.iloc[0]
+        recs.append(f"Review consequential alarms: {top['follower']} followed {top['leader']} "
+                    f"{top['confidence_pct']:.0f}% of the time (median {top['median_delay_s']:.0f} s later). "
+                    "If the second alarm needs no extra operator action, suppress it while the first is "
+                    "active or group them, so the operator sees the root cause first.")
     if not a.stale.empty:
         recs.append(f"Review {len(a.stale)} stale alarm(s), active more than "
                     f"{a.settings['stale_hours']}h. Either the condition needs fixing or the alarm "

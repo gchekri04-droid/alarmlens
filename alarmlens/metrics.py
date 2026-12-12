@@ -32,6 +32,7 @@ class Analysis:
     priority_mix: pd.Series
     floods: pd.DataFrame
     response: dict = field(default_factory=dict)
+    consequential: pd.DataFrame = field(default_factory=pd.DataFrame)
     settings: dict = field(default_factory=dict)
 
 
@@ -88,6 +89,46 @@ def find_floods(per_10min, threshold=10):
     df = pd.DataFrame(episodes, columns=["start", "windows", "alarms", "peak"])
     df["minutes"] = df["windows"] * 10
     return df
+
+
+def find_consequential(active, window_s=60, min_count=5, min_confidence=0.6, max_pairs=10):
+    """Alarm pairs where tag B usually activates within `window_s` seconds after tag A.
+
+    For each leader A, `confidence` is the share of A's activations followed by B. Pairs that
+    pass both `min_count` and `min_confidence` are candidates for state-based suppression,
+    grouping or first-out logic, because B is often just a consequence of A.
+    Each follower is counted at most once per leader activation.
+    """
+    cols = ["leader", "follower", "times", "leader_activations", "confidence_pct", "median_delay_s"]
+    if active.empty:
+        return pd.DataFrame(columns=cols)
+    ev = active.sort_values("time", kind="stable")
+    t = ev["time"].to_numpy()
+    tags = ev["tag"].to_numpy()
+    span = np.timedelta64(int(window_s * 1000), "ms")
+    ends = np.searchsorted(t, t + span, side="right")
+    hits, delays = {}, {}
+    for i in range(len(t)):
+        seen = set()
+        for j in range(i + 1, ends[i]):
+            b = tags[j]
+            if b == tags[i] or b in seen:
+                continue
+            seen.add(b)
+            key = (tags[i], b)
+            hits[key] = hits.get(key, 0) + 1
+            delays.setdefault(key, []).append((t[j] - t[i]) / np.timedelta64(1, "s"))
+    n_act = ev["tag"].value_counts()
+    rows = []
+    for (a, b), c in hits.items():
+        conf = c / n_act[a]
+        if c >= min_count and conf >= min_confidence:
+            rows.append({"leader": a, "follower": b, "times": c, "leader_activations": int(n_act[a]),
+                         "confidence_pct": round(conf * 100, 1),
+                         "median_delay_s": round(float(np.median(delays[(a, b)])), 1)})
+    df = pd.DataFrame(rows, columns=cols)
+    return (df.sort_values(["confidence_pct", "times"], ascending=False, kind="stable")
+            .head(max_pairs).reset_index(drop=True))
 
 
 def operator_response(df):
@@ -178,6 +219,7 @@ def analyze(df, flood_threshold=10, chatter_count=3, chatter_window_s=60, stale_
     ]
     return Analysis(start, end, n, kpis, per_10, top10, chattering, stale, mix, floods,
                     response=operator_response(df),
+                    consequential=find_consequential(active),
                     settings={"distinct_tags": int(active["tag"].nunique()),
                               "flood_threshold": flood_threshold, "chatter_count": chatter_count,
                               "chatter_window_s": chatter_window_s, "stale_hours": stale_hours})

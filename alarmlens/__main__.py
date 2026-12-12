@@ -1,4 +1,7 @@
-"""Command line:  python -m alarmlens ALARM_LOG.csv [-o report.html] [--no-ai]"""
+"""Command line:
+    python -m alarmlens ALARM_LOG.csv [-o report.html] [--no-ai]
+    python -m alarmlens compare BEFORE.csv AFTER.csv [-o compare.html]
+"""
 import argparse
 import os
 import sys
@@ -12,7 +15,45 @@ from .report import render
 ICON = {"ok": "OK  ", "warn": "WARN", "bad": "BAD "}
 
 
+def compare_main(argv):
+    from .compare import compare, render_compare, summary_lines, tag_changes
+
+    p = argparse.ArgumentParser(prog="alarmlens compare",
+                                description="Compare two alarm logs (before and after a change).")
+    p.add_argument("before", help="alarm log before the change (CSV)")
+    p.add_argument("after", help="alarm log after the change (CSV)")
+    p.add_argument("-o", "--output", default="alarmlens_compare.html", help="HTML report path")
+    p.add_argument("--open", action="store_true", help="open the report in your browser")
+    p.add_argument("--sample", action="store_true", help="label the report as sample data")
+    p.add_argument("--flood-threshold", type=int, default=10)
+    p.add_argument("--priority-map", help='e.g. "1=High,2=Medium,3=Low"')
+    args = p.parse_args(argv)
+    pmap = parse_priority_map(args.priority_map)
+    try:
+        before, after = load_alarm_log(args.before, None, pmap), load_alarm_log(args.after, None, pmap)
+        ab = analyze(before, flood_threshold=args.flood_threshold)
+        aa = analyze(after, flood_threshold=args.flood_threshold)
+    except (ValueError, FileNotFoundError) as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return 1
+    rows = compare(ab, aa)
+    print("\nAlarmLens · before / after\n")
+    for line in summary_lines(rows):
+        print("  " + line)
+    reduced, increased, gone, new = tag_changes(before, after, ab, aa)
+    with open(args.output, "w", encoding="utf-8") as f:
+        f.write(render_compare(ab, aa, rows, reduced, increased, gone, new,
+                               os.path.basename(args.before), os.path.basename(args.after), args.sample))
+    print(f"\nReport written: {os.path.abspath(args.output)}")
+    if args.open:
+        webbrowser.open("file://" + os.path.abspath(args.output))
+    return 0
+
+
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == "compare":
+        return compare_main(argv[1:])
     p = argparse.ArgumentParser(prog="alarmlens", description="Analyze a SCADA alarm log CSV.")
     p.add_argument("csv", help="alarm log export (CSV)")
     p.add_argument("-o", "--output", default="alarmlens_report.html", help="HTML report path")

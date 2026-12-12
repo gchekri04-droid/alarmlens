@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlarmLens Before / After</title>
+<style>
+:root{--bg:#f3f7f4;--card:#fff;--line:#d9e0ea;--fg:#14202e;--mu:#5b6b80;--ac:#0f7a4f;--ok:#1a7f4b;--bad:#c2362b;--warnb:#fdf0dc;--warn:#a86400;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#04110c;--card:#0a1f17;--line:#1d3a2d;--fg:#e3e9f1;--mu:#9db3a6;--ac:#3ddc97;--ok:#4cc985;--bad:#f07468;--warnb:#3a2a10;--warn:#f0b04e;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:28px 18px 48px;display:grid;gap:24px}
+h1{margin:0;font-size:1.7rem}h2{margin:0 0 12px;font-size:1.1rem}.meta{color:var(--mu);font-size:.9rem;margin:4px 0 0}
+.lead{font-size:1.15rem;font-weight:600;margin:10px 0 0}
+.sample{background:var(--warnb);color:var(--warn);padding:8px 12px;border-radius:8px;margin:10px 0 0;font-size:.9rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--mu);border-radius:8px;padding:12px 14px;display:grid;gap:2px}
+.kpi.ok{border-left-color:var(--ok)}.kpi.bad{border-left-color:var(--bad)}
+.kn{font-size:.82rem;color:var(--mu)}.kpi b{font-size:1.3rem;font-variant-numeric:tabular-nums}.kpi i{color:var(--mu);font-style:normal}
+.ch{font-weight:700;font-size:.9rem}.ok .ch{color:var(--ok)}.bad .ch{color:var(--bad)}.same .ch{color:var(--mu)}
+.tg{font-size:.75rem;color:var(--mu)}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}th{color:var(--mu);font-weight:600}td{font-variant-numeric:tabular-nums}
+.none{color:var(--mu);margin:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.two{grid-template-columns:1fr}}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}
+footer{color:var(--mu);font-size:.8rem}
+</style></head><body><div class="w">
+<header><h1>AlarmLens · Before / After</h1>
+<p class="meta">Before: alarm_log_sample.csv · 02 Nov 2026 → 09 Nov 2026 · 1,556 activations</p>
+<p class="meta">After: alarm_log_sample_after.csv · 02 Nov 2026 → 09 Nov 2026 · 816 activations</p>
+<p class="lead">7 of 8 KPIs improved, 1 got worse. Alarm load 222 → 116 per day.</p><p class="sample">Sample data: two fictional logs for the same fictional filling line. Not from any real plant.</p></header>
+<div class="kpis"><div class="kpi ok"><span class="kn">Alarms per day</span><b>222 <i>→</i> 116</b><span class="ch">−48%</span><span class="tg">Watch → Within benchmark</span></div><div class="kpi ok"><span class="kn">Average per 10 min</span><b>1.54 <i>→</i> 0.81</b><span class="ch">−48%</span><span class="tg">Watch → Within benchmark</span></div><div class="kpi ok"><span class="kn">Time in flood</span><b>0.2% <i>→</i> 0.0%</b><span class="ch">−100%</span><span class="tg">Within benchmark → Within benchmark</span></div><div class="kpi ok"><span class="kn">Peak in 10 min</span><b>61 <i>→</i> 7</b><span class="ch">−89%</span><span class="tg">Action needed → Within benchmark</span></div><div class="kpi ok"><span class="kn">Top-10 share of load</span><b>88.6% <i>→</i> 80.8%</b><span class="ch">−9%</span><span class="tg">Action needed → Action needed</span></div><div class="kpi ok"><span class="kn">Chattering alarms</span><b>6 <i>→</i> 0</b><span class="ch">−100%</span><span class="tg">Action needed → Within benchmark</span></div><div class="kpi ok"><span class="kn">Stale alarms</span><b>1 <i>→</i> 0</b><span class="ch">−100%</span><span class="tg">Within benchmark → Within benchmark</span></div><div class="kpi bad"><span class="kn">High-priority share</span><b>11.1% <i>→</i> 19.4%</b><span class="ch">+75%</span><span class="tg">Watch → Action needed</span></div></div>
+<section><h2>Biggest reductions (activations per day)</h2><div class="tw"><table><thead><tr><th>Tag</th><th>Before / day</th><th>After / day</th><th>Change</th></tr></thead><tbody><tr><td>CONV3_ACCUM_FULL</td><td>38.0</td><td>6.9</td><td>-31.1</td></tr><tr><td>FIL3_STOPPER_BOWL_LOW</td><td>36.6</td><td>13.6</td><td>-23.0</td></tr><tr><td>INS3_REJECT_BIN_FULL</td><td>31.8</td><td>11.9</td><td>-20.0</td></tr><tr><td>CAP3_TORQUE_DEV</td><td>25.3</td><td>7.0</td><td>-18.3</td></tr><tr><td>TUN1_BELT_SPEED_DEV</td><td>18.7</td><td>11.4</td><td>-7.3</td></tr><tr><td>INS3_CAMERA_FAULT</td><td>5.7</td><td>3.9</td><td>-1.9</td></tr><tr><td>FIL3_NEEDLE_BLOCK</td><td>6.1</td><td>4.7</td><td>-1.4</td></tr><tr><td>CDA_HDR_PRESS_LO</td><td>6.0</td><td>4.9</td><td>-1.1</td></tr><tr><td>FIL3_CHECKWEIGH_REJ</td><td>17.0</td><td>15.9</td><td>-1.1</td></tr><tr><td>WFI_LOOP_TEMP_LO</td><td>3.9</td><td>3.4</td><td>-0.4</td></tr></tbody></table></div></section>
+<section><h2>Got worse (activations per day)</h2><div class="tw"><table><thead><tr><th>Tag</th><th>Before / day</th><th>After / day</th><th>Change</th></tr></thead><tbody><tr><td>N2_SUPPLY_PRESS_LO</td><td>3.3</td><td>4.1</td><td>+0.9</td></tr></tbody></table></div></section>
+<div class="two">
+<section><h2>Stopped alarming</h2><span class="chip">RAB3_DOOR_BYPASS</span></section>
+<section><h2>New since before</h2><p class="none">None.</p></section>
+</div>
+<footer>Rates are per day so logs of different lengths compare fairly. A lower alarm count is only an improvement if no
+alarm the operator needs was removed: check every change against your alarm philosophy and change control. Generated by AlarmLens.</footer>
+</div></body></html>

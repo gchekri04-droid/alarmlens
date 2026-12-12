@@ -105,3 +105,47 @@ def test_no_acks_is_handled():
     a = analyze(load_alarm_log(csv(["2026-01-01 00:00:00,T1,m,Low,Came In"])))
     assert a.response["has_acks"] is False
     assert "can't be measured" in render(a, [])
+
+
+def _events(pairs, start="2026-01-01 00:00:00"):
+    t0 = pd.Timestamp(start)
+    return [f"{t0 + pd.Timedelta(seconds=s)},{tag},m,Low,Active" for s, tag in pairs]
+
+
+def test_consequential_pair_found():
+    rows = []
+    for k in range(6):  # A then B 10 s later, six times, an hour apart
+        rows += [(k * 3600, "A"), (k * 3600 + 10, "B")]
+    rows += [(30000, "C")]
+    a = analyze(load_alarm_log(csv(_events(rows))))
+    cq = a.consequential
+    assert list(cq[["leader", "follower"]].iloc[0]) == ["A", "B"]
+    assert cq.iloc[0]["confidence_pct"] == 100.0 and cq.iloc[0]["median_delay_s"] == 10.0
+    assert "consequential" in " ".join(rule_recommendations(a)).lower()
+    assert "Consequential alarms" in render(a, rule_recommendations(a))
+
+
+def test_consequential_needs_enough_evidence():
+    rows = [(0, "A"), (5, "B"), (4000, "A"), (8000, "A")]  # once out of three: not a pattern
+    assert analyze(load_alarm_log(csv(_events(rows)))).consequential.empty
+
+
+def test_compare_before_after():
+    from alarmlens.compare import compare, render_compare, tag_changes
+    before = load_alarm_log(csv(_events([(i * 20, "NOISY") for i in range(50)] + [(5000, "KEEP")])))
+    after = load_alarm_log(csv(_events([(0, "KEEP"), (1000, "NEW")])))
+    ab, aa = analyze(before), analyze(after)
+    rows = compare(ab, aa)
+    per_day = next(r for r in rows if r["kpi"] == "Alarms per day")
+    assert per_day["improved"] and per_day["change_pct"] < 0
+    reduced, increased, gone, new = tag_changes(before, after, ab, aa)
+    assert "NOISY" in gone and "NEW" in new and reduced.iloc[0]["tag"] == "NOISY"
+    html = render_compare(ab, aa, rows, reduced, increased, gone, new)
+    assert "Before / After" in html and "NOISY" in html
+
+
+def test_compare_cli(tmp_path):
+    from alarmlens.__main__ import main
+    out = tmp_path / "c.html"
+    assert main(["compare", "sample/alarm_log_sample.csv", "sample/alarm_log_sample_after.csv", "-o", str(out)]) == 0
+    assert out.read_text(encoding="utf-8").count("kpi ") >= 8
