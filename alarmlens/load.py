@@ -26,11 +26,14 @@ ACK_WORDS = {"ack", "acked", "acknowledged", "acknowledge"}
 def to_times(values):
     """Parse timestamps. Times with a time zone (e.g. 2026-11-02T00:07:50Z or +01:00) are converted
     to UTC and the zone is dropped, so they can be compared; returns (times, had_time_zone)."""
-    t = pd.to_datetime(values, errors="coerce")
+    try:
+        t = pd.to_datetime(values, errors="coerce")
+    except ValueError:  # several different UTC offsets in one file (newer pandas refuses to mix them)
+        t = None
+    if t is None or t.dtype == object:  # older pandas returns mixed offsets unparsed
+        return pd.to_datetime(values, errors="coerce", utc=True).dt.tz_localize(None), True
     if isinstance(t.dtype, pd.DatetimeTZDtype):
         return t.dt.tz_convert("UTC").dt.tz_localize(None), True
-    if t.dtype == object:  # several different UTC offsets in one file
-        return pd.to_datetime(values, errors="coerce", utc=True).dt.tz_localize(None), True
     return t, False
 
 

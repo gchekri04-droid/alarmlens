@@ -79,8 +79,10 @@ def test_timestamps_with_a_time_zone():
     # PI Web API and many exports write ISO times with a zone, e.g. 2026-01-01T00:00:00Z
     df = load_alarm_log(f("Tag,Timestamp,Value\n"
                           "P1,2026-01-01T00:00:00Z,ALARM\nP1,2026-01-01T00:00:02Z,NORMAL\n"
-                          "P1,2026-01-01T01:00:00+01:00,ALARM\n"))  # a different offset in the same file
-    assert df.attrs["times_utc"] and str(df["time"].iloc[-1]) == "2026-01-01 00:00:00"
+                          "P1,2026-01-01T01:00:00+01:00,ALARM\n"))  # same moment as the first row, other offset
+    assert df.attrs["times_utc"]
+    assert [(str(t), st) for t, st in zip(df["time"], df["state"])] == [
+        ("2026-01-01 00:00:00", "ACTIVE"), ("2026-01-01 00:00:02", "CLEARED")]  # the repeat adds nothing
     scada = load_alarm_log(f("Timestamp,Tag,State\n2026-01-01T09:00:00-05:00,T1,Active\n"
                              "2026-01-01T09:00:03-05:00,T1,Cleared\n"))
     a = analyze(scada)
