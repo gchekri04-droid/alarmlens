@@ -22,6 +22,8 @@ Two shapes are understood:
 """
 import pandas as pd
 
+from .load import to_times
+
 ALARM_VALUES = {"alarm", "active", "in alarm", "hi", "hihi", "hi hi", "lo", "lolo", "lo lo", "high", "low",
                 "high high", "low low", "trip", "tripped", "fault", "1", "1.0", "true"}
 NORMAL_VALUES = {"normal", "ok", "inactive", "clear", "cleared", "rtn", "return to normal", "no alarm",
@@ -87,7 +89,7 @@ def from_values(raw, alarm_values=None, normal_values=None, wide=False):
         area = raw[cols["area"]] if cols["area"] is not None else None
         if area is not None:
             long["area"] = area.fillna("(no area)").astype(str).str.strip()
-    long["time"] = pd.to_datetime(long["time"], errors="coerce")
+    long["time"], utc = to_times(long["time"])
     long = long.dropna(subset=["time", "value"])
     long["tag"] = long["tag"].astype(str).str.strip()
     v = long["value"].astype(str).str.strip().str.lower()
@@ -104,6 +106,7 @@ def from_values(raw, alarm_values=None, normal_values=None, wide=False):
     if "area" in changes:
         rows["area"] = changes["area"]
     rows = rows.sort_values("time", kind="stable").reset_index(drop=True)
+    rows.attrs["pi_times_utc"] = utc
     rows.attrs["pi_skipped"] = int(skipped.sum())
     rows.attrs["pi_skipped_values"] = skipped_values
     return rows
@@ -121,8 +124,8 @@ def from_events(raw):
         tag = name
     pri = (raw[c["severity"]].astype(str).str.strip().str.lower().map(SEVERITY).fillna("Unmapped")
            if c["severity"] is not None else pd.Series("Unmapped", index=raw.index))
-    start = pd.to_datetime(raw[c["start"]], errors="coerce")
-    end = pd.to_datetime(raw[c["end"]], errors="coerce")
+    start, utc1 = to_times(raw[c["start"]])
+    end, utc2 = to_times(raw[c["end"]])
     # some tools write a far-future end time for events that are still open
     end = end.where(end.isna() | (end.dt.year < 9000))
     base = pd.DataFrame({"tag": tag, "message": name, "priority": pri})
@@ -135,6 +138,7 @@ def from_events(raw):
     cols = ["time", "tag", "message", "priority", "state"] + (["area"] if "area" in rows else [])
     rows = rows[cols]
     rows.attrs["pi_open_events"] = int(end.isna().sum())
+    rows.attrs["pi_times_utc"] = utc1 or utc2
     return rows
 
 

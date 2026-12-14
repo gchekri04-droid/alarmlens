@@ -61,6 +61,8 @@ python -m alarmlens pi_export.csv --alarm-values "ALARM,HI,LO,1" --normal-values
 - With point values, an alarm that comes in again before it has cleared can't be seen (the value just
   stays "in alarm"), so counts can be lower than the SCADA alarm journal. Event Frames don't have this limit.
 - Point values have no acknowledgements, so operator response is only measured from SCADA logs.
+- Times with a time zone (for example `2026-11-02T00:07:50Z`, as PI Web API writes them) are shown in
+  UTC, and the report says so. This applies to SCADA logs too.
 - This import was built from the general shape of PI data as publicly documented, and tested only on
   fictional files (`sample/make_pi_samples.py`). Sites set PI up differently: compare a few alarms
   with the PI data before relying on the numbers, and please open an issue if your export looks different.

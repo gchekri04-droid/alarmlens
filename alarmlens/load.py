@@ -23,6 +23,17 @@ CLEARED_WORDS = {"cleared", "clear", "went out", "gone", "outgoing", "out", "nor
 ACK_WORDS = {"ack", "acked", "acknowledged", "acknowledge"}
 
 
+def to_times(values):
+    """Parse timestamps. Times with a time zone (e.g. 2026-11-02T00:07:50Z or +01:00) are converted
+    to UTC and the zone is dropped, so they can be compared; returns (times, had_time_zone)."""
+    t = pd.to_datetime(values, errors="coerce")
+    if isinstance(t.dtype, pd.DatetimeTZDtype):
+        return t.dt.tz_convert("UTC").dt.tz_localize(None), True
+    if t.dtype == object:  # several different UTC offsets in one file
+        return pd.to_datetime(values, errors="coerce", utc=True).dt.tz_localize(None), True
+    return t, False
+
+
 def _find(columns, wanted):
     lower = {c.strip().lower(): c for c in columns}
     for alias in ALIASES[wanted]:
@@ -90,6 +101,8 @@ def load_alarm_log(path_or_buffer, column_map=None, priority_map=None, fmt="auto
                 raise ValueError("No alarm changes found in this PI export. Check which values mean "
                                  "'in alarm' and 'normal' (--alarm-values / --normal-values).")
             df.attrs["dropped_rows"] = 0
+            if df.attrs.get("pi_times_utc"):
+                df.attrs["times_utc"] = True
             return df
     for field, name in column_map.items():
         if name and name not in raw.columns:
@@ -104,8 +117,9 @@ def load_alarm_log(path_or_buffer, column_map=None, priority_map=None, fmt="auto
                 f"Tell AlarmLens which one to use, e.g. --col-{field} \"Column Name\".")
         cols[field] = src
 
+    times, utc = to_times(raw[cols["time"]])
     df = pd.DataFrame({
-        "time": pd.to_datetime(raw[cols["time"]], errors="coerce"),
+        "time": times,
         "tag": raw[cols["tag"]].astype(str).str.strip(),
         "message": raw[cols["message"]].astype(str) if cols["message"] else "",
         "priority": (raw[cols["priority"]].map(lambda v: normalize_priority(v, priority_map))
@@ -117,4 +131,6 @@ def load_alarm_log(path_or_buffer, column_map=None, priority_map=None, fmt="auto
     bad = df["time"].isna().sum()
     df = df.dropna(subset=["time"]).sort_values("time", kind="stable").reset_index(drop=True)
     df.attrs["dropped_rows"] = int(bad)
+    if utc:
+        df.attrs["times_utc"] = True
     return df

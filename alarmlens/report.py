@@ -92,6 +92,9 @@ def render(a, recommendations, ai_text=None, ai_note=None, source_name="alarm lo
     if a.settings.get("source_format"):
         banner += (f'<p class="sample">Read as {_e(a.settings["source_format"])}. The PI import is new and not yet '
                    'checked against a real PI export, so compare a few alarms with the PI data before relying on it.</p>')
+    if a.settings.get("times_utc"):
+        banner += ('<p class="sample">The file\'s times included a time zone, so all times here are shown '
+                   'in UTC, not plant local time.</p>')
     floods = a.floods.copy()
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

@@ -2,6 +2,7 @@
 import io
 import os
 
+import pandas as pd
 import pytest
 
 from alarmlens.__main__ import main
@@ -72,3 +73,15 @@ def test_cli_format_option(tmp_path, capsys):
     out = str(tmp_path / "r.html")
     assert main([os.path.join(S, "pi_events_sample.csv"), "-o", out, "--no-ai", "--format", "pi-events"]) == 0
     assert "PI Event Frames" in capsys.readouterr().out
+
+
+def test_timestamps_with_a_time_zone():
+    # PI Web API and many exports write ISO times with a zone, e.g. 2026-01-01T00:00:00Z
+    df = load_alarm_log(f("Tag,Timestamp,Value\n"
+                          "P1,2026-01-01T00:00:00Z,ALARM\nP1,2026-01-01T00:00:02Z,NORMAL\n"
+                          "P1,2026-01-01T01:00:00+01:00,ALARM\n"))  # a different offset in the same file
+    assert df.attrs["times_utc"] and str(df["time"].iloc[-1]) == "2026-01-01 00:00:00"
+    scada = load_alarm_log(f("Timestamp,Tag,State\n2026-01-01T09:00:00-05:00,T1,Active\n"
+                             "2026-01-01T09:00:03-05:00,T1,Cleared\n"))
+    a = analyze(scada)
+    assert a.settings["times_utc"] and a.start == pd.Timestamp("2026-01-01 14:00:00")
