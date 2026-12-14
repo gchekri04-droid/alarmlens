@@ -29,8 +29,28 @@ def _common(p):
     p.add_argument("--fleeting-seconds", type=float, default=5,
                    help="an alarm that clears within this many seconds counts as fleeting (default 5)")
     p.add_argument("--priority-map", help='e.g. "1=High,2=Medium,3=Low"')
+    p.add_argument("--format", default="auto", choices=["auto", "scada", "pi-values", "pi-events"],
+                   help="what kind of export this is (default: detect it)")
+    p.add_argument("--alarm-values", help='PI: values that mean "in alarm", e.g. "ALARM,HI,1"')
+    p.add_argument("--normal-values", help='PI: values that mean "normal", e.g. "NORMAL,0"')
     for f in FIELDS:
         p.add_argument(f"--col-{f}", help=f"name of the {f} column, if not auto-detected")
+
+
+def _load(path, args):
+    split = lambda t: [x for x in (t or "").split(",") if x.strip()] or None  # noqa: E731
+    df = load_alarm_log(path, _colmap(args), parse_priority_map(args.priority_map), args.format,
+                        split(args.alarm_values), split(args.normal_values))
+    fmt = df.attrs.get("source_format")
+    if fmt:
+        note = f"Read as {fmt} (PI import, not yet checked against a real PI export)."
+        if df.attrs.get("pi_skipped"):
+            seen = ", ".join(f"{k} x{v}" for k, v in df.attrs.get("pi_skipped_values", {}).items())
+            note += f"\n  Skipped {df.attrs['pi_skipped']:,} values that are neither alarm nor normal: {seen}"
+        if df.attrs.get("pi_open_events"):
+            note += f"\n  {df.attrs['pi_open_events']} event(s) have no end time, so they count as still active."
+        print(note)
+    return df
 
 
 def _colmap(args):
@@ -58,7 +78,7 @@ def split_main(argv):
     args = p.parse_args(argv)
     out = args.output or os.path.splitext(args.csv)[0] + " by area"
     try:
-        df = load_alarm_log(args.csv, _colmap(args), parse_priority_map(args.priority_map))
+        df = _load(args.csv, args)
         index, results, problems = write_split(df, out, os.path.basename(args.csv), args.sample, args.excel,
                                                args.pdf, args.worksheet, **_analyze_kw(args))
     except (ValueError, FileNotFoundError) as e:
@@ -139,7 +159,7 @@ def main(argv=None):
     args = p.parse_args(argv)
 
     try:
-        df = load_alarm_log(args.csv, _colmap(args), parse_priority_map(args.priority_map))
+        df = _load(args.csv, args)
         a = analyze(df, **_analyze_kw(args))
     except (ValueError, FileNotFoundError) as e:
         print(f"Error: {e}", file=sys.stderr)

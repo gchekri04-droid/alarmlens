@@ -89,6 +89,9 @@ def render(a, recommendations, ai_text=None, ai_note=None, source_name="alarm lo
         ai = f'<p class="none">{_e(ai_note or "AI summary not requested.")}</p>'
     banner = ('<p class="sample">Sample data: a fictional filling line generated for demonstration. '
               'Not from any real plant.</p>') if sample else ""
+    if a.settings.get("source_format"):
+        banner += (f'<p class="sample">Read as {_e(a.settings["source_format"])}. The PI import is new and not yet '
+                   'checked against a real PI export, so compare a few alarms with the PI data before relying on it.</p>')
     floods = a.floods.copy()
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

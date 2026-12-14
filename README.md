@@ -42,6 +42,29 @@ Common column names are detected automatically, and you can override any of them
 State words such as `Came In / Raised / Active`, `Went Out / Cleared`, and `Acknowledged` are understood.
 Export formats differ between SCADA products and versions, so check your export's column names.
 
+## PI System exports (new, not yet checked against a real export)
+AlarmLens can also read alarm history exported from a PI System historian (AVEVA, formerly OSIsoft).
+It detects the shape by itself, or you can say which one with `--format pi-values` / `--format pi-events`.
+
+| Shape | Columns | How it becomes alarms |
+|---|---|---|
+| PI point values | `Tag, Timestamp, Value`, or a time column with one column per PI point | normal → alarm is an activation, alarm → normal is a clear |
+| Event Frames | `Name, Start Time, End Time` (+ optional `Primary Element, Template, Severity`) | start is the activation, end is the clear; no end time means still active |
+
+```
+python -m alarmlens pi_export.csv --alarm-values "ALARM,HI,LO,1" --normal-values "NORMAL,0"
+```
+
+- Values such as `ALARM / NORMAL`, `HI / LO / HIHI`, `TRIP` and `1 / 0` are understood. Values that are
+  neither (for example PI system states like `I/O Timeout`) are skipped and counted.
+  Use `--alarm-values` and `--normal-values` to match your site's state words.
+- With point values, an alarm that comes in again before it has cleared can't be seen (the value just
+  stays "in alarm"), so counts can be lower than the SCADA alarm journal. Event Frames don't have this limit.
+- Point values have no acknowledgements, so operator response is only measured from SCADA logs.
+- This import was built from the general shape of PI data as publicly documented, and tested only on
+  fictional files (`sample/make_pi_samples.py`). Sites set PI up differently: compare a few alarms
+  with the PI data before relying on the numbers, and please open an issue if your export looks different.
+
 ## What it measures
 | KPI | Benchmark used (approximate) |
 |---|---|

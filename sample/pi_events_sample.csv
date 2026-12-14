@@ -1,0 +1,1557 @@
+Name,Start Time,End Time,Primary Element,Template,Severity
+Filler 3 stopper bowl level low 2026-11-02 00:07:50,2026-11-02 00:07:50,2026-11-02 00:17:11,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-02 00:09:47,2026-11-02 00:09:47,2026-11-02 00:13:45,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-02 00:16:39,2026-11-02 00:16:39,2026-11-02 00:25:06,FIL3,STOPPER_BOWL_LOW,Information
+RABS 3 differential pressure low 2026-11-02 00:18:41,2026-11-02 00:18:41,2026-11-02 00:44:07,RAB3,DP_LOW,Critical
+RABS 3 glove integrity test failed 2026-11-02 00:26:46,2026-11-02 00:26:46,2026-11-02 00:43:05,RAB3,GLOVE_INTEGRITY,Critical
+Conveyor 3 accumulation table full 2026-11-02 00:33:36,2026-11-02 00:33:36,2026-11-02 01:00:30,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-02 00:46:13,2026-11-02 00:46:13,2026-11-02 00:56:42,CAP3,TORQUE_DEV,Information
+Clean dry air header pressure low 2026-11-02 00:47:31,2026-11-02 00:47:31,2026-11-02 00:52:00,CDA,HDR_PRESS_LO,Minor
+Filler 3 stopper bowl level low 2026-11-02 00:48:16,2026-11-02 00:48:16,2026-11-02 01:03:01,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-02 00:50:37,2026-11-02 00:50:37,2026-11-02 01:09:52,FIL3,STOPPER_BOWL_LOW,Information
+WFI loop return temperature low 2026-11-02 00:51:39,2026-11-02 00:51:39,2026-11-02 01:11:29,WFI,LOOP_TEMP_LO,Minor
+Capper 3 torque deviation 2026-11-02 00:54:19,2026-11-02 00:54:19,2026-11-02 01:15:01,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-02 00:55:58,2026-11-02 00:55:58,2026-11-02 01:09:55,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-02 00:58:35,2026-11-02 00:58:35,2026-11-02 01:23:21,FIL3,STOPPER_BOWL_LOW,Information
+Depyro tunnel belt speed deviation 2026-11-02 01:02:16,2026-11-02 01:02:16,2026-11-02 01:08:49,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 filling needle blocked 2026-11-02 01:05:49,2026-11-02 01:05:49,2026-11-02 01:30:46,FIL3,NEEDLE_BLOCK,Critical
+Capper 3 torque deviation 2026-11-02 01:27:03,2026-11-02 01:27:03,2026-11-02 01:46:16,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-02 01:37:06,2026-11-02 01:37:06,2026-11-02 01:47:18,FIL3,STOPPER_BOWL_LOW,Information
+Depyro tunnel hot-zone temperature low 2026-11-02 01:57:31,2026-11-02 01:57:31,2026-11-02 02:13:04,TUN1,HOT_ZONE_TEMP_LO,Critical
+Depyro tunnel belt speed deviation 2026-11-02 01:57:56,2026-11-02 01:57:56,2026-11-02 02:19:58,TUN1,BELT_SPEED_DEV,Minor
+Capper 3 torque deviation 2026-11-02 02:12:10,2026-11-02 02:12:10,2026-11-02 02:36:32,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-02 02:15:11,2026-11-02 02:15:11,2026-11-02 02:24:00,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-02 02:28:27,2026-11-02 02:28:27,2026-11-02 02:38:35,CONV3,ACCUM_FULL,Information
+WFI loop return temperature low 2026-11-02 02:28:58,2026-11-02 02:28:58,2026-11-02 02:37:13,WFI,LOOP_TEMP_LO,Minor
+Inspection 3 camera 2 fault 2026-11-02 02:37:10,2026-11-02 02:37:10,2026-11-02 02:43:02,INS3,CAMERA_FAULT,Minor
+Filler 3 check-weigh reject rate high 2026-11-02 02:39:32,2026-11-02 02:39:32,2026-11-02 02:49:30,FIL3,CHECKWEIGH_REJ,Minor
+Depyro tunnel belt speed deviation 2026-11-02 02:50:06,2026-11-02 02:50:06,2026-11-02 03:03:27,TUN1,BELT_SPEED_DEV,Minor
+Inspection 3 reject bin full 2026-11-02 02:51:26,2026-11-02 02:51:26,2026-11-02 02:51:29,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-02 02:51:34,2026-11-02 02:51:34,2026-11-02 02:51:37,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-02 02:51:36,2026-11-02 02:51:36,2026-11-02 02:51:39,INS3,REJECT_BIN_FULL,Information
+Nitrogen supply pressure low 2026-11-02 02:52:01,2026-11-02 02:52:01,2026-11-02 03:09:51,N2,SUPPLY_PRESS_LO,Minor
+Filler 3 stopper bowl level low 2026-11-02 02:52:45,2026-11-02 02:52:45,2026-11-02 02:58:58,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-02 03:00:20,2026-11-02 03:00:20,2026-11-02 03:21:41,CONV3,ACCUM_FULL,Information
+Inspection 3 reject bin full 2026-11-02 03:00:51,2026-11-02 03:00:51,2026-11-02 03:19:54,INS3,REJECT_BIN_FULL,Information
+RABS 3 glove integrity test failed 2026-11-02 03:03:04,2026-11-02 03:03:04,2026-11-02 03:27:17,RAB3,GLOVE_INTEGRITY,Critical
+Capper 3 torque deviation 2026-11-02 03:12:53,2026-11-02 03:12:53,2026-11-02 03:26:17,CAP3,TORQUE_DEV,Information
+Capper 3 torque deviation 2026-11-02 03:15:16,2026-11-02 03:15:16,2026-11-02 03:39:30,CAP3,TORQUE_DEV,Information
+Depyro tunnel belt speed deviation 2026-11-02 03:19:40,2026-11-02 03:19:40,2026-11-02 03:37:45,TUN1,BELT_SPEED_DEV,Minor
+Vial washer final rinse conductivity high 2026-11-02 03:30:42,2026-11-02 03:30:42,2026-11-02 03:53:02,WSH2,FINAL_RINSE_COND,Minor
+Capper 3 torque deviation 2026-11-02 03:33:26,2026-11-02 03:33:26,2026-11-02 03:39:39,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-02 03:37:02,2026-11-02 03:37:02,2026-11-02 03:38:03,FIL3,STOPPER_BOWL_LOW,Information
+Vial washer final rinse conductivity high 2026-11-02 03:44:03,2026-11-02 03:44:03,2026-11-02 03:57:26,WSH2,FINAL_RINSE_COND,Minor
+Conveyor 3 accumulation table full 2026-11-02 04:00:17,2026-11-02 04:00:17,2026-11-02 04:04:40,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-02 04:00:45,2026-11-02 04:00:45,2026-11-02 04:09:27,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-02 04:10:52,2026-11-02 04:10:52,2026-11-02 04:38:00,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-02 04:11:54,2026-11-02 04:11:54,2026-11-02 04:21:56,CAP3,TORQUE_DEV,Information
+Capper 3 torque deviation 2026-11-02 04:17:40,2026-11-02 04:17:40,2026-11-02 04:37:04,CAP3,TORQUE_DEV,Information
+Capper 3 torque deviation 2026-11-02 04:28:30,2026-11-02 04:28:30,2026-11-02 04:43:07,CAP3,TORQUE_DEV,Information
+Capper 3 torque deviation 2026-11-02 05:09:30,2026-11-02 05:09:30,2026-11-02 05:18:08,CAP3,TORQUE_DEV,Information
+Filler 3 check-weigh reject rate high 2026-11-02 05:14:07,2026-11-02 05:14:07,2026-11-02 05:26:39,FIL3,CHECKWEIGH_REJ,Minor
+RABS 3 glove integrity test failed 2026-11-02 05:14:17,2026-11-02 05:14:17,2026-11-02 05:15:31,RAB3,GLOVE_INTEGRITY,Critical
+Capper 3 torque deviation 2026-11-02 05:14:50,2026-11-02 05:14:50,2026-11-02 05:28:09,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-02 05:32:59,2026-11-02 05:32:59,2026-11-02 05:51:31,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-02 05:35:04,2026-11-02 05:35:04,2026-11-02 05:54:28,CAP3,TORQUE_DEV,Information
+Purified water TOC high 2026-11-02 05:36:10,2026-11-02 05:36:10,2026-11-02 05:45:27,PW,TOC_HIGH,Minor
+Conveyor 3 accumulation table full 2026-11-02 05:47:59,2026-11-02 05:47:59,2026-11-02 05:52:12,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-02 05:48:46,2026-11-02 05:48:46,2026-11-02 06:03:47,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-02 05:53:36,2026-11-02 05:53:36,2026-11-02 05:56:40,CONV3,ACCUM_FULL,Information
+Inspection 3 reject bin full 2026-11-02 05:57:34,2026-11-02 05:57:34,2026-11-02 06:07:03,INS3,REJECT_BIN_FULL,Information
+RABS 3 glove integrity test failed 2026-11-02 05:59:12,2026-11-02 05:59:12,2026-11-02 06:14:36,RAB3,GLOVE_INTEGRITY,Critical
+Depyro tunnel belt speed deviation 2026-11-02 06:00:46,2026-11-02 06:00:46,2026-11-02 06:16:53,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-02 06:13:27,2026-11-02 06:13:27,2026-11-02 06:16:10,CONV3,ACCUM_FULL,Information
+RABS 3 glove integrity test failed 2026-11-02 06:21:35,2026-11-02 06:21:35,2026-11-02 06:25:46,RAB3,GLOVE_INTEGRITY,Critical
+Conveyor 3 accumulation table full 2026-11-02 06:41:39,2026-11-02 06:41:39,2026-11-02 06:56:31,CONV3,ACCUM_FULL,Information
+Filler 3 filling needle blocked 2026-11-02 06:46:45,2026-11-02 06:46:45,2026-11-02 06:49:45,FIL3,NEEDLE_BLOCK,Critical
+Filler 3 stopper bowl level low 2026-11-02 06:48:08,2026-11-02 06:48:08,2026-11-02 06:58:11,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-02 07:08:13,2026-11-02 07:08:13,2026-11-02 07:23:39,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-02 07:17:24,2026-11-02 07:17:24,2026-11-02 07:23:41,CONV3,ACCUM_FULL,Information
+Filler 3 filling needle blocked 2026-11-02 07:19:01,2026-11-02 07:19:01,2026-11-02 07:39:47,FIL3,NEEDLE_BLOCK,Critical
+Filler 3 stopper bowl level low 2026-11-02 07:29:15,2026-11-02 07:29:15,2026-11-02 07:32:12,FIL3,STOPPER_BOWL_LOW,Information
+Depyro tunnel belt speed deviation 2026-11-02 07:29:39,2026-11-02 07:29:39,2026-11-02 07:36:01,TUN1,BELT_SPEED_DEV,Minor
+Vial washer final rinse conductivity high 2026-11-02 07:30:06,2026-11-02 07:30:06,2026-11-02 07:33:26,WSH2,FINAL_RINSE_COND,Minor
+Capper 3 torque deviation 2026-11-02 07:37:03,2026-11-02 07:37:03,2026-11-02 07:51:49,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-02 07:38:02,2026-11-02 07:38:02,2026-11-02 07:58:47,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-02 07:44:59,2026-11-02 07:44:59,2026-11-02 08:08:25,CAP3,TORQUE_DEV,Information
+Vial washer final rinse conductivity high 2026-11-02 07:51:43,2026-11-02 07:51:43,2026-11-02 07:59:41,WSH2,FINAL_RINSE_COND,Minor
+Filler 3 check-weigh reject rate high 2026-11-02 08:00:15,2026-11-02 08:00:15,2026-11-02 08:14:45,FIL3,CHECKWEIGH_REJ,Minor
+Capper 3 torque deviation 2026-11-02 08:01:19,2026-11-02 08:01:19,2026-11-02 08:13:06,CAP3,TORQUE_DEV,Information
+Purified water TOC high 2026-11-02 08:21:40,2026-11-02 08:21:40,2026-11-02 08:38:18,PW,TOC_HIGH,Minor
+RABS 3 differential pressure low 2026-11-02 08:29:08,2026-11-02 08:29:08,2026-11-02 08:32:38,RAB3,DP_LOW,Critical
+Vial washer final rinse conductivity high 2026-11-02 08:35:04,2026-11-02 08:35:04,2026-11-02 08:47:58,WSH2,FINAL_RINSE_COND,Minor
+Conveyor 3 accumulation table full 2026-11-02 08:51:26,2026-11-02 08:51:26,2026-11-02 09:02:09,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-02 08:52:45,2026-11-02 08:52:45,2026-11-02 09:14:37,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-02 09:24:30,2026-11-02 09:24:30,2026-11-02 09:25:46,CONV3,ACCUM_FULL,Information
+RABS 3 glove integrity test failed 2026-11-02 09:32:58,2026-11-02 09:32:58,2026-11-02 09:38:33,RAB3,GLOVE_INTEGRITY,Critical
+Conveyor 3 accumulation table full 2026-11-02 09:35:20,2026-11-02 09:35:20,2026-11-02 09:45:37,CONV3,ACCUM_FULL,Information
+Filler 3 filling needle blocked 2026-11-02 09:37:53,2026-11-02 09:37:53,2026-11-02 09:45:49,FIL3,NEEDLE_BLOCK,Critical
+Conveyor 3 accumulation table full 2026-11-02 09:46:50,2026-11-02 09:46:50,2026-11-02 09:57:55,CONV3,ACCUM_FULL,Information
+WFI loop return temperature low 2026-11-02 09:49:03,2026-11-02 09:49:03,2026-11-02 09:53:12,WFI,LOOP_TEMP_LO,Minor
+Conveyor 3 accumulation table full 2026-11-02 09:56:48,2026-11-02 09:56:48,2026-11-02 10:04:30,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-02 09:59:55,2026-11-02 09:59:55,2026-11-02 10:06:25,FIL3,STOPPER_BOWL_LOW,Information
+RABS 3 glove integrity test failed 2026-11-02 10:10:19,2026-11-02 10:10:19,2026-11-02 10:30:27,RAB3,GLOVE_INTEGRITY,Critical
+Filler 3 stopper bowl level low 2026-11-02 10:10:23,2026-11-02 10:10:23,2026-11-02 10:30:00,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-02 10:10:40,2026-11-02 10:10:40,2026-11-02 10:26:20,INS3,REJECT_BIN_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-02 10:11:43,2026-11-02 10:11:43,2026-11-02 10:24:55,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 check-weigh reject rate high 2026-11-02 10:13:32,2026-11-02 10:13:32,2026-11-02 10:26:36,FIL3,CHECKWEIGH_REJ,Minor
+Depyro tunnel hot-zone temperature low 2026-11-02 10:18:48,2026-11-02 10:18:48,2026-11-02 10:25:38,TUN1,HOT_ZONE_TEMP_LO,Critical
+Depyro tunnel belt speed deviation 2026-11-02 10:19:13,2026-11-02 10:19:13,2026-11-02 10:38:40,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-02 10:25:11,2026-11-02 10:25:11,2026-11-02 10:47:22,CONV3,ACCUM_FULL,Information
+WFI loop return temperature low 2026-11-02 10:35:50,2026-11-02 10:35:50,2026-11-02 10:42:22,WFI,LOOP_TEMP_LO,Minor
+Conveyor 3 accumulation table full 2026-11-02 11:04:35,2026-11-02 11:04:35,2026-11-02 11:06:25,CONV3,ACCUM_FULL,Information
+WFI loop return temperature low 2026-11-02 11:06:06,2026-11-02 11:06:06,2026-11-02 11:34:28,WFI,LOOP_TEMP_LO,Minor
+Conveyor 3 accumulation table full 2026-11-02 11:14:38,2026-11-02 11:14:38,2026-11-02 11:24:44,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-02 11:15:58,2026-11-02 11:15:58,2026-11-02 11:18:17,CAP3,TORQUE_DEV,Information
+Inspection 3 reject bin full 2026-11-02 11:27:55,2026-11-02 11:27:55,2026-11-02 11:27:58,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-02 11:28:04,2026-11-02 11:28:04,2026-11-02 11:28:07,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-02 11:28:05,2026-11-02 11:28:05,2026-11-02 11:28:08,INS3,REJECT_BIN_FULL,Information
+Filler 3 filling needle blocked 2026-11-02 11:31:01,2026-11-02 11:31:01,2026-11-02 11:43:57,FIL3,NEEDLE_BLOCK,Critical
+Conveyor 3 accumulation table full 2026-11-02 11:33:49,2026-11-02 11:33:49,2026-11-02 11:42:25,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-02 11:34:00,2026-11-02 11:34:00,2026-11-02 11:44:30,FIL3,STOPPER_BOWL_LOW,Information
+Clean dry air header pressure low 2026-11-02 11:49:22,2026-11-02 11:49:22,2026-11-02 12:02:21,CDA,HDR_PRESS_LO,Minor
+Inspection 3 camera 2 fault 2026-11-02 11:57:15,2026-11-02 11:57:15,2026-11-02 12:09:33,INS3,CAMERA_FAULT,Minor
+Filler 3 stopper bowl level low 2026-11-02 12:18:48,2026-11-02 12:18:48,2026-11-02 12:25:53,FIL3,STOPPER_BOWL_LOW,Information
+Nitrogen supply pressure low 2026-11-02 12:25:29,2026-11-02 12:25:29,2026-11-02 12:30:11,N2,SUPPLY_PRESS_LO,Minor
+Inspection 3 reject bin full 2026-11-02 12:32:28,2026-11-02 12:32:28,2026-11-02 12:48:21,INS3,REJECT_BIN_FULL,Information
+Vial washer final rinse conductivity high 2026-11-02 12:39:38,2026-11-02 12:39:38,2026-11-02 13:00:18,WSH2,FINAL_RINSE_COND,Minor
+Filler 3 stopper bowl level low 2026-11-02 12:41:16,2026-11-02 12:41:16,2026-11-02 12:42:19,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-02 12:46:54,2026-11-02 12:46:54,2026-11-02 13:00:19,CONV3,ACCUM_FULL,Information
+Purified water TOC high 2026-11-02 12:51:15,2026-11-02 12:51:15,2026-11-02 13:13:31,PW,TOC_HIGH,Minor
+Conveyor 3 accumulation table full 2026-11-02 12:54:09,2026-11-02 12:54:09,2026-11-02 13:12:27,CONV3,ACCUM_FULL,Information
+Depyro tunnel hot-zone temperature low 2026-11-02 12:56:52,2026-11-02 12:56:52,2026-11-02 13:09:12,TUN1,HOT_ZONE_TEMP_LO,Critical
+Inspection 3 camera 2 fault 2026-11-02 12:56:59,2026-11-02 12:56:59,2026-11-02 13:21:46,INS3,CAMERA_FAULT,Minor
+Depyro tunnel belt speed deviation 2026-11-02 12:57:15,2026-11-02 12:57:15,2026-11-02 13:24:02,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-02 12:59:41,2026-11-02 12:59:41,2026-11-02 13:23:22,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-02 13:21:22,2026-11-02 13:21:22,2026-11-02 13:43:22,CAP3,TORQUE_DEV,Information
+Inspection 3 camera 2 fault 2026-11-02 13:27:51,2026-11-02 13:27:51,2026-11-02 13:39:13,INS3,CAMERA_FAULT,Minor
+Depyro tunnel belt speed deviation 2026-11-02 13:30:27,2026-11-02 13:30:27,2026-11-02 13:47:19,TUN1,BELT_SPEED_DEV,Minor
+Capper 3 torque deviation 2026-11-02 13:34:56,2026-11-02 13:34:56,2026-11-02 13:52:05,CAP3,TORQUE_DEV,Information
+Clean dry air header pressure low 2026-11-02 13:47:05,2026-11-02 13:47:05,2026-11-02 14:10:34,CDA,HDR_PRESS_LO,Minor
+Vial washer final rinse conductivity high 2026-11-02 13:47:46,2026-11-02 13:47:46,2026-11-02 13:51:57,WSH2,FINAL_RINSE_COND,Minor
+Conveyor 3 accumulation table full 2026-11-02 14:00:53,2026-11-02 14:00:53,2026-11-02 14:09:33,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-02 14:13:31,2026-11-02 14:13:31,2026-11-02 14:22:52,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-02 14:45:18,2026-11-02 14:45:18,2026-11-02 15:01:50,CAP3,TORQUE_DEV,Information
+Capper 3 torque deviation 2026-11-02 14:49:25,2026-11-02 14:49:25,2026-11-02 15:14:56,CAP3,TORQUE_DEV,Information
+Vial washer final rinse conductivity high 2026-11-02 14:58:35,2026-11-02 14:58:35,2026-11-02 15:04:37,WSH2,FINAL_RINSE_COND,Minor
+Filler 3 stopper bowl level low 2026-11-02 15:06:48,2026-11-02 15:06:48,2026-11-02 15:27:54,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-02 15:11:03,2026-11-02 15:11:03,2026-11-02 15:34:22,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-02 15:11:27,2026-11-02 15:11:27,2026-11-02 15:28:01,FIL3,CHECKWEIGH_REJ,Minor
+Depyro tunnel belt speed deviation 2026-11-02 15:12:33,2026-11-02 15:12:33,2026-11-02 15:32:37,TUN1,BELT_SPEED_DEV,Minor
+Purified water TOC high 2026-11-02 15:19:31,2026-11-02 15:19:31,2026-11-02 15:41:25,PW,TOC_HIGH,Minor
+Conveyor 3 accumulation table full 2026-11-02 15:32:30,2026-11-02 15:32:30,2026-11-02 16:01:51,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-02 15:50:45,2026-11-02 15:50:45,2026-11-02 16:17:08,TUN1,BELT_SPEED_DEV,Minor
+Depyro tunnel belt speed deviation 2026-11-02 16:05:57,2026-11-02 16:05:57,2026-11-02 16:23:21,TUN1,BELT_SPEED_DEV,Minor
+Depyro tunnel hot-zone temperature low 2026-11-02 16:09:09,2026-11-02 16:09:09,2026-11-02 16:14:35,TUN1,HOT_ZONE_TEMP_LO,Critical
+Depyro tunnel belt speed deviation 2026-11-02 16:09:16,2026-11-02 16:09:16,2026-11-02 16:35:37,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-02 16:13:46,2026-11-02 16:13:46,2026-11-02 16:31:18,CONV3,ACCUM_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-02 16:21:21,2026-11-02 16:21:21,2026-11-02 16:43:22,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 check-weigh reject rate high 2026-11-02 16:23:56,2026-11-02 16:23:56,2026-11-02 16:46:42,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 stopper bowl level low 2026-11-02 16:24:35,2026-11-02 16:24:35,2026-11-02 16:49:16,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 filling needle blocked 2026-11-02 16:25:51,2026-11-02 16:25:51,2026-11-02 16:40:45,FIL3,NEEDLE_BLOCK,Critical
+Depyro tunnel belt speed deviation 2026-11-02 16:28:57,2026-11-02 16:28:57,2026-11-02 16:37:00,TUN1,BELT_SPEED_DEV,Minor
+Inspection 3 reject bin full 2026-11-02 16:42:43,2026-11-02 16:42:43,2026-11-02 16:45:44,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-02 16:45:41,2026-11-02 16:45:41,2026-11-02 16:45:51,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-02 16:45:48,2026-11-02 16:45:48,2026-11-02 16:46:02,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-02 16:45:59,2026-11-02 16:45:59,2026-11-02 16:46:02,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-02 16:45:59,2026-11-02 16:45:59,2026-11-02 16:46:12,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-02 16:46:09,2026-11-02 16:46:09,2026-11-02 17:09:50,INS3,REJECT_BIN_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-02 16:49:18,2026-11-02 16:49:18,2026-11-02 17:00:29,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-02 17:00:05,2026-11-02 17:00:05,2026-11-02 17:19:27,CONV3,ACCUM_FULL,Information
+RABS 3 glove integrity test failed 2026-11-02 17:10:40,2026-11-02 17:10:40,2026-11-02 17:28:19,RAB3,GLOVE_INTEGRITY,Critical
+Depyro tunnel belt speed deviation 2026-11-02 17:12:34,2026-11-02 17:12:34,2026-11-02 17:26:50,TUN1,BELT_SPEED_DEV,Minor
+Capper 3 torque deviation 2026-11-02 17:15:43,2026-11-02 17:15:43,2026-11-02 17:41:26,CAP3,TORQUE_DEV,Information
+Depyro tunnel belt speed deviation 2026-11-02 17:17:07,2026-11-02 17:17:07,2026-11-02 17:39:21,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-02 17:22:59,2026-11-02 17:22:59,2026-11-02 17:26:50,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-02 17:30:54,2026-11-02 17:30:54,2026-11-02 17:38:06,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-02 17:31:18,2026-11-02 17:31:18,2026-11-02 17:47:49,INS3,REJECT_BIN_FULL,Information
+Conveyor 3 accumulation table full 2026-11-02 17:34:21,2026-11-02 17:34:21,2026-11-02 17:44:50,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-02 17:45:04,2026-11-02 17:45:04,2026-11-02 18:14:33,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-02 17:45:44,2026-11-02 17:45:44,2026-11-02 17:48:30,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-02 18:57:12,2026-11-02 18:57:12,2026-11-02 19:24:51,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-02 19:21:27,2026-11-02 19:21:27,2026-11-02 19:30:53,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-02 19:23:10,2026-11-02 19:23:10,2026-11-02 19:32:18,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-02 19:24:12,2026-11-02 19:24:12,2026-11-02 19:41:04,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-02 19:33:27,2026-11-02 19:33:27,2026-11-02 19:55:07,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-02 19:40:39,2026-11-02 19:40:39,2026-11-02 20:08:11,CONV3,ACCUM_FULL,Information
+Clean dry air header pressure low 2026-11-02 19:53:48,2026-11-02 19:53:48,2026-11-02 20:14:33,CDA,HDR_PRESS_LO,Minor
+Filler 3 check-weigh reject rate high 2026-11-02 19:54:00,2026-11-02 19:54:00,2026-11-02 20:08:32,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 stopper bowl level low 2026-11-02 20:15:50,2026-11-02 20:15:50,2026-11-02 20:20:18,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-02 20:25:02,2026-11-02 20:25:02,2026-11-02 20:53:12,FIL3,CHECKWEIGH_REJ,Minor
+Inspection 3 reject bin full 2026-11-02 20:46:14,2026-11-02 20:46:14,2026-11-02 20:46:17,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-02 20:46:19,2026-11-02 20:46:19,2026-11-02 20:46:22,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-02 20:46:30,2026-11-02 20:46:30,2026-11-02 20:46:33,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-02 20:46:38,2026-11-02 20:46:38,2026-11-02 20:46:41,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-02 20:46:39,2026-11-02 20:46:39,2026-11-02 20:46:42,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-02 20:46:50,2026-11-02 20:46:50,2026-11-02 20:46:53,INS3,REJECT_BIN_FULL,Information
+Conveyor 3 accumulation table full 2026-11-02 20:56:46,2026-11-02 20:56:46,2026-11-02 21:08:52,CONV3,ACCUM_FULL,Information
+Inspection 3 reject bin full 2026-11-02 21:01:04,2026-11-02 21:01:04,2026-11-02 21:24:10,INS3,REJECT_BIN_FULL,Information
+Conveyor 3 accumulation table full 2026-11-02 21:04:16,2026-11-02 21:04:16,2026-11-02 21:15:57,CONV3,ACCUM_FULL,Information
+Inspection 3 reject bin full 2026-11-02 21:08:39,2026-11-02 21:08:39,2026-11-02 21:33:47,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-02 21:09:55,2026-11-02 21:09:55,2026-11-02 21:33:07,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-02 21:12:21,2026-11-02 21:12:21,2026-11-02 21:39:47,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-02 21:17:26,2026-11-02 21:17:26,2026-11-02 21:29:26,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-02 21:32:06,2026-11-02 21:32:06,2026-11-02 21:42:37,CONV3,ACCUM_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-02 21:48:31,2026-11-02 21:48:31,2026-11-02 22:08:58,FIL3,CHECKWEIGH_REJ,Minor
+Inspection 3 reject bin full 2026-11-02 21:55:46,2026-11-02 21:55:46,2026-11-02 22:13:38,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-02 22:10:25,2026-11-02 22:10:25,2026-11-02 22:23:31,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-02 22:22:43,2026-11-02 22:22:43,2026-11-02 22:42:41,INS3,REJECT_BIN_FULL,Information
+Purified water TOC high 2026-11-02 22:22:47,2026-11-02 22:22:47,2026-11-02 22:32:01,PW,TOC_HIGH,Minor
+Vial washer final rinse conductivity high 2026-11-02 22:32:35,2026-11-02 22:32:35,2026-11-02 22:57:09,WSH2,FINAL_RINSE_COND,Minor
+Capper 3 torque deviation 2026-11-02 22:37:33,2026-11-02 22:37:33,2026-11-02 22:56:59,CAP3,TORQUE_DEV,Information
+Filler 3 check-weigh reject rate high 2026-11-02 22:37:41,2026-11-02 22:37:41,2026-11-02 23:02:17,FIL3,CHECKWEIGH_REJ,Minor
+Capper 3 torque deviation 2026-11-02 22:39:50,2026-11-02 22:39:50,2026-11-02 23:05:36,CAP3,TORQUE_DEV,Information
+Inspection 3 reject bin full 2026-11-02 22:46:02,2026-11-02 22:46:02,2026-11-02 22:59:02,INS3,REJECT_BIN_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-02 22:55:22,2026-11-02 22:55:22,2026-11-02 23:04:14,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 stopper bowl level low 2026-11-02 22:56:22,2026-11-02 22:56:22,2026-11-02 23:17:48,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-02 23:02:16,2026-11-02 23:02:16,2026-11-02 23:09:48,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-02 23:04:09,2026-11-02 23:04:09,2026-11-02 23:25:31,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-02 23:06:42,2026-11-02 23:06:42,2026-11-02 23:22:43,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-02 23:08:41,2026-11-02 23:08:41,2026-11-02 23:33:51,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-02 23:14:34,2026-11-02 23:14:34,2026-11-02 23:34:27,FIL3,CHECKWEIGH_REJ,Minor
+Purified water TOC high 2026-11-02 23:17:13,2026-11-02 23:17:13,2026-11-02 23:21:43,PW,TOC_HIGH,Minor
+RABS 3 differential pressure low 2026-11-02 23:33:05,2026-11-02 23:33:05,2026-11-02 23:50:25,RAB3,DP_LOW,Critical
+Filler 3 stopper bowl level low 2026-11-02 23:37:33,2026-11-02 23:37:33,2026-11-02 23:47:10,FIL3,STOPPER_BOWL_LOW,Information
+Depyro tunnel belt speed deviation 2026-11-02 23:59:19,2026-11-02 23:59:19,2026-11-03 00:13:59,TUN1,BELT_SPEED_DEV,Minor
+RABS 3 differential pressure low 2026-11-03 00:04:32,2026-11-03 00:04:32,2026-11-03 00:09:40,RAB3,DP_LOW,Critical
+RABS 3 differential pressure low 2026-11-03 00:05:46,2026-11-03 00:05:46,2026-11-03 00:10:42,RAB3,DP_LOW,Critical
+Filler 3 stopper bowl level low 2026-11-03 00:45:01,2026-11-03 00:45:01,2026-11-03 01:06:42,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-03 00:52:00,2026-11-03 00:52:00,2026-11-03 01:05:59,CAP3,TORQUE_DEV,Information
+Depyro tunnel belt speed deviation 2026-11-03 00:56:36,2026-11-03 00:56:36,2026-11-03 01:08:01,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-03 01:03:04,2026-11-03 01:03:04,2026-11-03 01:30:06,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 filling needle blocked 2026-11-03 01:04:52,2026-11-03 01:04:52,2026-11-03 01:11:13,FIL3,NEEDLE_BLOCK,Critical
+RABS 3 glove integrity test failed 2026-11-03 01:06:58,2026-11-03 01:06:58,2026-11-03 01:08:03,RAB3,GLOVE_INTEGRITY,Critical
+Capper 3 torque deviation 2026-11-03 01:11:01,2026-11-03 01:11:01,2026-11-03 01:21:57,CAP3,TORQUE_DEV,Information
+Filler 3 check-weigh reject rate high 2026-11-03 01:11:16,2026-11-03 01:11:16,2026-11-03 01:36:15,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 stopper bowl level low 2026-11-03 01:26:22,2026-11-03 01:26:22,2026-11-03 01:36:23,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-03 01:38:18,2026-11-03 01:38:18,2026-11-03 01:53:48,CAP3,TORQUE_DEV,Information
+Filler 3 filling needle blocked 2026-11-03 01:39:14,2026-11-03 01:39:14,2026-11-03 01:49:18,FIL3,NEEDLE_BLOCK,Critical
+Inspection 3 reject bin full 2026-11-03 01:50:21,2026-11-03 01:50:21,2026-11-03 01:50:24,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-03 01:50:26,2026-11-03 01:50:26,2026-11-03 01:50:29,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-03 01:50:37,2026-11-03 01:50:37,2026-11-03 01:50:40,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-03 01:50:45,2026-11-03 01:50:45,2026-11-03 01:50:48,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-03 01:50:45,2026-11-03 01:50:45,2026-11-03 01:50:48,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-03 01:50:46,2026-11-03 01:50:46,2026-11-03 01:50:49,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-03 01:52:43,2026-11-03 01:52:43,2026-11-03 02:20:46,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-03 01:55:32,2026-11-03 01:55:32,2026-11-03 02:11:31,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-03 01:56:34,2026-11-03 01:56:34,2026-11-03 02:06:51,CAP3,TORQUE_DEV,Information
+Vial washer final rinse conductivity high 2026-11-03 02:01:54,2026-11-03 02:01:54,2026-11-03 02:23:18,WSH2,FINAL_RINSE_COND,Minor
+Depyro tunnel belt speed deviation 2026-11-03 02:02:13,2026-11-03 02:02:13,2026-11-03 02:23:49,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-03 02:04:26,2026-11-03 02:04:26,2026-11-03 02:31:32,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-03 02:13:01,2026-11-03 02:13:01,2026-11-03 02:40:03,FIL3,CHECKWEIGH_REJ,Minor
+Depyro tunnel belt speed deviation 2026-11-03 02:23:52,2026-11-03 02:23:52,2026-11-03 02:34:21,TUN1,BELT_SPEED_DEV,Minor
+RABS 3 differential pressure low 2026-11-03 02:25:25,2026-11-03 02:25:25,2026-11-03 02:29:31,RAB3,DP_LOW,Critical
+Inspection 3 camera 2 fault 2026-11-03 02:30:18,2026-11-03 02:30:18,2026-11-03 02:54:10,INS3,CAMERA_FAULT,Minor
+Filler 3 stopper bowl level low 2026-11-03 02:31:09,2026-11-03 02:31:09,2026-11-03 02:55:49,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-03 02:36:24,2026-11-03 02:36:24,2026-11-03 03:05:10,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-03 02:47:24,2026-11-03 02:47:24,2026-11-03 02:59:08,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-03 02:49:38,2026-11-03 02:49:38,2026-11-03 03:08:11,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-03 03:03:02,2026-11-03 03:03:02,2026-11-03 03:19:48,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-03 03:07:09,2026-11-03 03:07:09,2026-11-03 03:29:24,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-03 03:18:00,2026-11-03 03:18:00,2026-11-03 03:25:56,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-03 03:20:24,2026-11-03 03:20:24,2026-11-03 03:36:21,FIL3,STOPPER_BOWL_LOW,Information
+Depyro tunnel belt speed deviation 2026-11-03 03:36:46,2026-11-03 03:36:46,2026-11-03 03:59:16,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 check-weigh reject rate high 2026-11-03 03:43:59,2026-11-03 03:43:59,2026-11-03 03:55:35,FIL3,CHECKWEIGH_REJ,Minor
+RABS 3 glove integrity test failed 2026-11-03 03:50:08,2026-11-03 03:50:08,2026-11-03 03:58:48,RAB3,GLOVE_INTEGRITY,Critical
+WFI loop return temperature low 2026-11-03 04:27:32,2026-11-03 04:27:32,2026-11-03 04:32:32,WFI,LOOP_TEMP_LO,Minor
+Filler 3 stopper bowl level low 2026-11-03 04:35:33,2026-11-03 04:35:33,2026-11-03 04:53:55,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 camera 2 fault 2026-11-03 04:44:57,2026-11-03 04:44:57,2026-11-03 05:02:04,INS3,CAMERA_FAULT,Minor
+RABS 3 glove integrity test failed 2026-11-03 04:47:06,2026-11-03 04:47:06,2026-11-03 04:54:36,RAB3,GLOVE_INTEGRITY,Critical
+Vial washer final rinse conductivity high 2026-11-03 05:06:43,2026-11-03 05:06:43,2026-11-03 05:10:05,WSH2,FINAL_RINSE_COND,Minor
+Conveyor 3 accumulation table full 2026-11-03 05:09:12,2026-11-03 05:09:12,2026-11-03 05:21:48,CONV3,ACCUM_FULL,Information
+Vial washer final rinse conductivity high 2026-11-03 05:30:08,2026-11-03 05:30:08,2026-11-03 05:40:47,WSH2,FINAL_RINSE_COND,Minor
+Conveyor 3 accumulation table full 2026-11-03 05:40:06,2026-11-03 05:40:06,2026-11-03 05:46:10,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-03 05:44:39,2026-11-03 05:44:39,2026-11-03 06:04:29,TUN1,BELT_SPEED_DEV,Minor
+Inspection 3 reject bin full 2026-11-03 05:55:43,2026-11-03 05:55:43,2026-11-03 06:03:09,INS3,REJECT_BIN_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-03 06:26:07,2026-11-03 06:26:07,2026-11-03 06:35:05,FIL3,CHECKWEIGH_REJ,Minor
+Inspection 3 camera 2 fault 2026-11-03 06:41:02,2026-11-03 06:41:02,2026-11-03 07:07:27,INS3,CAMERA_FAULT,Minor
+WFI loop return temperature low 2026-11-03 06:45:57,2026-11-03 06:45:57,2026-11-03 07:00:07,WFI,LOOP_TEMP_LO,Minor
+Conveyor 3 accumulation table full 2026-11-03 07:20:15,2026-11-03 07:20:15,2026-11-03 07:38:09,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-03 07:46:00,2026-11-03 07:46:00,2026-11-03 07:50:25,FIL3,STOPPER_BOWL_LOW,Information
+Depyro tunnel belt speed deviation 2026-11-03 08:01:56,2026-11-03 08:01:56,2026-11-03 08:18:31,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-03 08:02:04,2026-11-03 08:02:04,2026-11-03 08:05:37,FIL3,STOPPER_BOWL_LOW,Information
+Clean dry air header pressure low 2026-11-03 08:06:56,2026-11-03 08:06:56,2026-11-03 08:29:12,CDA,HDR_PRESS_LO,Minor
+Capper 3 torque deviation 2026-11-03 08:16:01,2026-11-03 08:16:01,2026-11-03 08:40:02,CAP3,TORQUE_DEV,Information
+Inspection 3 reject bin full 2026-11-03 08:31:06,2026-11-03 08:31:06,2026-11-03 08:53:29,INS3,REJECT_BIN_FULL,Information
+Conveyor 3 accumulation table full 2026-11-03 08:40:51,2026-11-03 08:40:51,2026-11-03 08:43:04,CONV3,ACCUM_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-03 08:48:15,2026-11-03 08:48:15,2026-11-03 08:57:00,FIL3,CHECKWEIGH_REJ,Minor
+Depyro tunnel belt speed deviation 2026-11-03 08:58:49,2026-11-03 08:58:49,2026-11-03 09:25:46,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-03 09:06:32,2026-11-03 09:06:32,2026-11-03 09:13:12,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-03 09:15:39,2026-11-03 09:15:39,2026-11-03 09:27:43,CONV3,ACCUM_FULL,Information
+Depyro tunnel hot-zone temperature low 2026-11-03 09:23:43,2026-11-03 09:23:43,2026-11-03 09:38:05,TUN1,HOT_ZONE_TEMP_LO,Critical
+Depyro tunnel belt speed deviation 2026-11-03 09:23:59,2026-11-03 09:23:59,2026-11-03 09:40:27,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 check-weigh reject rate high 2026-11-03 09:27:53,2026-11-03 09:27:53,2026-11-03 09:43:35,FIL3,CHECKWEIGH_REJ,Minor
+Vial washer final rinse conductivity high 2026-11-03 09:29:06,2026-11-03 09:29:06,2026-11-03 09:35:54,WSH2,FINAL_RINSE_COND,Minor
+Capper 3 torque deviation 2026-11-03 09:30:34,2026-11-03 09:30:34,2026-11-03 09:52:43,CAP3,TORQUE_DEV,Information
+Vial washer final rinse conductivity high 2026-11-03 09:39:25,2026-11-03 09:39:25,2026-11-03 09:48:20,WSH2,FINAL_RINSE_COND,Minor
+RABS 3 door interlock bypass active 2026-11-03 09:41:00,2026-11-03 09:41:00,,RAB3,DOOR_BYPASS,Critical
+Filler 3 check-weigh reject rate high 2026-11-03 09:44:10,2026-11-03 09:44:10,2026-11-03 10:07:55,FIL3,CHECKWEIGH_REJ,Minor
+Conveyor 3 accumulation table full 2026-11-03 09:44:15,2026-11-03 09:44:15,2026-11-03 10:08:22,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-03 09:50:20,2026-11-03 09:50:20,2026-11-03 10:11:23,FIL3,STOPPER_BOWL_LOW,Information
+Clean dry air header pressure low 2026-11-03 09:53:04,2026-11-03 09:53:04,2026-11-03 10:09:39,CDA,HDR_PRESS_LO,Minor
+Filler 3 stopper bowl level low 2026-11-03 10:07:25,2026-11-03 10:07:25,2026-11-03 10:24:54,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-03 10:08:17,2026-11-03 10:08:17,2026-11-03 10:28:54,INS3,REJECT_BIN_FULL,Information
+Capper 3 torque deviation 2026-11-03 10:10:59,2026-11-03 10:10:59,2026-11-03 10:40:18,CAP3,TORQUE_DEV,Information
+Filler 3 check-weigh reject rate high 2026-11-03 10:19:15,2026-11-03 10:19:15,2026-11-03 10:40:56,FIL3,CHECKWEIGH_REJ,Minor
+Conveyor 3 accumulation table full 2026-11-03 10:29:46,2026-11-03 10:29:46,2026-11-03 10:57:14,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-03 10:42:06,2026-11-03 10:42:06,2026-11-03 10:50:34,CAP3,TORQUE_DEV,Information
+Capper 3 torque deviation 2026-11-03 10:49:53,2026-11-03 10:49:53,2026-11-03 11:02:12,CAP3,TORQUE_DEV,Information
+Capper 3 torque deviation 2026-11-03 10:50:40,2026-11-03 10:50:40,2026-11-03 11:12:19,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-03 11:02:37,2026-11-03 11:02:37,2026-11-03 11:21:19,FIL3,STOPPER_BOWL_LOW,Information
+WFI loop return temperature low 2026-11-03 11:03:42,2026-11-03 11:03:42,2026-11-03 11:23:26,WFI,LOOP_TEMP_LO,Minor
+Filler 3 stopper bowl level low 2026-11-03 11:07:50,2026-11-03 11:07:50,2026-11-03 11:28:36,FIL3,STOPPER_BOWL_LOW,Information
+WFI loop return temperature low 2026-11-03 11:13:40,2026-11-03 11:13:40,2026-11-03 11:30:12,WFI,LOOP_TEMP_LO,Minor
+Depyro tunnel hot-zone temperature low 2026-11-03 11:18:03,2026-11-03 11:18:03,2026-11-03 11:35:06,TUN1,HOT_ZONE_TEMP_LO,Critical
+Depyro tunnel belt speed deviation 2026-11-03 11:18:16,2026-11-03 11:18:16,2026-11-03 11:40:19,TUN1,BELT_SPEED_DEV,Minor
+Purified water TOC high 2026-11-03 11:32:32,2026-11-03 11:32:32,2026-11-03 11:59:00,PW,TOC_HIGH,Minor
+Conveyor 3 accumulation table full 2026-11-03 11:48:15,2026-11-03 11:48:15,2026-11-03 11:51:49,CONV3,ACCUM_FULL,Information
+Clean dry air header pressure low 2026-11-03 11:49:25,2026-11-03 11:49:25,2026-11-03 12:19:17,CDA,HDR_PRESS_LO,Minor
+Inspection 3 reject bin full 2026-11-03 12:01:59,2026-11-03 12:01:59,2026-11-03 12:03:27,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-03 12:04:21,2026-11-03 12:04:21,2026-11-03 12:28:18,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-03 12:14:59,2026-11-03 12:14:59,2026-11-03 12:44:03,FIL3,CHECKWEIGH_REJ,Minor
+Inspection 3 reject bin full 2026-11-03 12:22:48,2026-11-03 12:22:48,2026-11-03 12:39:53,INS3,REJECT_BIN_FULL,Information
+Conveyor 3 accumulation table full 2026-11-03 12:23:00,2026-11-03 12:23:00,2026-11-03 12:44:49,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-03 12:24:55,2026-11-03 12:24:55,2026-11-03 12:49:50,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 camera 2 fault 2026-11-03 12:27:41,2026-11-03 12:27:41,2026-11-03 12:30:13,INS3,CAMERA_FAULT,Minor
+Filler 3 check-weigh reject rate high 2026-11-03 12:50:11,2026-11-03 12:50:11,2026-11-03 12:55:08,FIL3,CHECKWEIGH_REJ,Minor
+Conveyor 3 accumulation table full 2026-11-03 12:50:58,2026-11-03 12:50:58,2026-11-03 13:05:13,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-03 12:55:37,2026-11-03 12:55:37,2026-11-03 13:10:55,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-03 13:02:26,2026-11-03 13:02:26,2026-11-03 13:25:47,CONV3,ACCUM_FULL,Information
+Vial washer final rinse conductivity high 2026-11-03 13:03:14,2026-11-03 13:03:14,2026-11-03 13:13:46,WSH2,FINAL_RINSE_COND,Minor
+Inspection 3 reject bin full 2026-11-03 13:03:29,2026-11-03 13:03:29,2026-11-03 13:19:39,INS3,REJECT_BIN_FULL,Information
+Conveyor 3 accumulation table full 2026-11-03 13:26:37,2026-11-03 13:26:37,2026-11-03 13:33:12,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-03 13:30:08,2026-11-03 13:30:08,2026-11-03 13:51:01,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-03 13:34:02,2026-11-03 13:34:02,2026-11-03 14:03:58,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-03 13:47:25,2026-11-03 13:47:25,2026-11-03 14:10:19,FIL3,STOPPER_BOWL_LOW,Information
+Clean dry air header pressure low 2026-11-03 13:55:16,2026-11-03 13:55:16,2026-11-03 14:23:07,CDA,HDR_PRESS_LO,Minor
+Nitrogen supply pressure low 2026-11-03 13:58:23,2026-11-03 13:58:23,2026-11-03 14:01:43,N2,SUPPLY_PRESS_LO,Minor
+RABS 3 glove integrity test failed 2026-11-03 14:12:00,2026-11-03 14:12:00,2026-11-03 14:40:45,RAB3,GLOVE_INTEGRITY,Critical
+Inspection 3 reject bin full 2026-11-03 14:27:41,2026-11-03 14:27:41,2026-11-03 14:55:36,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-03 14:45:26,2026-11-03 14:45:26,2026-11-03 14:50:52,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-03 14:51:25,2026-11-03 14:51:25,2026-11-03 15:14:58,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-03 15:06:54,2026-11-03 15:06:54,2026-11-03 15:34:51,FIL3,STOPPER_BOWL_LOW,Information
+RABS 3 differential pressure low 2026-11-03 15:18:51,2026-11-03 15:18:51,2026-11-03 15:25:47,RAB3,DP_LOW,Critical
+Filler 3 stopper bowl level low 2026-11-03 15:21:13,2026-11-03 15:21:13,2026-11-03 15:40:10,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-03 15:22:09,2026-11-03 15:22:09,2026-11-03 15:49:42,FIL3,STOPPER_BOWL_LOW,Information
+RABS 3 differential pressure low 2026-11-03 15:25:36,2026-11-03 15:25:36,2026-11-03 15:43:47,RAB3,DP_LOW,Critical
+Capper 3 torque deviation 2026-11-03 15:27:32,2026-11-03 15:27:32,2026-11-03 15:38:49,CAP3,TORQUE_DEV,Information
+Clean dry air header pressure low 2026-11-03 15:32:14,2026-11-03 15:32:14,2026-11-03 15:49:34,CDA,HDR_PRESS_LO,Minor
+Depyro tunnel belt speed deviation 2026-11-03 15:46:42,2026-11-03 15:46:42,2026-11-03 16:04:26,TUN1,BELT_SPEED_DEV,Minor
+Depyro tunnel belt speed deviation 2026-11-03 15:56:17,2026-11-03 15:56:17,2026-11-03 16:08:16,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-03 16:03:30,2026-11-03 16:03:30,2026-11-03 16:25:48,FIL3,STOPPER_BOWL_LOW,Information
+RABS 3 glove integrity test failed 2026-11-03 16:11:12,2026-11-03 16:11:12,2026-11-03 16:25:12,RAB3,GLOVE_INTEGRITY,Critical
+Vial washer final rinse conductivity high 2026-11-03 16:51:25,2026-11-03 16:51:25,2026-11-03 17:09:40,WSH2,FINAL_RINSE_COND,Minor
+Filler 3 stopper bowl level low 2026-11-03 16:58:34,2026-11-03 16:58:34,2026-11-03 17:21:54,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-03 17:06:39,2026-11-03 17:06:39,2026-11-03 17:22:19,CONV3,ACCUM_FULL,Information
+Filler 3 filling needle blocked 2026-11-03 17:11:17,2026-11-03 17:11:17,2026-11-03 17:40:31,FIL3,NEEDLE_BLOCK,Critical
+Inspection 3 camera 2 fault 2026-11-03 17:15:56,2026-11-03 17:15:56,2026-11-03 17:27:36,INS3,CAMERA_FAULT,Minor
+Capper 3 torque deviation 2026-11-03 17:20:12,2026-11-03 17:20:12,2026-11-03 17:26:24,CAP3,TORQUE_DEV,Information
+Depyro tunnel belt speed deviation 2026-11-03 17:29:08,2026-11-03 17:29:08,2026-11-03 17:58:31,TUN1,BELT_SPEED_DEV,Minor
+Depyro tunnel belt speed deviation 2026-11-03 17:29:49,2026-11-03 17:29:49,2026-11-03 17:58:31,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-03 17:30:54,2026-11-03 17:30:54,2026-11-03 17:54:46,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-03 17:31:54,2026-11-03 17:31:54,2026-11-03 17:57:30,INS3,REJECT_BIN_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-03 17:32:18,2026-11-03 17:32:18,2026-11-03 17:45:18,FIL3,CHECKWEIGH_REJ,Minor
+Vial washer final rinse conductivity high 2026-11-03 17:33:09,2026-11-03 17:33:09,2026-11-03 17:56:33,WSH2,FINAL_RINSE_COND,Minor
+Conveyor 3 accumulation table full 2026-11-03 17:38:13,2026-11-03 17:38:13,2026-11-03 18:08:04,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-03 17:44:28,2026-11-03 17:44:28,2026-11-03 18:05:03,FIL3,STOPPER_BOWL_LOW,Information
+Depyro tunnel belt speed deviation 2026-11-03 17:46:26,2026-11-03 17:46:26,2026-11-03 18:08:13,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-03 18:06:47,2026-11-03 18:06:47,2026-11-03 18:08:46,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-03 18:08:19,2026-11-03 18:08:19,2026-11-03 18:20:54,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-03 18:11:39,2026-11-03 18:11:39,2026-11-03 18:24:00,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-03 18:19:53,2026-11-03 18:19:53,2026-11-03 18:31:58,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 filling needle blocked 2026-11-03 18:30:26,2026-11-03 18:30:26,2026-11-03 18:46:55,FIL3,NEEDLE_BLOCK,Critical
+Inspection 3 reject bin full 2026-11-03 18:33:38,2026-11-03 18:33:38,2026-11-03 19:01:08,INS3,REJECT_BIN_FULL,Information
+RABS 3 differential pressure low 2026-11-03 18:55:28,2026-11-03 18:55:28,2026-11-03 19:01:46,RAB3,DP_LOW,Critical
+Capper 3 torque deviation 2026-11-03 18:56:47,2026-11-03 18:56:47,2026-11-03 19:07:04,CAP3,TORQUE_DEV,Information
+Depyro tunnel belt speed deviation 2026-11-03 19:01:17,2026-11-03 19:01:17,2026-11-03 19:16:25,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-03 19:03:44,2026-11-03 19:03:44,2026-11-03 19:16:30,CONV3,ACCUM_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-03 19:08:03,2026-11-03 19:08:03,2026-11-03 19:23:10,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 stopper bowl level low 2026-11-03 19:16:31,2026-11-03 19:16:31,2026-11-03 19:37:58,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-03 19:16:57,2026-11-03 19:16:57,2026-11-03 19:44:08,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-03 19:18:05,2026-11-03 19:18:05,2026-11-03 19:27:02,FIL3,CHECKWEIGH_REJ,Minor
+Conveyor 3 accumulation table full 2026-11-03 19:18:09,2026-11-03 19:18:09,2026-11-03 19:23:33,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-03 19:21:50,2026-11-03 19:21:50,2026-11-03 19:41:54,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-03 19:35:37,2026-11-03 19:35:37,2026-11-03 19:50:10,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-03 19:50:50,2026-11-03 19:50:50,2026-11-03 20:07:31,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-03 20:10:22,2026-11-03 20:10:22,2026-11-03 20:30:56,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-03 20:14:22,2026-11-03 20:14:22,2026-11-03 20:19:17,CAP3,TORQUE_DEV,Information
+Clean dry air header pressure low 2026-11-03 20:18:21,2026-11-03 20:18:21,2026-11-03 20:46:42,CDA,HDR_PRESS_LO,Minor
+Depyro tunnel hot-zone temperature low 2026-11-03 20:40:21,2026-11-03 20:40:21,2026-11-03 20:44:31,TUN1,HOT_ZONE_TEMP_LO,Critical
+Depyro tunnel belt speed deviation 2026-11-03 20:40:41,2026-11-03 20:40:41,2026-11-03 20:45:02,TUN1,BELT_SPEED_DEV,Minor
+Depyro tunnel belt speed deviation 2026-11-03 20:41:02,2026-11-03 20:41:02,2026-11-03 20:57:14,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-03 20:45:27,2026-11-03 20:45:27,2026-11-03 21:05:41,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-03 20:48:19,2026-11-03 20:48:19,2026-11-03 20:48:22,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-03 20:48:26,2026-11-03 20:48:26,2026-11-03 20:48:29,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-03 20:48:35,2026-11-03 20:48:35,2026-11-03 20:48:38,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-03 20:49:23,2026-11-03 20:49:23,2026-11-03 21:06:33,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-03 20:52:35,2026-11-03 20:52:35,2026-11-03 20:56:11,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-03 20:58:04,2026-11-03 20:58:04,2026-11-03 21:15:50,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-03 21:16:15,2026-11-03 21:16:15,2026-11-03 21:25:18,INS3,REJECT_BIN_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-03 21:17:05,2026-11-03 21:17:05,2026-11-03 21:38:38,FIL3,CHECKWEIGH_REJ,Minor
+Conveyor 3 accumulation table full 2026-11-03 21:18:22,2026-11-03 21:18:22,2026-11-03 21:25:24,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-03 21:41:37,2026-11-03 21:41:37,2026-11-03 22:08:22,CAP3,TORQUE_DEV,Information
+RABS 3 differential pressure low 2026-11-03 21:48:00,2026-11-03 21:48:00,2026-11-03 22:10:24,RAB3,DP_LOW,Critical
+Depyro tunnel belt speed deviation 2026-11-03 21:50:55,2026-11-03 21:50:55,2026-11-03 22:07:00,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-03 21:58:36,2026-11-03 21:58:36,2026-11-03 22:11:36,CONV3,ACCUM_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-03 22:04:02,2026-11-03 22:04:02,2026-11-03 22:06:19,FIL3,CHECKWEIGH_REJ,Minor
+Conveyor 3 accumulation table full 2026-11-03 22:04:29,2026-11-03 22:04:29,2026-11-03 22:27:29,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-03 22:19:51,2026-11-03 22:19:51,2026-11-03 22:33:58,CONV3,ACCUM_FULL,Information
+RABS 3 glove integrity test failed 2026-11-03 22:24:38,2026-11-03 22:24:38,2026-11-03 22:40:59,RAB3,GLOVE_INTEGRITY,Critical
+RABS 3 differential pressure low 2026-11-03 22:43:04,2026-11-03 22:43:04,2026-11-03 22:55:02,RAB3,DP_LOW,Critical
+Vial washer final rinse conductivity high 2026-11-03 22:50:13,2026-11-03 22:50:13,2026-11-03 23:06:35,WSH2,FINAL_RINSE_COND,Minor
+Conveyor 3 accumulation table full 2026-11-03 22:51:03,2026-11-03 22:51:03,2026-11-03 23:16:25,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-03 22:51:44,2026-11-03 22:51:44,2026-11-03 23:01:11,CAP3,TORQUE_DEV,Information
+Nitrogen supply pressure low 2026-11-03 23:01:12,2026-11-03 23:01:12,2026-11-03 23:20:02,N2,SUPPLY_PRESS_LO,Minor
+Inspection 3 reject bin full 2026-11-03 23:04:44,2026-11-03 23:04:44,2026-11-03 23:04:47,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-03 23:04:53,2026-11-03 23:04:53,2026-11-03 23:04:56,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-03 23:04:58,2026-11-03 23:04:58,2026-11-03 23:05:01,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-03 23:05:11,2026-11-03 23:05:11,2026-11-03 23:05:14,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-03 23:05:12,2026-11-03 23:05:12,2026-11-03 23:05:15,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-03 23:05:14,2026-11-03 23:05:14,2026-11-03 23:05:17,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-03 23:08:26,2026-11-03 23:08:26,2026-11-03 23:22:39,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-03 23:12:29,2026-11-03 23:12:29,2026-11-03 23:24:22,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-03 23:20:09,2026-11-03 23:20:09,2026-11-03 23:40:25,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-03 23:26:25,2026-11-03 23:26:25,2026-11-03 23:52:07,INS3,REJECT_BIN_FULL,Information
+Clean dry air header pressure low 2026-11-03 23:41:06,2026-11-03 23:41:06,2026-11-03 23:53:28,CDA,HDR_PRESS_LO,Minor
+Capper 3 torque deviation 2026-11-03 23:41:45,2026-11-03 23:41:45,2026-11-03 23:53:20,CAP3,TORQUE_DEV,Information
+Capper 3 torque deviation 2026-11-04 00:08:09,2026-11-04 00:08:09,2026-11-04 00:13:33,CAP3,TORQUE_DEV,Information
+Purified water TOC high 2026-11-04 00:15:06,2026-11-04 00:15:06,2026-11-04 00:32:16,PW,TOC_HIGH,Minor
+Conveyor 3 accumulation table full 2026-11-04 00:18:45,2026-11-04 00:18:45,2026-11-04 00:42:37,CONV3,ACCUM_FULL,Information
+Purified water TOC high 2026-11-04 00:28:05,2026-11-04 00:28:05,2026-11-04 00:35:10,PW,TOC_HIGH,Minor
+Depyro tunnel belt speed deviation 2026-11-04 00:36:04,2026-11-04 00:36:04,2026-11-04 00:37:41,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-04 00:39:32,2026-11-04 00:39:32,2026-11-04 00:52:11,FIL3,STOPPER_BOWL_LOW,Information
+Depyro tunnel belt speed deviation 2026-11-04 01:02:13,2026-11-04 01:02:13,2026-11-04 01:07:54,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 check-weigh reject rate high 2026-11-04 01:03:31,2026-11-04 01:03:31,2026-11-04 01:21:50,FIL3,CHECKWEIGH_REJ,Minor
+Depyro tunnel hot-zone temperature low 2026-11-04 01:06:06,2026-11-04 01:06:06,2026-11-04 01:23:19,TUN1,HOT_ZONE_TEMP_LO,Critical
+Depyro tunnel belt speed deviation 2026-11-04 01:06:27,2026-11-04 01:06:27,2026-11-04 01:36:19,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-04 01:14:51,2026-11-04 01:14:51,2026-11-04 01:17:08,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-04 01:23:12,2026-11-04 01:23:12,2026-11-04 01:44:35,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-04 01:26:50,2026-11-04 01:26:50,2026-11-04 01:52:26,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 camera 2 fault 2026-11-04 01:31:16,2026-11-04 01:31:16,2026-11-04 01:47:25,INS3,CAMERA_FAULT,Minor
+Conveyor 3 accumulation table full 2026-11-04 01:38:31,2026-11-04 01:38:31,2026-11-04 01:47:30,CONV3,ACCUM_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-04 01:44:23,2026-11-04 01:44:23,2026-11-04 02:13:53,FIL3,CHECKWEIGH_REJ,Minor
+Capper 3 torque deviation 2026-11-04 01:46:03,2026-11-04 01:46:03,2026-11-04 02:02:48,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-04 01:57:20,2026-11-04 01:57:20,2026-11-04 02:16:20,CONV3,ACCUM_FULL,Information
+Inspection 3 reject bin full 2026-11-04 01:59:08,2026-11-04 01:59:08,2026-11-04 01:59:11,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-04 01:59:15,2026-11-04 01:59:15,2026-11-04 01:59:18,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-04 01:59:22,2026-11-04 01:59:22,2026-11-04 01:59:25,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-04 01:59:29,2026-11-04 01:59:29,2026-11-04 01:59:32,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-04 02:01:31,2026-11-04 02:01:31,2026-11-04 02:29:51,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-04 02:08:39,2026-11-04 02:08:39,2026-11-04 02:31:32,CONV3,ACCUM_FULL,Information
+Inspection 3 reject bin full 2026-11-04 02:13:41,2026-11-04 02:13:41,2026-11-04 02:38:57,INS3,REJECT_BIN_FULL,Information
+Conveyor 3 accumulation table full 2026-11-04 02:28:04,2026-11-04 02:28:04,2026-11-04 02:31:55,CONV3,ACCUM_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-04 02:39:09,2026-11-04 02:39:09,2026-11-04 02:45:10,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 stopper bowl level low 2026-11-04 02:52:50,2026-11-04 02:52:50,2026-11-04 03:21:42,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-04 02:57:27,2026-11-04 02:57:27,2026-11-04 03:12:36,INS3,REJECT_BIN_FULL,Information
+Vial washer final rinse conductivity high 2026-11-04 02:57:52,2026-11-04 02:57:52,2026-11-04 03:12:02,WSH2,FINAL_RINSE_COND,Minor
+Inspection 3 reject bin full 2026-11-04 03:37:55,2026-11-04 03:37:55,2026-11-04 03:49:47,INS3,REJECT_BIN_FULL,Information
+Depyro tunnel hot-zone temperature low 2026-11-04 03:44:51,2026-11-04 03:44:51,2026-11-04 04:13:45,TUN1,HOT_ZONE_TEMP_LO,Critical
+Depyro tunnel belt speed deviation 2026-11-04 03:45:00,2026-11-04 03:45:00,2026-11-04 04:04:58,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-04 03:58:28,2026-11-04 03:58:28,2026-11-04 04:26:19,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-04 03:59:41,2026-11-04 03:59:41,2026-11-04 04:24:26,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-04 04:13:22,2026-11-04 04:13:22,2026-11-04 04:26:28,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-04 04:20:43,2026-11-04 04:20:43,2026-11-04 04:29:40,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-04 04:22:35,2026-11-04 04:22:35,2026-11-04 04:38:01,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-04 04:23:29,2026-11-04 04:23:29,2026-11-04 04:28:38,FIL3,CHECKWEIGH_REJ,Minor
+Depyro tunnel belt speed deviation 2026-11-04 04:23:52,2026-11-04 04:23:52,2026-11-04 04:27:00,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-04 04:24:46,2026-11-04 04:24:46,2026-11-04 04:30:27,CONV3,ACCUM_FULL,Information
+RABS 3 differential pressure low 2026-11-04 04:32:27,2026-11-04 04:32:27,2026-11-04 04:43:23,RAB3,DP_LOW,Critical
+Capper 3 torque deviation 2026-11-04 04:36:46,2026-11-04 04:36:46,2026-11-04 04:57:14,CAP3,TORQUE_DEV,Information
+Capper 3 torque deviation 2026-11-04 04:40:55,2026-11-04 04:40:55,2026-11-04 04:59:47,CAP3,TORQUE_DEV,Information
+Inspection 3 reject bin full 2026-11-04 04:44:48,2026-11-04 04:44:48,2026-11-04 04:44:51,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-04 04:44:56,2026-11-04 04:44:56,2026-11-04 04:44:59,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-04 04:45:06,2026-11-04 04:45:06,2026-11-04 04:45:09,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-04 04:45:15,2026-11-04 04:45:15,2026-11-04 04:45:18,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-04 05:09:11,2026-11-04 05:09:11,2026-11-04 05:28:45,FIL3,STOPPER_BOWL_LOW,Information
+Nitrogen supply pressure low 2026-11-04 05:14:38,2026-11-04 05:14:38,2026-11-04 05:28:57,N2,SUPPLY_PRESS_LO,Minor
+Filler 3 stopper bowl level low 2026-11-04 05:30:32,2026-11-04 05:30:32,2026-11-04 05:44:16,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-04 05:32:47,2026-11-04 05:32:47,2026-11-04 05:45:33,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-04 05:34:54,2026-11-04 05:34:54,2026-11-04 06:02:14,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-04 05:41:36,2026-11-04 05:41:36,2026-11-04 05:44:06,CONV3,ACCUM_FULL,Information
+Inspection 3 reject bin full 2026-11-04 05:44:57,2026-11-04 05:44:57,2026-11-04 06:14:17,INS3,REJECT_BIN_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-04 05:56:34,2026-11-04 05:56:34,2026-11-04 06:19:07,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-04 05:58:07,2026-11-04 05:58:07,2026-11-04 06:00:22,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-04 06:00:47,2026-11-04 06:00:47,2026-11-04 06:03:12,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-04 06:03:42,2026-11-04 06:03:42,2026-11-04 06:20:29,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 check-weigh reject rate high 2026-11-04 06:09:44,2026-11-04 06:09:44,2026-11-04 06:32:31,FIL3,CHECKWEIGH_REJ,Minor
+Conveyor 3 accumulation table full 2026-11-04 06:13:07,2026-11-04 06:13:07,2026-11-04 06:23:26,CONV3,ACCUM_FULL,Information
+Depyro tunnel hot-zone temperature low 2026-11-04 06:13:07,2026-11-04 06:13:07,2026-11-04 06:40:19,TUN1,HOT_ZONE_TEMP_LO,Critical
+Depyro tunnel belt speed deviation 2026-11-04 06:13:31,2026-11-04 06:13:31,2026-11-04 06:31:51,TUN1,BELT_SPEED_DEV,Minor
+Inspection 3 reject bin full 2026-11-04 06:14:09,2026-11-04 06:14:09,2026-11-04 06:40:31,INS3,REJECT_BIN_FULL,Information
+Clean dry air header pressure low 2026-11-04 06:18:36,2026-11-04 06:18:36,2026-11-04 06:25:58,CDA,HDR_PRESS_LO,Minor
+Vial washer final rinse conductivity high 2026-11-04 06:23:53,2026-11-04 06:23:53,2026-11-04 06:33:59,WSH2,FINAL_RINSE_COND,Minor
+Conveyor 3 accumulation table full 2026-11-04 06:36:18,2026-11-04 06:36:18,2026-11-04 06:51:59,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-04 06:43:24,2026-11-04 06:43:24,2026-11-04 06:54:25,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-04 06:46:23,2026-11-04 06:46:23,2026-11-04 06:57:50,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-04 06:50:55,2026-11-04 06:50:55,2026-11-04 07:15:27,CAP3,TORQUE_DEV,Information
+Depyro tunnel belt speed deviation 2026-11-04 06:55:26,2026-11-04 06:55:26,2026-11-04 07:17:25,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 check-weigh reject rate high 2026-11-04 07:43:50,2026-11-04 07:43:50,2026-11-04 07:47:23,FIL3,CHECKWEIGH_REJ,Minor
+Inspection 3 camera 2 fault 2026-11-04 07:52:24,2026-11-04 07:52:24,2026-11-04 08:20:44,INS3,CAMERA_FAULT,Minor
+Filler 3 stopper bowl level low 2026-11-04 08:03:03,2026-11-04 08:03:03,2026-11-04 08:08:55,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-04 08:17:35,2026-11-04 08:17:35,2026-11-04 08:19:46,CAP3,TORQUE_DEV,Information
+Filler 3 check-weigh reject rate high 2026-11-04 08:18:37,2026-11-04 08:18:37,2026-11-04 08:31:58,FIL3,CHECKWEIGH_REJ,Minor
+RABS 3 differential pressure low 2026-11-04 08:22:20,2026-11-04 08:22:20,2026-11-04 08:46:30,RAB3,DP_LOW,Critical
+Inspection 3 reject bin full 2026-11-04 08:26:56,2026-11-04 08:26:56,2026-11-04 08:53:58,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-04 08:27:33,2026-11-04 08:27:33,2026-11-04 08:42:08,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-04 08:30:27,2026-11-04 08:30:27,2026-11-04 08:32:20,FIL3,CHECKWEIGH_REJ,Minor
+Vial washer final rinse conductivity high 2026-11-04 08:40:41,2026-11-04 08:40:41,2026-11-04 09:00:51,WSH2,FINAL_RINSE_COND,Minor
+Conveyor 3 accumulation table full 2026-11-04 08:41:39,2026-11-04 08:41:39,2026-11-04 08:49:58,CONV3,ACCUM_FULL,Information
+Inspection 3 reject bin full 2026-11-04 08:57:55,2026-11-04 08:57:55,2026-11-04 08:57:58,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-04 08:58:03,2026-11-04 08:58:03,2026-11-04 08:58:06,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-04 08:58:10,2026-11-04 08:58:10,2026-11-04 08:58:13,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-04 08:58:13,2026-11-04 08:58:13,2026-11-04 08:58:16,INS3,REJECT_BIN_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-04 09:24:51,2026-11-04 09:24:51,2026-11-04 09:32:40,FIL3,CHECKWEIGH_REJ,Minor
+Conveyor 3 accumulation table full 2026-11-04 09:25:52,2026-11-04 09:25:52,2026-11-04 09:32:45,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-04 09:43:28,2026-11-04 09:43:28,2026-11-04 10:12:07,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-04 09:52:17,2026-11-04 09:52:17,2026-11-04 10:16:04,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-04 09:55:34,2026-11-04 09:55:34,2026-11-04 10:06:28,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-04 10:12:38,2026-11-04 10:12:38,2026-11-04 10:30:34,CONV3,ACCUM_FULL,Information
+Filler 3 filling needle blocked 2026-11-04 10:16:06,2026-11-04 10:16:06,2026-11-04 10:44:08,FIL3,NEEDLE_BLOCK,Critical
+Conveyor 3 accumulation table full 2026-11-04 10:17:15,2026-11-04 10:17:15,2026-11-04 10:40:43,CONV3,ACCUM_FULL,Information
+Inspection 3 reject bin full 2026-11-04 10:23:27,2026-11-04 10:23:27,2026-11-04 10:45:20,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-04 10:40:02,2026-11-04 10:40:02,2026-11-04 11:05:30,FIL3,STOPPER_BOWL_LOW,Information
+Vial washer final rinse conductivity high 2026-11-04 10:49:48,2026-11-04 10:49:48,2026-11-04 11:18:54,WSH2,FINAL_RINSE_COND,Minor
+Filler 3 stopper bowl level low 2026-11-04 10:56:23,2026-11-04 10:56:23,2026-11-04 11:19:18,FIL3,STOPPER_BOWL_LOW,Information
+Depyro tunnel belt speed deviation 2026-11-04 10:56:58,2026-11-04 10:56:58,2026-11-04 11:09:43,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-04 10:58:02,2026-11-04 10:58:02,2026-11-04 11:25:14,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-04 11:24:06,2026-11-04 11:24:06,2026-11-04 11:53:28,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-04 11:25:07,2026-11-04 11:25:07,2026-11-04 11:31:38,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-04 11:28:07,2026-11-04 11:28:07,2026-11-04 11:46:49,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-04 11:45:27,2026-11-04 11:45:27,2026-11-04 11:53:09,CONV3,ACCUM_FULL,Information
+RABS 3 glove integrity test failed 2026-11-04 11:53:12,2026-11-04 11:53:12,2026-11-04 12:15:32,RAB3,GLOVE_INTEGRITY,Critical
+Vial washer final rinse conductivity high 2026-11-04 11:55:59,2026-11-04 11:55:59,2026-11-04 12:18:51,WSH2,FINAL_RINSE_COND,Minor
+Purified water TOC high 2026-11-04 11:57:24,2026-11-04 11:57:24,2026-11-04 12:04:14,PW,TOC_HIGH,Minor
+Capper 3 torque deviation 2026-11-04 12:05:40,2026-11-04 12:05:40,2026-11-04 12:35:25,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-04 12:25:29,2026-11-04 12:25:29,2026-11-04 12:29:15,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-04 12:25:51,2026-11-04 12:25:51,2026-11-04 12:49:04,CAP3,TORQUE_DEV,Information
+RABS 3 differential pressure low 2026-11-04 12:27:40,2026-11-04 12:27:40,2026-11-04 12:45:39,RAB3,DP_LOW,Critical
+RABS 3 glove integrity test failed 2026-11-04 12:44:34,2026-11-04 12:44:34,2026-11-04 13:02:03,RAB3,GLOVE_INTEGRITY,Critical
+Conveyor 3 accumulation table full 2026-11-04 12:46:44,2026-11-04 12:46:44,2026-11-04 12:57:53,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-04 12:51:23,2026-11-04 12:51:23,2026-11-04 13:07:23,CAP3,TORQUE_DEV,Information
+Depyro tunnel belt speed deviation 2026-11-04 12:55:31,2026-11-04 12:55:31,2026-11-04 13:17:13,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-04 12:56:42,2026-11-04 12:56:42,2026-11-04 13:22:45,CONV3,ACCUM_FULL,Information
+Inspection 3 reject bin full 2026-11-04 13:30:45,2026-11-04 13:30:45,2026-11-04 13:36:12,INS3,REJECT_BIN_FULL,Information
+Vial washer final rinse conductivity high 2026-11-04 13:41:45,2026-11-04 13:41:45,2026-11-04 13:53:38,WSH2,FINAL_RINSE_COND,Minor
+Filler 3 stopper bowl level low 2026-11-04 13:43:52,2026-11-04 13:43:52,2026-11-04 13:53:19,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-04 13:45:02,2026-11-04 13:45:02,2026-11-04 14:07:02,FIL3,STOPPER_BOWL_LOW,Information
+Clean dry air header pressure low 2026-11-04 13:49:12,2026-11-04 13:49:12,2026-11-04 14:17:58,CDA,HDR_PRESS_LO,Minor
+RABS 3 differential pressure low 2026-11-04 13:52:15,2026-11-04 13:52:15,2026-11-04 13:59:43,RAB3,DP_LOW,Critical
+Clean dry air header pressure low 2026-11-04 14:03:00,2026-11-04 14:03:00,2026-11-04 14:18:00,CDA,HDR_PRESS_LO,Minor
+Filler 3 check-weigh reject rate high 2026-11-04 14:03:10,2026-11-04 14:03:10,2026-11-04 14:08:20,FIL3,CHECKWEIGH_REJ,Minor
+Capper 3 torque deviation 2026-11-04 14:03:17,2026-11-04 14:03:17,2026-11-04 14:06:32,CAP3,TORQUE_DEV,Information
+Filler 3 filling needle blocked 2026-11-04 14:03:20,2026-11-04 14:03:20,2026-11-04 14:08:57,FIL3,NEEDLE_BLOCK,Critical
+Vial washer final rinse conductivity high 2026-11-04 14:03:20,2026-11-04 14:03:20,2026-11-04 14:20:16,WSH2,FINAL_RINSE_COND,Minor
+Inspection 3 camera 2 fault 2026-11-04 14:03:30,2026-11-04 14:03:30,2026-11-04 14:05:21,INS3,CAMERA_FAULT,Minor
+Filler 3 filling needle blocked 2026-11-04 14:03:37,2026-11-04 14:03:37,2026-11-04 14:11:46,FIL3,NEEDLE_BLOCK,Critical
+Capper 3 torque deviation 2026-11-04 14:03:38,2026-11-04 14:03:38,2026-11-04 14:07:00,CAP3,TORQUE_DEV,Information
+Filler 3 filling needle blocked 2026-11-04 14:03:38,2026-11-04 14:03:38,2026-11-04 14:12:18,FIL3,NEEDLE_BLOCK,Critical
+Depyro tunnel belt speed deviation 2026-11-04 14:03:42,2026-11-04 14:03:42,2026-11-04 14:11:29,TUN1,BELT_SPEED_DEV,Minor
+Capper 3 torque deviation 2026-11-04 14:04:02,2026-11-04 14:04:02,2026-11-04 14:07:22,CAP3,TORQUE_DEV,Information
+Capper 3 torque deviation 2026-11-04 14:04:03,2026-11-04 14:04:03,2026-11-04 14:11:15,CAP3,TORQUE_DEV,Information
+Capper 3 torque deviation 2026-11-04 14:04:07,2026-11-04 14:04:07,2026-11-04 14:12:02,CAP3,TORQUE_DEV,Information
+Filler 3 check-weigh reject rate high 2026-11-04 14:04:17,2026-11-04 14:04:17,2026-11-04 14:12:43,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 filling needle blocked 2026-11-04 14:04:41,2026-11-04 14:04:41,2026-11-04 14:14:19,FIL3,NEEDLE_BLOCK,Critical
+Capper 3 torque deviation 2026-11-04 14:04:43,2026-11-04 14:04:43,2026-11-04 14:18:47,CAP3,TORQUE_DEV,Information
+Capper 3 torque deviation 2026-11-04 14:04:45,2026-11-04 14:04:45,2026-11-04 14:19:21,CAP3,TORQUE_DEV,Information
+Nitrogen supply pressure low 2026-11-04 14:04:54,2026-11-04 14:04:54,2026-11-04 14:17:32,N2,SUPPLY_PRESS_LO,Minor
+RABS 3 differential pressure low 2026-11-04 14:04:58,2026-11-04 14:04:58,2026-11-04 14:06:23,RAB3,DP_LOW,Critical
+Inspection 3 camera 2 fault 2026-11-04 14:05:10,2026-11-04 14:05:10,2026-11-04 14:14:31,INS3,CAMERA_FAULT,Minor
+RABS 3 differential pressure low 2026-11-04 14:05:13,2026-11-04 14:05:13,2026-11-04 14:08:21,RAB3,DP_LOW,Critical
+Nitrogen supply pressure low 2026-11-04 14:05:18,2026-11-04 14:05:18,2026-11-04 14:23:06,N2,SUPPLY_PRESS_LO,Minor
+Conveyor 3 accumulation table full 2026-11-04 14:05:19,2026-11-04 14:05:19,2026-11-04 14:17:21,CONV3,ACCUM_FULL,Information
+RABS 3 differential pressure low 2026-11-04 14:05:23,2026-11-04 14:05:23,2026-11-04 14:09:22,RAB3,DP_LOW,Critical
+Filler 3 check-weigh reject rate high 2026-11-04 14:05:40,2026-11-04 14:05:40,2026-11-04 14:14:10,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 check-weigh reject rate high 2026-11-04 14:05:40,2026-11-04 14:05:40,2026-11-04 14:15:08,FIL3,CHECKWEIGH_REJ,Minor
+Depyro tunnel belt speed deviation 2026-11-04 14:06:04,2026-11-04 14:06:04,2026-11-04 14:13:56,TUN1,BELT_SPEED_DEV,Minor
+Capper 3 torque deviation 2026-11-04 14:06:21,2026-11-04 14:06:21,2026-11-04 14:20:09,CAP3,TORQUE_DEV,Information
+Capper 3 torque deviation 2026-11-04 14:06:29,2026-11-04 14:06:29,2026-11-04 14:20:30,CAP3,TORQUE_DEV,Information
+Inspection 3 camera 2 fault 2026-11-04 14:06:37,2026-11-04 14:06:37,2026-11-04 14:17:15,INS3,CAMERA_FAULT,Minor
+Capper 3 torque deviation 2026-11-04 14:06:49,2026-11-04 14:06:49,2026-11-04 14:22:53,CAP3,TORQUE_DEV,Information
+RABS 3 differential pressure low 2026-11-04 14:06:58,2026-11-04 14:06:58,2026-11-04 14:14:20,RAB3,DP_LOW,Critical
+Filler 3 filling needle blocked 2026-11-04 14:07:02,2026-11-04 14:07:02,2026-11-04 14:18:01,FIL3,NEEDLE_BLOCK,Critical
+Filler 3 filling needle blocked 2026-11-04 14:07:03,2026-11-04 14:07:03,2026-11-04 14:20:05,FIL3,NEEDLE_BLOCK,Critical
+Nitrogen supply pressure low 2026-11-04 14:07:06,2026-11-04 14:07:06,2026-11-04 14:24:27,N2,SUPPLY_PRESS_LO,Minor
+Depyro tunnel belt speed deviation 2026-11-04 14:07:11,2026-11-04 14:07:11,2026-11-04 14:17:18,TUN1,BELT_SPEED_DEV,Minor
+RABS 3 differential pressure low 2026-11-04 14:07:16,2026-11-04 14:07:16,2026-11-04 14:18:22,RAB3,DP_LOW,Critical
+Depyro tunnel belt speed deviation 2026-11-04 14:07:25,2026-11-04 14:07:25,2026-11-04 14:29:30,TUN1,BELT_SPEED_DEV,Minor
+Nitrogen supply pressure low 2026-11-04 14:07:32,2026-11-04 14:07:32,2026-11-04 14:24:54,N2,SUPPLY_PRESS_LO,Minor
+Inspection 3 camera 2 fault 2026-11-04 14:07:35,2026-11-04 14:07:35,2026-11-04 14:28:30,INS3,CAMERA_FAULT,Minor
+Filler 3 check-weigh reject rate high 2026-11-04 14:07:36,2026-11-04 14:07:36,2026-11-04 14:27:43,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 filling needle blocked 2026-11-04 14:07:49,2026-11-04 14:07:49,2026-11-04 14:26:15,FIL3,NEEDLE_BLOCK,Critical
+Filler 3 check-weigh reject rate high 2026-11-04 14:07:52,2026-11-04 14:07:52,2026-11-04 14:30:24,FIL3,CHECKWEIGH_REJ,Minor
+Capper 3 torque deviation 2026-11-04 14:07:56,2026-11-04 14:07:56,2026-11-04 14:25:16,CAP3,TORQUE_DEV,Information
+RABS 3 differential pressure low 2026-11-04 14:08:16,2026-11-04 14:08:16,2026-11-04 14:26:13,RAB3,DP_LOW,Critical
+Capper 3 torque deviation 2026-11-04 14:08:26,2026-11-04 14:08:26,2026-11-04 14:27:45,CAP3,TORQUE_DEV,Information
+Depyro tunnel belt speed deviation 2026-11-04 14:08:28,2026-11-04 14:08:28,2026-11-04 14:33:39,TUN1,BELT_SPEED_DEV,Minor
+Capper 3 torque deviation 2026-11-04 14:08:35,2026-11-04 14:08:35,2026-11-04 14:30:46,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-04 14:08:36,2026-11-04 14:08:36,2026-11-04 14:20:42,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-04 14:08:36,2026-11-04 14:08:36,2026-11-04 14:33:46,CAP3,TORQUE_DEV,Information
+Filler 3 check-weigh reject rate high 2026-11-04 14:08:39,2026-11-04 14:08:39,2026-11-04 14:34:39,FIL3,CHECKWEIGH_REJ,Minor
+Conveyor 3 accumulation table full 2026-11-04 14:08:45,2026-11-04 14:08:45,2026-11-04 14:21:48,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-04 14:08:59,2026-11-04 14:08:59,2026-11-04 14:22:23,CONV3,ACCUM_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-04 14:09:08,2026-11-04 14:09:08,2026-11-04 14:35:33,FIL3,CHECKWEIGH_REJ,Minor
+Depyro tunnel belt speed deviation 2026-11-04 14:09:12,2026-11-04 14:09:12,2026-11-04 14:34:24,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-04 14:09:13,2026-11-04 14:09:13,2026-11-04 14:23:52,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-04 14:09:15,2026-11-04 14:09:15,2026-11-04 14:34:48,TUN1,BELT_SPEED_DEV,Minor
+RABS 3 differential pressure low 2026-11-04 14:09:32,2026-11-04 14:09:32,2026-11-04 14:27:57,RAB3,DP_LOW,Critical
+Filler 3 filling needle blocked 2026-11-04 14:09:45,2026-11-04 14:09:45,2026-11-04 14:26:49,FIL3,NEEDLE_BLOCK,Critical
+Filler 3 filling needle blocked 2026-11-04 14:09:48,2026-11-04 14:09:48,2026-11-04 14:29:09,FIL3,NEEDLE_BLOCK,Critical
+Conveyor 3 accumulation table full 2026-11-04 14:09:56,2026-11-04 14:09:56,2026-11-04 14:35:13,CONV3,ACCUM_FULL,Information
+Inspection 3 camera 2 fault 2026-11-04 14:10:00,2026-11-04 14:10:00,2026-11-04 14:30:29,INS3,CAMERA_FAULT,Minor
+Nitrogen supply pressure low 2026-11-04 14:10:27,2026-11-04 14:10:27,2026-11-04 14:33:29,N2,SUPPLY_PRESS_LO,Minor
+RABS 3 differential pressure low 2026-11-04 14:10:33,2026-11-04 14:10:33,2026-11-04 14:30:50,RAB3,DP_LOW,Critical
+Depyro tunnel belt speed deviation 2026-11-04 14:10:41,2026-11-04 14:10:41,2026-11-04 14:36:49,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 check-weigh reject rate high 2026-11-04 14:10:45,2026-11-04 14:10:45,2026-11-04 14:35:39,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 check-weigh reject rate high 2026-11-04 14:11:39,2026-11-04 14:11:39,2026-11-04 14:35:58,FIL3,CHECKWEIGH_REJ,Minor
+RABS 3 differential pressure low 2026-11-04 14:11:49,2026-11-04 14:11:49,2026-11-04 14:33:26,RAB3,DP_LOW,Critical
+RABS 3 differential pressure low 2026-11-04 14:12:07,2026-11-04 14:12:07,2026-11-04 14:33:59,RAB3,DP_LOW,Critical
+Conveyor 3 accumulation table full 2026-11-04 14:12:08,2026-11-04 14:12:08,2026-11-04 14:36:34,CONV3,ACCUM_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-04 14:12:16,2026-11-04 14:12:16,2026-11-04 14:39:31,FIL3,CHECKWEIGH_REJ,Minor
+Inspection 3 camera 2 fault 2026-11-04 14:12:18,2026-11-04 14:12:18,2026-11-04 14:35:17,INS3,CAMERA_FAULT,Minor
+Filler 3 filling needle blocked 2026-11-04 14:12:45,2026-11-04 14:12:45,2026-11-04 14:36:50,FIL3,NEEDLE_BLOCK,Critical
+Vial washer final rinse conductivity high 2026-11-04 14:31:00,2026-11-04 14:31:00,2026-11-04 14:39:20,WSH2,FINAL_RINSE_COND,Minor
+Filler 3 stopper bowl level low 2026-11-04 14:37:44,2026-11-04 14:37:44,2026-11-04 14:55:37,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-04 14:44:44,2026-11-04 14:44:44,2026-11-04 14:55:29,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-04 14:50:39,2026-11-04 14:50:39,2026-11-04 14:56:13,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-04 15:07:07,2026-11-04 15:07:07,2026-11-04 15:20:36,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-04 15:07:28,2026-11-04 15:07:28,2026-11-04 15:20:50,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-04 15:13:40,2026-11-04 15:13:40,2026-11-04 15:30:02,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-04 15:24:47,2026-11-04 15:24:47,2026-11-04 15:30:10,FIL3,CHECKWEIGH_REJ,Minor
+Inspection 3 reject bin full 2026-11-04 15:25:14,2026-11-04 15:25:14,2026-11-04 15:25:17,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-04 15:25:21,2026-11-04 15:25:21,2026-11-04 15:25:24,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-04 15:25:32,2026-11-04 15:25:32,2026-11-04 15:25:35,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-04 15:25:35,2026-11-04 15:25:35,2026-11-04 15:25:38,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-04 15:25:42,2026-11-04 15:25:42,2026-11-04 15:25:45,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-04 15:53:11,2026-11-04 15:53:11,2026-11-04 16:13:13,INS3,REJECT_BIN_FULL,Information
+Conveyor 3 accumulation table full 2026-11-04 16:14:42,2026-11-04 16:14:42,2026-11-04 16:36:15,CONV3,ACCUM_FULL,Information
+Vial washer final rinse conductivity high 2026-11-04 16:20:10,2026-11-04 16:20:10,2026-11-04 16:22:29,WSH2,FINAL_RINSE_COND,Minor
+Inspection 3 reject bin full 2026-11-04 16:21:18,2026-11-04 16:21:18,2026-11-04 16:40:01,INS3,REJECT_BIN_FULL,Information
+Capper 3 torque deviation 2026-11-04 16:26:00,2026-11-04 16:26:00,2026-11-04 16:31:46,CAP3,TORQUE_DEV,Information
+Capper 3 torque deviation 2026-11-04 16:29:04,2026-11-04 16:29:04,2026-11-04 16:43:28,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-04 17:04:58,2026-11-04 17:04:58,2026-11-04 17:25:51,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-04 17:08:08,2026-11-04 17:08:08,2026-11-04 17:26:13,CONV3,ACCUM_FULL,Information
+Inspection 3 reject bin full 2026-11-04 17:09:19,2026-11-04 17:09:19,2026-11-04 17:09:22,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-04 17:09:28,2026-11-04 17:09:28,2026-11-04 17:09:31,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-04 17:09:31,2026-11-04 17:09:31,2026-11-04 17:09:34,INS3,REJECT_BIN_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-04 17:17:37,2026-11-04 17:17:37,2026-11-04 17:31:11,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 stopper bowl level low 2026-11-04 17:20:43,2026-11-04 17:20:43,2026-11-04 17:41:38,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-04 17:23:32,2026-11-04 17:23:32,2026-11-04 17:44:45,CONV3,ACCUM_FULL,Information
+Clean dry air header pressure low 2026-11-04 17:28:29,2026-11-04 17:28:29,2026-11-04 17:54:06,CDA,HDR_PRESS_LO,Minor
+Depyro tunnel belt speed deviation 2026-11-04 17:28:54,2026-11-04 17:28:54,2026-11-04 17:51:22,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-04 17:38:43,2026-11-04 17:38:43,2026-11-04 17:44:54,CONV3,ACCUM_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-04 17:51:59,2026-11-04 17:51:59,2026-11-04 17:59:29,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 check-weigh reject rate high 2026-11-04 17:52:08,2026-11-04 17:52:08,2026-11-04 18:07:13,FIL3,CHECKWEIGH_REJ,Minor
+Inspection 3 camera 2 fault 2026-11-04 18:01:09,2026-11-04 18:01:09,2026-11-04 18:31:06,INS3,CAMERA_FAULT,Minor
+Filler 3 stopper bowl level low 2026-11-04 18:11:23,2026-11-04 18:11:23,2026-11-04 18:30:05,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-04 18:13:11,2026-11-04 18:13:11,2026-11-04 18:32:07,FIL3,CHECKWEIGH_REJ,Minor
+Clean dry air header pressure low 2026-11-04 18:16:49,2026-11-04 18:16:49,2026-11-04 18:36:00,CDA,HDR_PRESS_LO,Minor
+Inspection 3 reject bin full 2026-11-04 18:20:02,2026-11-04 18:20:02,2026-11-04 18:41:51,INS3,REJECT_BIN_FULL,Information
+Clean dry air header pressure low 2026-11-04 18:25:08,2026-11-04 18:25:08,2026-11-04 18:45:10,CDA,HDR_PRESS_LO,Minor
+Purified water TOC high 2026-11-04 18:27:52,2026-11-04 18:27:52,2026-11-04 18:55:11,PW,TOC_HIGH,Minor
+Filler 3 stopper bowl level low 2026-11-04 18:30:29,2026-11-04 18:30:29,2026-11-04 18:42:18,FIL3,STOPPER_BOWL_LOW,Information
+RABS 3 differential pressure low 2026-11-04 18:35:31,2026-11-04 18:35:31,2026-11-04 18:46:20,RAB3,DP_LOW,Critical
+Capper 3 torque deviation 2026-11-04 18:36:31,2026-11-04 18:36:31,2026-11-04 18:50:59,CAP3,TORQUE_DEV,Information
+Clean dry air header pressure low 2026-11-04 18:49:38,2026-11-04 18:49:38,2026-11-04 19:00:32,CDA,HDR_PRESS_LO,Minor
+Clean dry air header pressure low 2026-11-04 18:49:58,2026-11-04 18:49:58,2026-11-04 19:02:47,CDA,HDR_PRESS_LO,Minor
+Capper 3 torque deviation 2026-11-04 19:09:47,2026-11-04 19:09:47,2026-11-04 19:18:05,CAP3,TORQUE_DEV,Information
+RABS 3 glove integrity test failed 2026-11-04 19:11:31,2026-11-04 19:11:31,2026-11-04 19:17:12,RAB3,GLOVE_INTEGRITY,Critical
+Conveyor 3 accumulation table full 2026-11-04 19:12:25,2026-11-04 19:12:25,2026-11-04 19:21:41,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-04 19:12:49,2026-11-04 19:12:49,2026-11-04 19:35:35,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-04 19:14:51,2026-11-04 19:14:51,2026-11-04 19:40:20,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-04 19:19:46,2026-11-04 19:19:46,2026-11-04 19:20:56,CAP3,TORQUE_DEV,Information
+Nitrogen supply pressure low 2026-11-04 19:45:27,2026-11-04 19:45:27,2026-11-04 20:00:20,N2,SUPPLY_PRESS_LO,Minor
+Conveyor 3 accumulation table full 2026-11-04 19:53:36,2026-11-04 19:53:36,2026-11-04 20:10:53,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-04 20:01:41,2026-11-04 20:01:41,2026-11-04 20:13:38,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-04 20:04:16,2026-11-04 20:04:16,2026-11-04 20:27:31,FIL3,STOPPER_BOWL_LOW,Information
+RABS 3 glove integrity test failed 2026-11-04 20:10:50,2026-11-04 20:10:50,2026-11-04 20:17:48,RAB3,GLOVE_INTEGRITY,Critical
+Conveyor 3 accumulation table full 2026-11-04 20:15:00,2026-11-04 20:15:00,2026-11-04 20:35:45,CONV3,ACCUM_FULL,Information
+Vial washer final rinse conductivity high 2026-11-04 20:18:53,2026-11-04 20:18:53,2026-11-04 20:21:09,WSH2,FINAL_RINSE_COND,Minor
+RABS 3 differential pressure low 2026-11-04 20:18:57,2026-11-04 20:18:57,2026-11-04 20:31:23,RAB3,DP_LOW,Critical
+Nitrogen supply pressure low 2026-11-04 20:21:32,2026-11-04 20:21:32,2026-11-04 20:40:25,N2,SUPPLY_PRESS_LO,Minor
+Purified water TOC high 2026-11-04 20:26:46,2026-11-04 20:26:46,2026-11-04 20:43:44,PW,TOC_HIGH,Minor
+Conveyor 3 accumulation table full 2026-11-04 20:29:13,2026-11-04 20:29:13,2026-11-04 20:44:32,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-04 20:39:20,2026-11-04 20:39:20,2026-11-04 20:40:48,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-04 20:49:35,2026-11-04 20:49:35,2026-11-04 20:56:34,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-04 20:56:51,2026-11-04 20:56:51,2026-11-04 21:26:04,CAP3,TORQUE_DEV,Information
+Inspection 3 reject bin full 2026-11-04 21:01:09,2026-11-04 21:01:09,2026-11-04 21:24:59,INS3,REJECT_BIN_FULL,Information
+Nitrogen supply pressure low 2026-11-04 21:01:55,2026-11-04 21:01:55,2026-11-04 21:13:57,N2,SUPPLY_PRESS_LO,Minor
+Filler 3 stopper bowl level low 2026-11-04 21:23:02,2026-11-04 21:23:02,2026-11-04 21:32:04,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-04 21:27:36,2026-11-04 21:27:36,2026-11-04 21:38:54,FIL3,CHECKWEIGH_REJ,Minor
+RABS 3 differential pressure low 2026-11-04 21:34:19,2026-11-04 21:34:19,2026-11-04 21:57:37,RAB3,DP_LOW,Critical
+Filler 3 check-weigh reject rate high 2026-11-04 21:37:44,2026-11-04 21:37:44,2026-11-04 21:54:37,FIL3,CHECKWEIGH_REJ,Minor
+Inspection 3 camera 2 fault 2026-11-04 21:40:33,2026-11-04 21:40:33,2026-11-04 22:05:33,INS3,CAMERA_FAULT,Minor
+Capper 3 torque deviation 2026-11-04 21:51:51,2026-11-04 21:51:51,2026-11-04 22:05:23,CAP3,TORQUE_DEV,Information
+Filler 3 filling needle blocked 2026-11-04 21:59:11,2026-11-04 21:59:11,2026-11-04 22:16:30,FIL3,NEEDLE_BLOCK,Critical
+Conveyor 3 accumulation table full 2026-11-04 22:00:28,2026-11-04 22:00:28,2026-11-04 22:15:39,CONV3,ACCUM_FULL,Information
+WFI loop return temperature low 2026-11-04 22:09:47,2026-11-04 22:09:47,2026-11-04 22:38:09,WFI,LOOP_TEMP_LO,Minor
+Filler 3 filling needle blocked 2026-11-04 22:18:10,2026-11-04 22:18:10,2026-11-04 22:42:23,FIL3,NEEDLE_BLOCK,Critical
+Conveyor 3 accumulation table full 2026-11-04 22:28:59,2026-11-04 22:28:59,2026-11-04 22:42:21,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-04 22:33:32,2026-11-04 22:33:32,2026-11-04 22:49:35,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-04 22:34:27,2026-11-04 22:34:27,2026-11-04 22:47:55,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-04 22:41:00,2026-11-04 22:41:00,2026-11-04 22:59:45,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-04 22:41:21,2026-11-04 22:41:21,2026-11-04 22:41:24,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-04 22:41:27,2026-11-04 22:41:27,2026-11-04 22:41:30,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-04 22:41:35,2026-11-04 22:41:35,2026-11-04 22:41:38,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-04 22:41:36,2026-11-04 22:41:36,2026-11-04 22:41:39,INS3,REJECT_BIN_FULL,Information
+Capper 3 torque deviation 2026-11-04 22:45:29,2026-11-04 22:45:29,2026-11-04 22:53:47,CAP3,TORQUE_DEV,Information
+Depyro tunnel belt speed deviation 2026-11-04 23:03:06,2026-11-04 23:03:06,2026-11-04 23:19:34,TUN1,BELT_SPEED_DEV,Minor
+Inspection 3 camera 2 fault 2026-11-04 23:04:12,2026-11-04 23:04:12,2026-11-04 23:24:16,INS3,CAMERA_FAULT,Minor
+Conveyor 3 accumulation table full 2026-11-04 23:08:58,2026-11-04 23:08:58,2026-11-04 23:23:28,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-04 23:11:14,2026-11-04 23:11:14,2026-11-04 23:31:58,FIL3,STOPPER_BOWL_LOW,Information
+Depyro tunnel belt speed deviation 2026-11-04 23:11:49,2026-11-04 23:11:49,2026-11-04 23:31:17,TUN1,BELT_SPEED_DEV,Minor
+Purified water TOC high 2026-11-04 23:51:20,2026-11-04 23:51:20,2026-11-05 00:08:26,PW,TOC_HIGH,Minor
+Inspection 3 camera 2 fault 2026-11-04 23:51:34,2026-11-04 23:51:34,2026-11-05 00:18:42,INS3,CAMERA_FAULT,Minor
+Conveyor 3 accumulation table full 2026-11-04 23:59:28,2026-11-04 23:59:28,2026-11-05 00:13:14,CONV3,ACCUM_FULL,Information
+Inspection 3 reject bin full 2026-11-05 00:37:29,2026-11-05 00:37:29,2026-11-05 00:51:18,INS3,REJECT_BIN_FULL,Information
+Clean dry air header pressure low 2026-11-05 00:38:07,2026-11-05 00:38:07,2026-11-05 00:43:39,CDA,HDR_PRESS_LO,Minor
+Inspection 3 reject bin full 2026-11-05 00:46:16,2026-11-05 00:46:16,2026-11-05 01:05:36,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-05 00:50:07,2026-11-05 00:50:07,2026-11-05 01:06:56,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-05 00:50:08,2026-11-05 00:50:08,2026-11-05 01:19:36,FIL3,STOPPER_BOWL_LOW,Information
+RABS 3 glove integrity test failed 2026-11-05 00:58:45,2026-11-05 00:58:45,2026-11-05 01:12:41,RAB3,GLOVE_INTEGRITY,Critical
+Filler 3 check-weigh reject rate high 2026-11-05 01:12:05,2026-11-05 01:12:05,2026-11-05 01:18:22,FIL3,CHECKWEIGH_REJ,Minor
+Purified water TOC high 2026-11-05 01:14:34,2026-11-05 01:14:34,2026-11-05 01:16:39,PW,TOC_HIGH,Minor
+Depyro tunnel belt speed deviation 2026-11-05 01:27:19,2026-11-05 01:27:19,2026-11-05 01:36:31,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-05 01:29:06,2026-11-05 01:29:06,2026-11-05 01:45:20,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-05 01:36:06,2026-11-05 01:36:06,2026-11-05 01:45:27,CAP3,TORQUE_DEV,Information
+Inspection 3 camera 2 fault 2026-11-05 01:46:29,2026-11-05 01:46:29,2026-11-05 02:05:54,INS3,CAMERA_FAULT,Minor
+Conveyor 3 accumulation table full 2026-11-05 01:48:22,2026-11-05 01:48:22,2026-11-05 01:54:08,CONV3,ACCUM_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-05 01:53:45,2026-11-05 01:53:45,2026-11-05 02:14:27,FIL3,CHECKWEIGH_REJ,Minor
+Capper 3 torque deviation 2026-11-05 02:00:46,2026-11-05 02:00:46,2026-11-05 02:09:51,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-05 02:03:32,2026-11-05 02:03:32,2026-11-05 02:12:04,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-05 02:07:38,2026-11-05 02:07:38,2026-11-05 02:30:00,FIL3,CHECKWEIGH_REJ,Minor
+RABS 3 glove integrity test failed 2026-11-05 02:16:22,2026-11-05 02:16:22,2026-11-05 02:29:07,RAB3,GLOVE_INTEGRITY,Critical
+Depyro tunnel hot-zone temperature low 2026-11-05 02:34:56,2026-11-05 02:34:56,2026-11-05 02:54:07,TUN1,HOT_ZONE_TEMP_LO,Critical
+Depyro tunnel belt speed deviation 2026-11-05 02:35:20,2026-11-05 02:35:20,2026-11-05 02:44:28,TUN1,BELT_SPEED_DEV,Minor
+Capper 3 torque deviation 2026-11-05 02:38:13,2026-11-05 02:38:13,2026-11-05 02:50:05,CAP3,TORQUE_DEV,Information
+Inspection 3 camera 2 fault 2026-11-05 02:47:23,2026-11-05 02:47:23,2026-11-05 03:01:13,INS3,CAMERA_FAULT,Minor
+RABS 3 glove integrity test failed 2026-11-05 02:48:57,2026-11-05 02:48:57,2026-11-05 03:10:02,RAB3,GLOVE_INTEGRITY,Critical
+Conveyor 3 accumulation table full 2026-11-05 02:50:55,2026-11-05 02:50:55,2026-11-05 03:19:25,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-05 02:55:42,2026-11-05 02:55:42,2026-11-05 03:10:55,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-05 03:01:58,2026-11-05 03:01:58,2026-11-05 03:11:40,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-05 03:03:43,2026-11-05 03:03:43,2026-11-05 03:13:10,CAP3,TORQUE_DEV,Information
+RABS 3 glove integrity test failed 2026-11-05 03:07:17,2026-11-05 03:07:17,2026-11-05 03:18:56,RAB3,GLOVE_INTEGRITY,Critical
+Capper 3 torque deviation 2026-11-05 03:09:41,2026-11-05 03:09:41,2026-11-05 03:33:37,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-05 03:11:17,2026-11-05 03:11:17,2026-11-05 03:28:38,CONV3,ACCUM_FULL,Information
+WFI loop return temperature low 2026-11-05 03:13:05,2026-11-05 03:13:05,2026-11-05 03:14:36,WFI,LOOP_TEMP_LO,Minor
+Filler 3 stopper bowl level low 2026-11-05 03:14:55,2026-11-05 03:14:55,2026-11-05 03:41:24,FIL3,STOPPER_BOWL_LOW,Information
+Depyro tunnel belt speed deviation 2026-11-05 04:14:35,2026-11-05 04:14:35,2026-11-05 04:39:19,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-05 04:21:43,2026-11-05 04:21:43,2026-11-05 04:41:33,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-05 04:24:42,2026-11-05 04:24:42,2026-11-05 04:43:54,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 check-weigh reject rate high 2026-11-05 04:32:45,2026-11-05 04:32:45,2026-11-05 04:51:15,FIL3,CHECKWEIGH_REJ,Minor
+Depyro tunnel belt speed deviation 2026-11-05 04:49:15,2026-11-05 04:49:15,2026-11-05 05:16:14,TUN1,BELT_SPEED_DEV,Minor
+WFI loop return temperature low 2026-11-05 05:03:20,2026-11-05 05:03:20,2026-11-05 05:15:00,WFI,LOOP_TEMP_LO,Minor
+RABS 3 differential pressure low 2026-11-05 05:07:26,2026-11-05 05:07:26,2026-11-05 05:33:44,RAB3,DP_LOW,Critical
+Filler 3 check-weigh reject rate high 2026-11-05 05:08:39,2026-11-05 05:08:39,2026-11-05 05:19:43,FIL3,CHECKWEIGH_REJ,Minor
+Inspection 3 reject bin full 2026-11-05 05:09:55,2026-11-05 05:09:55,2026-11-05 05:30:21,INS3,REJECT_BIN_FULL,Information
+Vial washer final rinse conductivity high 2026-11-05 05:23:42,2026-11-05 05:23:42,2026-11-05 05:33:29,WSH2,FINAL_RINSE_COND,Minor
+Vial washer final rinse conductivity high 2026-11-05 05:34:48,2026-11-05 05:34:48,2026-11-05 05:51:31,WSH2,FINAL_RINSE_COND,Minor
+Conveyor 3 accumulation table full 2026-11-05 05:36:13,2026-11-05 05:36:13,2026-11-05 05:41:59,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-05 05:46:01,2026-11-05 05:46:01,2026-11-05 06:08:55,TUN1,BELT_SPEED_DEV,Minor
+Vial washer final rinse conductivity high 2026-11-05 06:10:15,2026-11-05 06:10:15,2026-11-05 06:39:10,WSH2,FINAL_RINSE_COND,Minor
+Conveyor 3 accumulation table full 2026-11-05 06:18:45,2026-11-05 06:18:45,2026-11-05 06:24:26,CONV3,ACCUM_FULL,Information
+Filler 3 filling needle blocked 2026-11-05 06:32:58,2026-11-05 06:32:58,2026-11-05 06:34:16,FIL3,NEEDLE_BLOCK,Critical
+Depyro tunnel belt speed deviation 2026-11-05 06:34:52,2026-11-05 06:34:52,2026-11-05 06:56:57,TUN1,BELT_SPEED_DEV,Minor
+Purified water TOC high 2026-11-05 06:42:40,2026-11-05 06:42:40,2026-11-05 07:06:10,PW,TOC_HIGH,Minor
+Filler 3 stopper bowl level low 2026-11-05 06:47:49,2026-11-05 06:47:49,2026-11-05 06:49:13,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-05 06:47:57,2026-11-05 06:47:57,2026-11-05 06:58:44,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-05 06:48:05,2026-11-05 06:48:05,2026-11-05 07:16:36,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-05 07:09:41,2026-11-05 07:09:41,2026-11-05 07:20:32,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-05 07:10:56,2026-11-05 07:10:56,2026-11-05 07:28:34,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-05 07:23:55,2026-11-05 07:23:55,2026-11-05 07:27:36,FIL3,CHECKWEIGH_REJ,Minor
+Inspection 3 camera 2 fault 2026-11-05 07:27:30,2026-11-05 07:27:30,2026-11-05 07:52:17,INS3,CAMERA_FAULT,Minor
+Capper 3 torque deviation 2026-11-05 07:29:29,2026-11-05 07:29:29,2026-11-05 07:52:47,CAP3,TORQUE_DEV,Information
+Capper 3 torque deviation 2026-11-05 08:06:19,2026-11-05 08:06:19,2026-11-05 08:10:30,CAP3,TORQUE_DEV,Information
+Inspection 3 reject bin full 2026-11-05 08:10:19,2026-11-05 08:10:19,2026-11-05 08:13:13,INS3,REJECT_BIN_FULL,Information
+Capper 3 torque deviation 2026-11-05 08:18:06,2026-11-05 08:18:06,2026-11-05 08:36:09,CAP3,TORQUE_DEV,Information
+Capper 3 torque deviation 2026-11-05 08:32:27,2026-11-05 08:32:27,2026-11-05 08:52:45,CAP3,TORQUE_DEV,Information
+Clean dry air header pressure low 2026-11-05 09:01:35,2026-11-05 09:01:35,2026-11-05 09:04:02,CDA,HDR_PRESS_LO,Minor
+Conveyor 3 accumulation table full 2026-11-05 09:03:36,2026-11-05 09:03:36,2026-11-05 09:13:51,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-05 09:03:58,2026-11-05 09:03:58,2026-11-05 09:11:52,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-05 09:10:20,2026-11-05 09:10:20,2026-11-05 09:23:30,FIL3,STOPPER_BOWL_LOW,Information
+RABS 3 differential pressure low 2026-11-05 09:35:23,2026-11-05 09:35:23,2026-11-05 09:39:00,RAB3,DP_LOW,Critical
+RABS 3 differential pressure low 2026-11-05 09:38:07,2026-11-05 09:38:07,2026-11-05 10:02:13,RAB3,DP_LOW,Critical
+Inspection 3 reject bin full 2026-11-05 09:55:34,2026-11-05 09:55:34,2026-11-05 10:23:32,INS3,REJECT_BIN_FULL,Information
+Conveyor 3 accumulation table full 2026-11-05 10:29:54,2026-11-05 10:29:54,2026-11-05 10:56:20,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-05 10:58:04,2026-11-05 10:58:04,2026-11-05 11:06:59,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-05 11:12:06,2026-11-05 11:12:06,2026-11-05 11:39:30,INS3,REJECT_BIN_FULL,Information
+Capper 3 torque deviation 2026-11-05 11:15:09,2026-11-05 11:15:09,2026-11-05 11:32:53,CAP3,TORQUE_DEV,Information
+RABS 3 glove integrity test failed 2026-11-05 11:17:08,2026-11-05 11:17:08,2026-11-05 11:32:52,RAB3,GLOVE_INTEGRITY,Critical
+RABS 3 differential pressure low 2026-11-05 11:18:43,2026-11-05 11:18:43,2026-11-05 11:22:38,RAB3,DP_LOW,Critical
+Filler 3 check-weigh reject rate high 2026-11-05 11:30:06,2026-11-05 11:30:06,2026-11-05 11:53:19,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 check-weigh reject rate high 2026-11-05 11:30:41,2026-11-05 11:30:41,2026-11-05 11:55:26,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 stopper bowl level low 2026-11-05 11:42:28,2026-11-05 11:42:28,2026-11-05 11:54:16,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-05 11:45:55,2026-11-05 11:45:55,2026-11-05 12:02:05,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-05 11:49:21,2026-11-05 11:49:21,2026-11-05 11:55:58,FIL3,CHECKWEIGH_REJ,Minor
+Depyro tunnel belt speed deviation 2026-11-05 11:50:56,2026-11-05 11:50:56,2026-11-05 12:05:51,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-05 11:51:47,2026-11-05 11:51:47,2026-11-05 12:13:09,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-05 11:58:47,2026-11-05 11:58:47,2026-11-05 12:00:12,FIL3,CHECKWEIGH_REJ,Minor
+Inspection 3 reject bin full 2026-11-05 12:01:27,2026-11-05 12:01:27,2026-11-05 12:27:11,INS3,REJECT_BIN_FULL,Information
+Conveyor 3 accumulation table full 2026-11-05 12:19:15,2026-11-05 12:19:15,2026-11-05 12:39:46,CONV3,ACCUM_FULL,Information
+Depyro tunnel hot-zone temperature low 2026-11-05 12:24:18,2026-11-05 12:24:18,2026-11-05 12:52:13,TUN1,HOT_ZONE_TEMP_LO,Critical
+Depyro tunnel belt speed deviation 2026-11-05 12:24:37,2026-11-05 12:24:37,2026-11-05 12:32:34,TUN1,BELT_SPEED_DEV,Minor
+Capper 3 torque deviation 2026-11-05 12:24:54,2026-11-05 12:24:54,2026-11-05 12:30:38,CAP3,TORQUE_DEV,Information
+Filler 3 check-weigh reject rate high 2026-11-05 12:27:19,2026-11-05 12:27:19,2026-11-05 12:30:28,FIL3,CHECKWEIGH_REJ,Minor
+Depyro tunnel hot-zone temperature low 2026-11-05 12:27:32,2026-11-05 12:27:32,2026-11-05 12:53:04,TUN1,HOT_ZONE_TEMP_LO,Critical
+Depyro tunnel belt speed deviation 2026-11-05 12:27:40,2026-11-05 12:27:40,2026-11-05 12:44:58,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 check-weigh reject rate high 2026-11-05 12:28:43,2026-11-05 12:28:43,2026-11-05 12:46:14,FIL3,CHECKWEIGH_REJ,Minor
+Inspection 3 reject bin full 2026-11-05 12:40:28,2026-11-05 12:40:28,2026-11-05 13:06:04,INS3,REJECT_BIN_FULL,Information
+RABS 3 differential pressure low 2026-11-05 12:48:01,2026-11-05 12:48:01,2026-11-05 13:04:38,RAB3,DP_LOW,Critical
+Filler 3 check-weigh reject rate high 2026-11-05 12:48:53,2026-11-05 12:48:53,2026-11-05 13:01:13,FIL3,CHECKWEIGH_REJ,Minor
+Inspection 3 reject bin full 2026-11-05 13:03:03,2026-11-05 13:03:03,2026-11-05 13:19:04,INS3,REJECT_BIN_FULL,Information
+Conveyor 3 accumulation table full 2026-11-05 13:06:11,2026-11-05 13:06:11,2026-11-05 13:17:26,CONV3,ACCUM_FULL,Information
+Purified water TOC high 2026-11-05 13:09:10,2026-11-05 13:09:10,2026-11-05 13:26:31,PW,TOC_HIGH,Minor
+Clean dry air header pressure low 2026-11-05 13:12:04,2026-11-05 13:12:04,2026-11-05 13:23:00,CDA,HDR_PRESS_LO,Minor
+Capper 3 torque deviation 2026-11-05 13:22:17,2026-11-05 13:22:17,2026-11-05 13:34:24,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-05 13:25:54,2026-11-05 13:25:54,2026-11-05 13:39:21,CONV3,ACCUM_FULL,Information
+RABS 3 differential pressure low 2026-11-05 13:26:50,2026-11-05 13:26:50,2026-11-05 13:33:58,RAB3,DP_LOW,Critical
+RABS 3 glove integrity test failed 2026-11-05 13:35:39,2026-11-05 13:35:39,2026-11-05 14:00:49,RAB3,GLOVE_INTEGRITY,Critical
+Conveyor 3 accumulation table full 2026-11-05 13:37:27,2026-11-05 13:37:27,2026-11-05 13:57:41,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-05 13:51:56,2026-11-05 13:51:56,2026-11-05 14:06:24,CONV3,ACCUM_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-05 13:59:39,2026-11-05 13:59:39,2026-11-05 14:25:03,FIL3,CHECKWEIGH_REJ,Minor
+Inspection 3 reject bin full 2026-11-05 14:03:53,2026-11-05 14:03:53,2026-11-05 14:19:26,INS3,REJECT_BIN_FULL,Information
+Inspection 3 camera 2 fault 2026-11-05 14:08:54,2026-11-05 14:08:54,2026-11-05 14:33:30,INS3,CAMERA_FAULT,Minor
+Filler 3 stopper bowl level low 2026-11-05 14:13:04,2026-11-05 14:13:04,2026-11-05 14:38:00,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-05 14:19:23,2026-11-05 14:19:23,2026-11-05 14:19:33,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-05 14:19:30,2026-11-05 14:19:30,2026-11-05 14:19:40,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-05 14:19:37,2026-11-05 14:19:37,2026-11-05 14:19:53,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-05 14:19:50,2026-11-05 14:19:50,2026-11-05 14:25:17,INS3,REJECT_BIN_FULL,Information
+RABS 3 glove integrity test failed 2026-11-05 14:30:27,2026-11-05 14:30:27,2026-11-05 14:35:10,RAB3,GLOVE_INTEGRITY,Critical
+Capper 3 torque deviation 2026-11-05 14:41:43,2026-11-05 14:41:43,2026-11-05 14:48:23,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-05 14:49:43,2026-11-05 14:49:43,2026-11-05 15:16:24,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-05 14:52:49,2026-11-05 14:52:49,2026-11-05 14:54:10,CONV3,ACCUM_FULL,Information
+Filler 3 filling needle blocked 2026-11-05 14:53:37,2026-11-05 14:53:37,2026-11-05 15:13:39,FIL3,NEEDLE_BLOCK,Critical
+RABS 3 differential pressure low 2026-11-05 15:00:18,2026-11-05 15:00:18,2026-11-05 15:14:04,RAB3,DP_LOW,Critical
+Conveyor 3 accumulation table full 2026-11-05 15:04:07,2026-11-05 15:04:07,2026-11-05 15:10:15,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-05 15:07:22,2026-11-05 15:07:22,2026-11-05 15:18:27,FIL3,STOPPER_BOWL_LOW,Information
+Clean dry air header pressure low 2026-11-05 15:11:31,2026-11-05 15:11:31,2026-11-05 15:40:53,CDA,HDR_PRESS_LO,Minor
+Filler 3 stopper bowl level low 2026-11-05 15:33:14,2026-11-05 15:33:14,2026-11-05 15:45:11,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-05 15:37:55,2026-11-05 15:37:55,2026-11-05 15:45:56,FIL3,STOPPER_BOWL_LOW,Information
+Depyro tunnel belt speed deviation 2026-11-05 15:42:53,2026-11-05 15:42:53,2026-11-05 15:54:46,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-05 15:43:25,2026-11-05 15:43:25,2026-11-05 15:50:48,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-05 15:57:58,2026-11-05 15:57:58,2026-11-05 16:24:14,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-05 16:00:07,2026-11-05 16:00:07,2026-11-05 16:12:24,FIL3,STOPPER_BOWL_LOW,Information
+Clean dry air header pressure low 2026-11-05 16:06:26,2026-11-05 16:06:26,2026-11-05 16:34:39,CDA,HDR_PRESS_LO,Minor
+Filler 3 stopper bowl level low 2026-11-05 16:10:26,2026-11-05 16:10:26,2026-11-05 16:24:56,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-05 16:10:40,2026-11-05 16:10:40,2026-11-05 16:27:00,CAP3,TORQUE_DEV,Information
+Inspection 3 reject bin full 2026-11-05 16:17:34,2026-11-05 16:17:34,2026-11-05 16:25:35,INS3,REJECT_BIN_FULL,Information
+Capper 3 torque deviation 2026-11-05 16:20:04,2026-11-05 16:20:04,2026-11-05 16:40:46,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-05 16:20:54,2026-11-05 16:20:54,2026-11-05 16:34:23,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-05 16:23:56,2026-11-05 16:23:56,2026-11-05 16:47:49,TUN1,BELT_SPEED_DEV,Minor
+Vial washer final rinse conductivity high 2026-11-05 16:39:12,2026-11-05 16:39:12,2026-11-05 17:00:34,WSH2,FINAL_RINSE_COND,Minor
+Inspection 3 reject bin full 2026-11-05 16:40:29,2026-11-05 16:40:29,2026-11-05 16:40:32,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-05 16:40:38,2026-11-05 16:40:38,2026-11-05 16:40:41,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-05 16:40:43,2026-11-05 16:40:43,2026-11-05 16:40:46,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-05 16:42:59,2026-11-05 16:42:59,2026-11-05 16:55:51,INS3,REJECT_BIN_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-05 16:46:19,2026-11-05 16:46:19,2026-11-05 17:15:05,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-05 16:54:56,2026-11-05 16:54:56,2026-11-05 17:18:52,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-05 16:56:02,2026-11-05 16:56:02,2026-11-05 17:01:01,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-05 16:57:36,2026-11-05 16:57:36,2026-11-05 17:11:51,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-05 17:01:46,2026-11-05 17:01:46,2026-11-05 17:17:12,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-05 17:03:21,2026-11-05 17:03:21,2026-11-05 17:20:15,CAP3,TORQUE_DEV,Information
+Filler 3 check-weigh reject rate high 2026-11-05 17:04:45,2026-11-05 17:04:45,2026-11-05 17:16:29,FIL3,CHECKWEIGH_REJ,Minor
+Capper 3 torque deviation 2026-11-05 17:18:56,2026-11-05 17:18:56,2026-11-05 17:23:17,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-05 17:24:02,2026-11-05 17:24:02,2026-11-05 17:44:12,FIL3,STOPPER_BOWL_LOW,Information
+Vial washer final rinse conductivity high 2026-11-05 17:29:27,2026-11-05 17:29:27,2026-11-05 17:44:38,WSH2,FINAL_RINSE_COND,Minor
+Depyro tunnel belt speed deviation 2026-11-05 17:38:59,2026-11-05 17:38:59,2026-11-05 17:42:48,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-05 17:45:23,2026-11-05 17:45:23,2026-11-05 17:56:21,CONV3,ACCUM_FULL,Information
+Filler 3 filling needle blocked 2026-11-05 17:45:39,2026-11-05 17:45:39,2026-11-05 17:52:23,FIL3,NEEDLE_BLOCK,Critical
+RABS 3 differential pressure low 2026-11-05 17:57:19,2026-11-05 17:57:19,2026-11-05 18:17:04,RAB3,DP_LOW,Critical
+RABS 3 differential pressure low 2026-11-05 18:02:49,2026-11-05 18:02:49,2026-11-05 18:30:16,RAB3,DP_LOW,Critical
+Nitrogen supply pressure low 2026-11-05 18:08:51,2026-11-05 18:08:51,2026-11-05 18:37:55,N2,SUPPLY_PRESS_LO,Minor
+Conveyor 3 accumulation table full 2026-11-05 18:19:43,2026-11-05 18:19:43,2026-11-05 18:39:21,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-05 18:21:37,2026-11-05 18:21:37,2026-11-05 18:32:46,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-05 18:37:36,2026-11-05 18:37:36,2026-11-05 18:50:29,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-05 18:52:51,2026-11-05 18:52:51,2026-11-05 19:20:19,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 filling needle blocked 2026-11-05 19:05:42,2026-11-05 19:05:42,2026-11-05 19:30:57,FIL3,NEEDLE_BLOCK,Critical
+Depyro tunnel belt speed deviation 2026-11-05 19:12:57,2026-11-05 19:12:57,2026-11-05 19:40:44,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-05 19:14:44,2026-11-05 19:14:44,2026-11-05 19:35:11,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-05 19:18:03,2026-11-05 19:18:03,2026-11-05 19:24:47,FIL3,CHECKWEIGH_REJ,Minor
+Capper 3 torque deviation 2026-11-05 19:21:03,2026-11-05 19:21:03,2026-11-05 19:41:35,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-05 19:23:27,2026-11-05 19:23:27,2026-11-05 19:29:04,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-05 19:48:46,2026-11-05 19:48:46,2026-11-05 19:59:13,CONV3,ACCUM_FULL,Information
+Inspection 3 reject bin full 2026-11-05 19:58:52,2026-11-05 19:58:52,2026-11-05 19:58:55,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-05 19:58:57,2026-11-05 19:58:57,2026-11-05 19:59:00,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-05 19:59:07,2026-11-05 19:59:07,2026-11-05 19:59:10,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-05 19:59:10,2026-11-05 19:59:10,2026-11-05 19:59:13,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-05 19:59:16,2026-11-05 19:59:16,2026-11-05 19:59:19,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-05 19:59:27,2026-11-05 19:59:27,2026-11-05 19:59:30,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-05 20:04:17,2026-11-05 20:04:17,2026-11-05 20:13:48,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-05 20:05:30,2026-11-05 20:05:30,2026-11-05 20:32:29,FIL3,CHECKWEIGH_REJ,Minor
+Inspection 3 reject bin full 2026-11-05 20:19:46,2026-11-05 20:19:46,2026-11-05 20:40:28,INS3,REJECT_BIN_FULL,Information
+Capper 3 torque deviation 2026-11-05 20:27:28,2026-11-05 20:27:28,2026-11-05 20:43:53,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-05 20:28:04,2026-11-05 20:28:04,2026-11-05 20:42:49,CONV3,ACCUM_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-05 20:33:39,2026-11-05 20:33:39,2026-11-05 20:50:10,FIL3,CHECKWEIGH_REJ,Minor
+Inspection 3 reject bin full 2026-11-05 20:56:44,2026-11-05 20:56:44,2026-11-05 21:24:09,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-05 21:11:11,2026-11-05 21:11:11,2026-11-05 21:33:51,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-05 21:19:34,2026-11-05 21:19:34,2026-11-05 21:47:43,INS3,REJECT_BIN_FULL,Information
+Filler 3 filling needle blocked 2026-11-05 21:25:27,2026-11-05 21:25:27,2026-11-05 21:54:36,FIL3,NEEDLE_BLOCK,Critical
+Filler 3 check-weigh reject rate high 2026-11-05 21:27:17,2026-11-05 21:27:17,2026-11-05 21:39:48,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 stopper bowl level low 2026-11-05 21:33:23,2026-11-05 21:33:23,2026-11-05 22:01:17,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-05 21:36:37,2026-11-05 21:36:37,2026-11-05 21:39:11,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-05 21:37:26,2026-11-05 21:37:26,2026-11-05 21:38:59,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-05 21:38:27,2026-11-05 21:38:27,2026-11-05 21:55:01,CONV3,ACCUM_FULL,Information
+Clean dry air header pressure low 2026-11-05 21:38:27,2026-11-05 21:38:27,2026-11-05 22:02:57,CDA,HDR_PRESS_LO,Minor
+Conveyor 3 accumulation table full 2026-11-05 21:56:56,2026-11-05 21:56:56,2026-11-05 22:03:21,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-05 22:12:53,2026-11-05 22:12:53,2026-11-05 22:36:13,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-05 22:16:20,2026-11-05 22:16:20,2026-11-05 22:19:06,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-05 22:20:13,2026-11-05 22:20:13,2026-11-05 22:35:52,FIL3,CHECKWEIGH_REJ,Minor
+Capper 3 torque deviation 2026-11-05 22:28:24,2026-11-05 22:28:24,2026-11-05 22:36:41,CAP3,TORQUE_DEV,Information
+Inspection 3 reject bin full 2026-11-05 22:29:57,2026-11-05 22:29:57,2026-11-05 22:30:00,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-05 22:30:02,2026-11-05 22:30:02,2026-11-05 22:30:05,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-05 22:30:13,2026-11-05 22:30:13,2026-11-05 22:30:16,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-05 22:30:17,2026-11-05 22:30:17,2026-11-05 22:30:20,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-05 22:30:18,2026-11-05 22:30:18,2026-11-05 22:30:21,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-05 22:33:23,2026-11-05 22:33:23,2026-11-05 22:52:06,FIL3,STOPPER_BOWL_LOW,Information
+Depyro tunnel hot-zone temperature low 2026-11-05 22:36:19,2026-11-05 22:36:19,2026-11-05 22:56:01,TUN1,HOT_ZONE_TEMP_LO,Critical
+Depyro tunnel belt speed deviation 2026-11-05 22:36:40,2026-11-05 22:36:40,2026-11-05 22:39:55,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-05 22:42:09,2026-11-05 22:42:09,2026-11-05 23:11:02,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-05 22:43:09,2026-11-05 22:43:09,2026-11-05 23:00:27,CONV3,ACCUM_FULL,Information
+Inspection 3 reject bin full 2026-11-05 22:43:42,2026-11-05 22:43:42,2026-11-05 22:48:13,INS3,REJECT_BIN_FULL,Information
+Conveyor 3 accumulation table full 2026-11-05 22:46:36,2026-11-05 22:46:36,2026-11-05 23:00:39,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-05 22:58:01,2026-11-05 22:58:01,2026-11-05 23:20:54,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-05 23:36:07,2026-11-05 23:36:07,2026-11-05 23:56:20,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-05 23:36:11,2026-11-05 23:36:11,2026-11-05 23:49:10,CAP3,TORQUE_DEV,Information
+Inspection 3 reject bin full 2026-11-05 23:38:39,2026-11-05 23:38:39,2026-11-05 23:38:42,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-05 23:38:48,2026-11-05 23:38:48,2026-11-05 23:38:51,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-05 23:38:53,2026-11-05 23:38:53,2026-11-05 23:38:56,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-05 23:38:59,2026-11-05 23:38:59,2026-11-05 23:39:02,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-05 23:39:06,2026-11-05 23:39:06,2026-11-05 23:39:09,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-05 23:39:09,2026-11-05 23:39:09,2026-11-05 23:39:12,INS3,REJECT_BIN_FULL,Information
+Capper 3 torque deviation 2026-11-05 23:46:03,2026-11-05 23:46:03,2026-11-06 00:01:06,CAP3,TORQUE_DEV,Information
+Depyro tunnel belt speed deviation 2026-11-05 23:53:25,2026-11-05 23:53:25,2026-11-05 23:57:22,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-06 00:10:52,2026-11-06 00:10:52,2026-11-06 00:31:59,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-06 00:20:56,2026-11-06 00:20:56,2026-11-06 00:32:40,INS3,REJECT_BIN_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-06 00:32:59,2026-11-06 00:32:59,2026-11-06 00:42:27,FIL3,CHECKWEIGH_REJ,Minor
+RABS 3 differential pressure low 2026-11-06 00:39:11,2026-11-06 00:39:11,2026-11-06 01:06:46,RAB3,DP_LOW,Critical
+Filler 3 stopper bowl level low 2026-11-06 01:00:59,2026-11-06 01:00:59,2026-11-06 01:08:59,FIL3,STOPPER_BOWL_LOW,Information
+Vial washer final rinse conductivity high 2026-11-06 01:06:36,2026-11-06 01:06:36,2026-11-06 01:17:41,WSH2,FINAL_RINSE_COND,Minor
+Conveyor 3 accumulation table full 2026-11-06 01:14:36,2026-11-06 01:14:36,2026-11-06 01:32:29,CONV3,ACCUM_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-06 01:18:21,2026-11-06 01:18:21,2026-11-06 01:37:22,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 stopper bowl level low 2026-11-06 01:35:14,2026-11-06 01:35:14,2026-11-06 01:47:02,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-06 01:36:19,2026-11-06 01:36:19,2026-11-06 01:49:47,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-06 01:42:24,2026-11-06 01:42:24,2026-11-06 02:09:41,FIL3,STOPPER_BOWL_LOW,Information
+RABS 3 differential pressure low 2026-11-06 01:42:59,2026-11-06 01:42:59,2026-11-06 01:52:55,RAB3,DP_LOW,Critical
+WFI loop return temperature low 2026-11-06 01:44:51,2026-11-06 01:44:51,2026-11-06 02:03:08,WFI,LOOP_TEMP_LO,Minor
+Capper 3 torque deviation 2026-11-06 01:47:27,2026-11-06 01:47:27,2026-11-06 02:02:54,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-06 01:56:46,2026-11-06 01:56:46,2026-11-06 02:16:07,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-06 02:04:07,2026-11-06 02:04:07,2026-11-06 02:07:48,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 stopper bowl level low 2026-11-06 02:09:38,2026-11-06 02:09:38,2026-11-06 02:28:56,FIL3,STOPPER_BOWL_LOW,Information
+RABS 3 differential pressure low 2026-11-06 02:12:40,2026-11-06 02:12:40,2026-11-06 02:24:15,RAB3,DP_LOW,Critical
+Conveyor 3 accumulation table full 2026-11-06 02:21:54,2026-11-06 02:21:54,2026-11-06 02:24:52,CONV3,ACCUM_FULL,Information
+WFI loop return temperature low 2026-11-06 02:24:03,2026-11-06 02:24:03,2026-11-06 02:40:31,WFI,LOOP_TEMP_LO,Minor
+Filler 3 stopper bowl level low 2026-11-06 02:31:21,2026-11-06 02:31:21,2026-11-06 02:36:25,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-06 02:31:27,2026-11-06 02:31:27,2026-11-06 02:38:02,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-06 02:36:43,2026-11-06 02:36:43,2026-11-06 03:04:26,INS3,REJECT_BIN_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-06 02:50:01,2026-11-06 02:50:01,2026-11-06 02:55:20,FIL3,CHECKWEIGH_REJ,Minor
+Conveyor 3 accumulation table full 2026-11-06 03:00:41,2026-11-06 03:00:41,2026-11-06 03:28:00,CONV3,ACCUM_FULL,Information
+Inspection 3 reject bin full 2026-11-06 03:18:23,2026-11-06 03:18:23,2026-11-06 03:28:40,INS3,REJECT_BIN_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-06 03:24:05,2026-11-06 03:24:05,2026-11-06 03:42:01,FIL3,CHECKWEIGH_REJ,Minor
+Inspection 3 reject bin full 2026-11-06 03:28:46,2026-11-06 03:28:46,2026-11-06 03:49:06,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-06 03:30:10,2026-11-06 03:30:10,2026-11-06 03:39:52,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-06 03:38:47,2026-11-06 03:38:47,2026-11-06 03:50:45,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-06 03:39:08,2026-11-06 03:39:08,2026-11-06 03:41:42,CONV3,ACCUM_FULL,Information
+Inspection 3 reject bin full 2026-11-06 03:44:03,2026-11-06 03:44:03,2026-11-06 03:51:09,INS3,REJECT_BIN_FULL,Information
+Conveyor 3 accumulation table full 2026-11-06 04:04:38,2026-11-06 04:04:38,2026-11-06 04:13:17,CONV3,ACCUM_FULL,Information
+Inspection 3 camera 2 fault 2026-11-06 04:07:37,2026-11-06 04:07:37,2026-11-06 04:17:52,INS3,CAMERA_FAULT,Minor
+RABS 3 differential pressure low 2026-11-06 04:21:04,2026-11-06 04:21:04,2026-11-06 04:39:12,RAB3,DP_LOW,Critical
+Filler 3 stopper bowl level low 2026-11-06 04:29:41,2026-11-06 04:29:41,2026-11-06 04:38:36,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-06 04:35:15,2026-11-06 04:35:15,2026-11-06 04:58:08,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-06 04:51:22,2026-11-06 04:51:22,2026-11-06 05:03:32,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-06 04:52:04,2026-11-06 04:52:04,2026-11-06 04:59:54,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-06 04:54:43,2026-11-06 04:54:43,2026-11-06 05:11:33,CONV3,ACCUM_FULL,Information
+Clean dry air header pressure low 2026-11-06 04:58:15,2026-11-06 04:58:15,2026-11-06 05:24:15,CDA,HDR_PRESS_LO,Minor
+Conveyor 3 accumulation table full 2026-11-06 05:16:00,2026-11-06 05:16:00,2026-11-06 05:22:08,CONV3,ACCUM_FULL,Information
+Inspection 3 camera 2 fault 2026-11-06 05:16:03,2026-11-06 05:16:03,2026-11-06 05:35:32,INS3,CAMERA_FAULT,Minor
+Conveyor 3 accumulation table full 2026-11-06 05:19:19,2026-11-06 05:19:19,2026-11-06 05:31:45,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-06 05:19:20,2026-11-06 05:19:20,2026-11-06 05:23:52,CAP3,TORQUE_DEV,Information
+Depyro tunnel hot-zone temperature low 2026-11-06 05:20:31,2026-11-06 05:20:31,2026-11-06 05:36:58,TUN1,HOT_ZONE_TEMP_LO,Critical
+Depyro tunnel belt speed deviation 2026-11-06 05:20:49,2026-11-06 05:20:49,2026-11-06 05:28:29,TUN1,BELT_SPEED_DEV,Minor
+Nitrogen supply pressure low 2026-11-06 05:21:06,2026-11-06 05:21:06,2026-11-06 05:38:53,N2,SUPPLY_PRESS_LO,Minor
+Clean dry air header pressure low 2026-11-06 05:46:05,2026-11-06 05:46:05,2026-11-06 06:11:22,CDA,HDR_PRESS_LO,Minor
+Filler 3 stopper bowl level low 2026-11-06 05:48:37,2026-11-06 05:48:37,2026-11-06 06:18:28,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-06 05:54:15,2026-11-06 05:54:15,2026-11-06 06:10:53,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-06 06:22:30,2026-11-06 06:22:30,2026-11-06 06:40:45,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-06 06:23:36,2026-11-06 06:23:36,2026-11-06 06:44:48,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-06 06:30:03,2026-11-06 06:30:03,2026-11-06 06:39:07,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-06 06:32:42,2026-11-06 06:32:42,2026-11-06 06:57:37,CONV3,ACCUM_FULL,Information
+Inspection 3 reject bin full 2026-11-06 06:46:25,2026-11-06 06:46:25,2026-11-06 06:56:41,INS3,REJECT_BIN_FULL,Information
+Purified water TOC high 2026-11-06 06:48:28,2026-11-06 06:48:28,2026-11-06 07:16:05,PW,TOC_HIGH,Minor
+Filler 3 stopper bowl level low 2026-11-06 06:59:47,2026-11-06 06:59:47,2026-11-06 07:06:23,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-06 07:04:22,2026-11-06 07:04:22,2026-11-06 07:23:39,FIL3,CHECKWEIGH_REJ,Minor
+Conveyor 3 accumulation table full 2026-11-06 07:07:47,2026-11-06 07:07:47,2026-11-06 07:18:56,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-06 07:12:34,2026-11-06 07:12:34,2026-11-06 07:19:18,CONV3,ACCUM_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-06 07:25:15,2026-11-06 07:25:15,2026-11-06 07:33:35,FIL3,CHECKWEIGH_REJ,Minor
+Inspection 3 reject bin full 2026-11-06 07:39:09,2026-11-06 07:39:09,2026-11-06 07:44:01,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-06 07:41:21,2026-11-06 07:41:21,2026-11-06 08:04:25,INS3,REJECT_BIN_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-06 07:50:03,2026-11-06 07:50:03,2026-11-06 07:52:06,FIL3,CHECKWEIGH_REJ,Minor
+Conveyor 3 accumulation table full 2026-11-06 08:13:25,2026-11-06 08:13:25,2026-11-06 08:17:38,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-06 08:18:11,2026-11-06 08:18:11,2026-11-06 08:23:19,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-06 08:18:17,2026-11-06 08:18:17,2026-11-06 08:23:44,CONV3,ACCUM_FULL,Information
+Inspection 3 camera 2 fault 2026-11-06 08:19:59,2026-11-06 08:19:59,2026-11-06 08:40:51,INS3,CAMERA_FAULT,Minor
+WFI loop return temperature low 2026-11-06 08:26:46,2026-11-06 08:26:46,2026-11-06 08:28:30,WFI,LOOP_TEMP_LO,Minor
+Filler 3 stopper bowl level low 2026-11-06 09:11:53,2026-11-06 09:11:53,2026-11-06 09:40:30,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-06 09:12:56,2026-11-06 09:12:56,2026-11-06 09:18:06,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-06 09:13:16,2026-11-06 09:13:16,2026-11-06 09:29:40,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-06 09:17:38,2026-11-06 09:17:38,2026-11-06 09:19:38,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-06 09:21:21,2026-11-06 09:21:21,2026-11-06 09:33:51,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 check-weigh reject rate high 2026-11-06 09:39:44,2026-11-06 09:39:44,2026-11-06 09:45:48,FIL3,CHECKWEIGH_REJ,Minor
+Capper 3 torque deviation 2026-11-06 09:40:00,2026-11-06 09:40:00,2026-11-06 10:03:05,CAP3,TORQUE_DEV,Information
+Inspection 3 camera 2 fault 2026-11-06 09:42:41,2026-11-06 09:42:41,2026-11-06 09:45:45,INS3,CAMERA_FAULT,Minor
+Inspection 3 reject bin full 2026-11-06 09:43:24,2026-11-06 09:43:24,2026-11-06 09:51:12,INS3,REJECT_BIN_FULL,Information
+Conveyor 3 accumulation table full 2026-11-06 09:51:19,2026-11-06 09:51:19,2026-11-06 10:13:50,CONV3,ACCUM_FULL,Information
+RABS 3 glove integrity test failed 2026-11-06 10:30:47,2026-11-06 10:30:47,2026-11-06 10:44:50,RAB3,GLOVE_INTEGRITY,Critical
+Inspection 3 reject bin full 2026-11-06 10:42:30,2026-11-06 10:42:30,2026-11-06 11:10:10,INS3,REJECT_BIN_FULL,Information
+WFI loop return temperature low 2026-11-06 10:47:36,2026-11-06 10:47:36,2026-11-06 10:59:34,WFI,LOOP_TEMP_LO,Minor
+Filler 3 stopper bowl level low 2026-11-06 10:51:23,2026-11-06 10:51:23,2026-11-06 11:12:45,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-06 10:53:17,2026-11-06 10:53:17,2026-11-06 10:56:16,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-06 11:06:00,2026-11-06 11:06:00,2026-11-06 11:33:10,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 check-weigh reject rate high 2026-11-06 11:12:45,2026-11-06 11:12:45,2026-11-06 11:17:10,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 check-weigh reject rate high 2026-11-06 11:14:56,2026-11-06 11:14:56,2026-11-06 11:43:47,FIL3,CHECKWEIGH_REJ,Minor
+Conveyor 3 accumulation table full 2026-11-06 11:26:59,2026-11-06 11:26:59,2026-11-06 11:47:38,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-06 11:41:24,2026-11-06 11:41:24,2026-11-06 12:11:02,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-06 12:18:07,2026-11-06 12:18:07,2026-11-06 12:39:20,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-06 12:21:03,2026-11-06 12:21:03,2026-11-06 12:42:14,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-06 12:21:17,2026-11-06 12:21:17,2026-11-06 12:41:30,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-06 12:44:05,2026-11-06 12:44:05,2026-11-06 13:03:35,CONV3,ACCUM_FULL,Information
+Vial washer final rinse conductivity high 2026-11-06 12:46:55,2026-11-06 12:46:55,2026-11-06 12:49:50,WSH2,FINAL_RINSE_COND,Minor
+Filler 3 filling needle blocked 2026-11-06 12:48:57,2026-11-06 12:48:57,2026-11-06 13:06:15,FIL3,NEEDLE_BLOCK,Critical
+WFI loop return temperature low 2026-11-06 12:48:58,2026-11-06 12:48:58,2026-11-06 13:17:29,WFI,LOOP_TEMP_LO,Minor
+Capper 3 torque deviation 2026-11-06 12:50:02,2026-11-06 12:50:02,2026-11-06 12:53:03,CAP3,TORQUE_DEV,Information
+RABS 3 differential pressure low 2026-11-06 12:50:12,2026-11-06 12:50:12,2026-11-06 13:17:37,RAB3,DP_LOW,Critical
+Vial washer final rinse conductivity high 2026-11-06 12:51:07,2026-11-06 12:51:07,2026-11-06 12:54:35,WSH2,FINAL_RINSE_COND,Minor
+Purified water TOC high 2026-11-06 12:54:43,2026-11-06 12:54:43,2026-11-06 13:15:43,PW,TOC_HIGH,Minor
+Filler 3 check-weigh reject rate high 2026-11-06 12:55:32,2026-11-06 12:55:32,2026-11-06 13:01:54,FIL3,CHECKWEIGH_REJ,Minor
+Depyro tunnel belt speed deviation 2026-11-06 13:05:40,2026-11-06 13:05:40,2026-11-06 13:28:49,TUN1,BELT_SPEED_DEV,Minor
+Capper 3 torque deviation 2026-11-06 13:08:36,2026-11-06 13:08:36,2026-11-06 13:17:13,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-06 13:17:02,2026-11-06 13:17:02,2026-11-06 13:28:30,CONV3,ACCUM_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-06 13:27:13,2026-11-06 13:27:13,2026-11-06 13:53:05,FIL3,CHECKWEIGH_REJ,Minor
+Capper 3 torque deviation 2026-11-06 13:27:14,2026-11-06 13:27:14,2026-11-06 13:54:32,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-06 13:53:03,2026-11-06 13:53:03,2026-11-06 14:21:39,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-06 13:54:56,2026-11-06 13:54:56,2026-11-06 13:54:59,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-06 13:55:05,2026-11-06 13:55:05,2026-11-06 13:55:08,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-06 13:55:12,2026-11-06 13:55:12,2026-11-06 13:55:15,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-06 13:55:23,2026-11-06 13:55:23,2026-11-06 13:55:26,INS3,REJECT_BIN_FULL,Information
+Filler 3 filling needle blocked 2026-11-06 14:19:25,2026-11-06 14:19:25,2026-11-06 14:37:21,FIL3,NEEDLE_BLOCK,Critical
+Conveyor 3 accumulation table full 2026-11-06 14:20:35,2026-11-06 14:20:35,2026-11-06 14:33:25,CONV3,ACCUM_FULL,Information
+Depyro tunnel hot-zone temperature low 2026-11-06 14:46:28,2026-11-06 14:46:28,2026-11-06 15:07:53,TUN1,HOT_ZONE_TEMP_LO,Critical
+Depyro tunnel belt speed deviation 2026-11-06 14:46:53,2026-11-06 14:46:53,2026-11-06 14:59:03,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-06 14:51:39,2026-11-06 14:51:39,2026-11-06 15:06:09,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-06 15:01:09,2026-11-06 15:01:09,2026-11-06 15:17:23,CAP3,TORQUE_DEV,Information
+Filler 3 filling needle blocked 2026-11-06 15:01:14,2026-11-06 15:01:14,2026-11-06 15:14:11,FIL3,NEEDLE_BLOCK,Critical
+Filler 3 stopper bowl level low 2026-11-06 15:03:31,2026-11-06 15:03:31,2026-11-06 15:20:41,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-06 15:07:16,2026-11-06 15:07:16,2026-11-06 15:22:23,CONV3,ACCUM_FULL,Information
+Inspection 3 reject bin full 2026-11-06 15:12:30,2026-11-06 15:12:30,2026-11-06 15:26:18,INS3,REJECT_BIN_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-06 15:13:19,2026-11-06 15:13:19,2026-11-06 15:19:52,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-06 15:17:56,2026-11-06 15:17:56,2026-11-06 15:28:59,CONV3,ACCUM_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-06 15:18:06,2026-11-06 15:18:06,2026-11-06 15:21:37,FIL3,CHECKWEIGH_REJ,Minor
+Conveyor 3 accumulation table full 2026-11-06 15:21:19,2026-11-06 15:21:19,2026-11-06 15:47:18,CONV3,ACCUM_FULL,Information
+Purified water TOC high 2026-11-06 15:21:55,2026-11-06 15:21:55,2026-11-06 15:34:27,PW,TOC_HIGH,Minor
+Capper 3 torque deviation 2026-11-06 15:28:51,2026-11-06 15:28:51,2026-11-06 15:53:53,CAP3,TORQUE_DEV,Information
+Purified water TOC high 2026-11-06 15:29:05,2026-11-06 15:29:05,2026-11-06 15:50:48,PW,TOC_HIGH,Minor
+Filler 3 stopper bowl level low 2026-11-06 15:46:03,2026-11-06 15:46:03,2026-11-06 15:57:52,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-06 15:47:49,2026-11-06 15:47:49,2026-11-06 15:58:21,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-06 15:56:08,2026-11-06 15:56:08,2026-11-06 15:58:49,FIL3,CHECKWEIGH_REJ,Minor
+RABS 3 glove integrity test failed 2026-11-06 15:59:58,2026-11-06 15:59:58,2026-11-06 16:06:12,RAB3,GLOVE_INTEGRITY,Critical
+Filler 3 stopper bowl level low 2026-11-06 16:00:24,2026-11-06 16:00:24,2026-11-06 16:11:27,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-06 16:13:46,2026-11-06 16:13:46,2026-11-06 16:21:34,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-06 16:14:33,2026-11-06 16:14:33,2026-11-06 16:18:20,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-06 16:19:29,2026-11-06 16:19:29,2026-11-06 16:36:33,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-06 16:21:13,2026-11-06 16:21:13,2026-11-06 16:21:16,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-06 16:21:22,2026-11-06 16:21:22,2026-11-06 16:21:25,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-06 16:21:25,2026-11-06 16:21:25,2026-11-06 16:21:28,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-06 16:21:34,2026-11-06 16:21:34,2026-11-06 16:21:37,INS3,REJECT_BIN_FULL,Information
+Capper 3 torque deviation 2026-11-06 16:24:39,2026-11-06 16:24:39,2026-11-06 16:47:33,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-06 16:30:41,2026-11-06 16:30:41,2026-11-06 16:44:17,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-06 16:32:17,2026-11-06 16:32:17,2026-11-06 16:49:09,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-06 16:34:38,2026-11-06 16:34:38,2026-11-06 16:40:47,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-06 16:45:22,2026-11-06 16:45:22,2026-11-06 17:09:10,CAP3,TORQUE_DEV,Information
+RABS 3 glove integrity test failed 2026-11-06 16:48:36,2026-11-06 16:48:36,2026-11-06 17:08:29,RAB3,GLOVE_INTEGRITY,Critical
+Inspection 3 reject bin full 2026-11-06 16:49:05,2026-11-06 16:49:05,2026-11-06 17:04:22,INS3,REJECT_BIN_FULL,Information
+Capper 3 torque deviation 2026-11-06 17:15:01,2026-11-06 17:15:01,2026-11-06 17:35:33,CAP3,TORQUE_DEV,Information
+Depyro tunnel belt speed deviation 2026-11-06 17:31:26,2026-11-06 17:31:26,2026-11-06 17:45:54,TUN1,BELT_SPEED_DEV,Minor
+Capper 3 torque deviation 2026-11-06 17:49:22,2026-11-06 17:49:22,2026-11-06 18:09:51,CAP3,TORQUE_DEV,Information
+Depyro tunnel hot-zone temperature low 2026-11-06 17:59:48,2026-11-06 17:59:48,2026-11-06 18:03:53,TUN1,HOT_ZONE_TEMP_LO,Critical
+Depyro tunnel belt speed deviation 2026-11-06 17:59:58,2026-11-06 17:59:58,2026-11-06 18:26:48,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-06 18:07:06,2026-11-06 18:07:06,2026-11-06 18:12:12,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-06 18:30:02,2026-11-06 18:30:02,2026-11-06 18:38:15,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-06 18:42:45,2026-11-06 18:42:45,2026-11-06 18:46:25,FIL3,STOPPER_BOWL_LOW,Information
+Depyro tunnel belt speed deviation 2026-11-06 19:16:57,2026-11-06 19:16:57,2026-11-06 19:46:25,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 check-weigh reject rate high 2026-11-06 19:23:54,2026-11-06 19:23:54,2026-11-06 19:27:52,FIL3,CHECKWEIGH_REJ,Minor
+Inspection 3 camera 2 fault 2026-11-06 19:27:41,2026-11-06 19:27:41,2026-11-06 19:38:06,INS3,CAMERA_FAULT,Minor
+WFI loop return temperature low 2026-11-06 19:33:20,2026-11-06 19:33:20,2026-11-06 20:01:10,WFI,LOOP_TEMP_LO,Minor
+RABS 3 differential pressure low 2026-11-06 19:42:36,2026-11-06 19:42:36,2026-11-06 19:47:26,RAB3,DP_LOW,Critical
+Filler 3 stopper bowl level low 2026-11-06 19:46:43,2026-11-06 19:46:43,2026-11-06 19:51:19,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-06 19:53:05,2026-11-06 19:53:05,2026-11-06 20:12:21,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-06 20:09:24,2026-11-06 20:09:24,2026-11-06 20:23:28,CONV3,ACCUM_FULL,Information
+RABS 3 differential pressure low 2026-11-06 20:17:35,2026-11-06 20:17:35,2026-11-06 20:19:51,RAB3,DP_LOW,Critical
+Inspection 3 camera 2 fault 2026-11-06 20:19:02,2026-11-06 20:19:02,2026-11-06 20:21:21,INS3,CAMERA_FAULT,Minor
+Conveyor 3 accumulation table full 2026-11-06 20:22:54,2026-11-06 20:22:54,2026-11-06 20:25:34,CONV3,ACCUM_FULL,Information
+WFI loop return temperature low 2026-11-06 20:33:26,2026-11-06 20:33:26,2026-11-06 20:35:07,WFI,LOOP_TEMP_LO,Minor
+Conveyor 3 accumulation table full 2026-11-06 20:36:37,2026-11-06 20:36:37,2026-11-06 20:47:11,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-06 20:50:51,2026-11-06 20:50:51,2026-11-06 20:59:37,CONV3,ACCUM_FULL,Information
+Clean dry air header pressure low 2026-11-06 20:51:57,2026-11-06 20:51:57,2026-11-06 21:19:22,CDA,HDR_PRESS_LO,Minor
+Filler 3 check-weigh reject rate high 2026-11-06 21:05:24,2026-11-06 21:05:24,2026-11-06 21:27:02,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 stopper bowl level low 2026-11-06 21:13:23,2026-11-06 21:13:23,2026-11-06 21:42:30,FIL3,STOPPER_BOWL_LOW,Information
+Depyro tunnel belt speed deviation 2026-11-06 21:17:24,2026-11-06 21:17:24,2026-11-06 21:31:09,TUN1,BELT_SPEED_DEV,Minor
+Vial washer final rinse conductivity high 2026-11-06 21:30:38,2026-11-06 21:30:38,2026-11-06 21:33:52,WSH2,FINAL_RINSE_COND,Minor
+Vial washer final rinse conductivity high 2026-11-06 21:33:30,2026-11-06 21:33:30,2026-11-06 22:01:08,WSH2,FINAL_RINSE_COND,Minor
+Depyro tunnel hot-zone temperature low 2026-11-06 21:42:08,2026-11-06 21:42:08,2026-11-06 21:54:14,TUN1,HOT_ZONE_TEMP_LO,Critical
+Depyro tunnel belt speed deviation 2026-11-06 21:42:28,2026-11-06 21:42:28,2026-11-06 21:53:58,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-06 21:48:10,2026-11-06 21:48:10,2026-11-06 21:55:05,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-06 21:49:49,2026-11-06 21:49:49,2026-11-06 21:59:19,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-06 21:50:04,2026-11-06 21:50:04,2026-11-06 22:15:07,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-06 21:51:47,2026-11-06 21:51:47,2026-11-06 22:10:01,INS3,REJECT_BIN_FULL,Information
+WFI loop return temperature low 2026-11-06 21:55:40,2026-11-06 21:55:40,2026-11-06 22:04:55,WFI,LOOP_TEMP_LO,Minor
+RABS 3 differential pressure low 2026-11-06 21:59:15,2026-11-06 21:59:15,2026-11-06 22:16:26,RAB3,DP_LOW,Critical
+Inspection 3 reject bin full 2026-11-06 22:06:03,2026-11-06 22:06:03,2026-11-06 22:35:38,INS3,REJECT_BIN_FULL,Information
+Conveyor 3 accumulation table full 2026-11-06 22:23:21,2026-11-06 22:23:21,2026-11-06 22:34:04,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-06 22:23:34,2026-11-06 22:23:34,2026-11-06 22:32:07,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-06 22:31:35,2026-11-06 22:31:35,2026-11-06 22:54:49,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-06 22:35:38,2026-11-06 22:35:38,2026-11-06 22:52:48,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-06 22:47:03,2026-11-06 22:47:03,2026-11-06 22:47:06,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-06 22:47:12,2026-11-06 22:47:12,2026-11-06 22:47:15,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-06 22:47:15,2026-11-06 22:47:15,2026-11-06 22:47:18,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-06 22:47:24,2026-11-06 22:47:24,2026-11-06 22:47:27,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-06 22:47:27,2026-11-06 22:47:27,2026-11-06 22:47:30,INS3,REJECT_BIN_FULL,Information
+Capper 3 torque deviation 2026-11-06 22:54:17,2026-11-06 22:54:17,2026-11-06 23:02:55,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-06 22:56:32,2026-11-06 22:56:32,2026-11-06 23:21:51,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-06 23:22:46,2026-11-06 23:22:46,2026-11-06 23:36:37,CAP3,TORQUE_DEV,Information
+Depyro tunnel belt speed deviation 2026-11-06 23:37:27,2026-11-06 23:37:27,2026-11-06 23:54:22,TUN1,BELT_SPEED_DEV,Minor
+Vial washer final rinse conductivity high 2026-11-06 23:40:13,2026-11-06 23:40:13,2026-11-07 00:01:10,WSH2,FINAL_RINSE_COND,Minor
+Vial washer final rinse conductivity high 2026-11-06 23:41:03,2026-11-06 23:41:03,2026-11-07 00:01:12,WSH2,FINAL_RINSE_COND,Minor
+Capper 3 torque deviation 2026-11-06 23:49:04,2026-11-06 23:49:04,2026-11-07 00:13:25,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-06 23:49:56,2026-11-06 23:49:56,2026-11-07 00:12:47,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-06 23:52:58,2026-11-06 23:52:58,2026-11-07 00:00:23,FIL3,CHECKWEIGH_REJ,Minor
+Conveyor 3 accumulation table full 2026-11-06 23:54:13,2026-11-06 23:54:13,2026-11-07 00:22:42,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-07 00:09:12,2026-11-07 00:09:12,2026-11-07 00:32:44,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-07 00:12:09,2026-11-07 00:12:09,2026-11-07 00:33:56,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-07 00:17:27,2026-11-07 00:17:27,2026-11-07 00:32:15,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 stopper bowl level low 2026-11-07 00:21:14,2026-11-07 00:21:14,2026-11-07 00:35:31,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 filling needle blocked 2026-11-07 00:31:12,2026-11-07 00:31:12,2026-11-07 00:53:59,FIL3,NEEDLE_BLOCK,Critical
+Conveyor 3 accumulation table full 2026-11-07 00:43:01,2026-11-07 00:43:01,2026-11-07 01:01:19,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-07 00:45:46,2026-11-07 00:45:46,2026-11-07 00:56:47,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-07 00:46:33,2026-11-07 00:46:33,2026-11-07 01:12:18,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-07 00:59:16,2026-11-07 00:59:16,2026-11-07 01:23:28,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-07 01:16:57,2026-11-07 01:16:57,2026-11-07 01:30:04,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-07 01:18:53,2026-11-07 01:18:53,2026-11-07 01:46:47,CONV3,ACCUM_FULL,Information
+Inspection 3 reject bin full 2026-11-07 01:35:39,2026-11-07 01:35:39,2026-11-07 01:52:28,INS3,REJECT_BIN_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-07 01:50:19,2026-11-07 01:50:19,2026-11-07 02:07:26,TUN1,BELT_SPEED_DEV,Minor
+Vial washer final rinse conductivity high 2026-11-07 02:07:15,2026-11-07 02:07:15,2026-11-07 02:26:20,WSH2,FINAL_RINSE_COND,Minor
+Filler 3 stopper bowl level low 2026-11-07 02:09:58,2026-11-07 02:09:58,2026-11-07 02:15:39,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-07 02:47:27,2026-11-07 02:47:27,2026-11-07 02:53:20,INS3,REJECT_BIN_FULL,Information
+Capper 3 torque deviation 2026-11-07 02:50:23,2026-11-07 02:50:23,2026-11-07 03:08:01,CAP3,TORQUE_DEV,Information
+Nitrogen supply pressure low 2026-11-07 02:53:30,2026-11-07 02:53:30,2026-11-07 03:16:09,N2,SUPPLY_PRESS_LO,Minor
+Depyro tunnel belt speed deviation 2026-11-07 02:53:57,2026-11-07 02:53:57,2026-11-07 03:20:55,TUN1,BELT_SPEED_DEV,Minor
+RABS 3 differential pressure low 2026-11-07 03:05:23,2026-11-07 03:05:23,2026-11-07 03:23:05,RAB3,DP_LOW,Critical
+Conveyor 3 accumulation table full 2026-11-07 03:17:13,2026-11-07 03:17:13,2026-11-07 03:39:11,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-07 03:21:35,2026-11-07 03:21:35,2026-11-07 03:38:52,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-07 03:25:18,2026-11-07 03:25:18,2026-11-07 03:51:14,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-07 03:28:54,2026-11-07 03:28:54,2026-11-07 03:55:44,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-07 03:42:40,2026-11-07 03:42:40,2026-11-07 04:05:03,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 filling needle blocked 2026-11-07 03:52:51,2026-11-07 03:52:51,2026-11-07 04:04:30,FIL3,NEEDLE_BLOCK,Critical
+Inspection 3 reject bin full 2026-11-07 03:53:54,2026-11-07 03:53:54,2026-11-07 04:00:36,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-07 03:54:26,2026-11-07 03:54:26,2026-11-07 04:10:59,FIL3,STOPPER_BOWL_LOW,Information
+RABS 3 differential pressure low 2026-11-07 04:04:26,2026-11-07 04:04:26,2026-11-07 04:20:14,RAB3,DP_LOW,Critical
+Nitrogen supply pressure low 2026-11-07 04:21:17,2026-11-07 04:21:17,2026-11-07 04:39:00,N2,SUPPLY_PRESS_LO,Minor
+Filler 3 stopper bowl level low 2026-11-07 04:24:42,2026-11-07 04:24:42,2026-11-07 04:26:21,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-07 04:26:42,2026-11-07 04:26:42,2026-11-07 04:34:54,CONV3,ACCUM_FULL,Information
+RABS 3 differential pressure low 2026-11-07 04:36:53,2026-11-07 04:36:53,2026-11-07 04:42:05,RAB3,DP_LOW,Critical
+Capper 3 torque deviation 2026-11-07 04:40:24,2026-11-07 04:40:24,2026-11-07 04:54:12,CAP3,TORQUE_DEV,Information
+Filler 3 check-weigh reject rate high 2026-11-07 04:56:29,2026-11-07 04:56:29,2026-11-07 05:18:45,FIL3,CHECKWEIGH_REJ,Minor
+Nitrogen supply pressure low 2026-11-07 04:56:52,2026-11-07 04:56:52,2026-11-07 05:20:10,N2,SUPPLY_PRESS_LO,Minor
+Filler 3 stopper bowl level low 2026-11-07 05:10:47,2026-11-07 05:10:47,2026-11-07 05:26:00,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-07 05:15:18,2026-11-07 05:15:18,2026-11-07 05:32:29,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-07 05:24:37,2026-11-07 05:24:37,2026-11-07 05:35:53,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-07 05:28:49,2026-11-07 05:28:49,2026-11-07 05:39:01,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-07 05:36:19,2026-11-07 05:36:19,2026-11-07 06:05:40,CAP3,TORQUE_DEV,Information
+Vial washer final rinse conductivity high 2026-11-07 05:53:55,2026-11-07 05:53:55,2026-11-07 06:04:33,WSH2,FINAL_RINSE_COND,Minor
+Filler 3 stopper bowl level low 2026-11-07 05:54:51,2026-11-07 05:54:51,2026-11-07 06:12:54,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-07 05:56:34,2026-11-07 05:56:34,2026-11-07 06:04:27,FIL3,CHECKWEIGH_REJ,Minor
+Inspection 3 camera 2 fault 2026-11-07 05:59:58,2026-11-07 05:59:58,2026-11-07 06:02:18,INS3,CAMERA_FAULT,Minor
+WFI loop return temperature low 2026-11-07 06:06:05,2026-11-07 06:06:05,2026-11-07 06:18:22,WFI,LOOP_TEMP_LO,Minor
+Filler 3 stopper bowl level low 2026-11-07 06:08:08,2026-11-07 06:08:08,2026-11-07 06:16:38,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-07 06:22:01,2026-11-07 06:22:01,2026-11-07 06:26:05,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-07 06:33:39,2026-11-07 06:33:39,2026-11-07 06:43:23,FIL3,STOPPER_BOWL_LOW,Information
+Depyro tunnel belt speed deviation 2026-11-07 06:41:36,2026-11-07 06:41:36,2026-11-07 06:51:36,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-07 06:46:24,2026-11-07 06:46:24,2026-11-07 06:48:44,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-07 06:50:32,2026-11-07 06:50:32,2026-11-07 06:50:35,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-07 06:50:37,2026-11-07 06:50:37,2026-11-07 06:50:40,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-07 06:50:50,2026-11-07 06:50:50,2026-11-07 06:50:53,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-07 07:01:06,2026-11-07 07:01:06,2026-11-07 07:16:38,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-07 07:11:25,2026-11-07 07:11:25,2026-11-07 07:12:44,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-07 07:26:07,2026-11-07 07:26:07,2026-11-07 07:38:20,CAP3,TORQUE_DEV,Information
+Depyro tunnel belt speed deviation 2026-11-07 07:29:31,2026-11-07 07:29:31,2026-11-07 07:55:32,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-07 07:30:16,2026-11-07 07:30:16,2026-11-07 07:35:09,CONV3,ACCUM_FULL,Information
+Clean dry air header pressure low 2026-11-07 07:34:13,2026-11-07 07:34:13,2026-11-07 08:03:44,CDA,HDR_PRESS_LO,Minor
+Conveyor 3 accumulation table full 2026-11-07 07:37:58,2026-11-07 07:37:58,2026-11-07 08:01:06,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-07 07:54:40,2026-11-07 07:54:40,2026-11-07 08:19:25,FIL3,STOPPER_BOWL_LOW,Information
+Nitrogen supply pressure low 2026-11-07 08:04:39,2026-11-07 08:04:39,2026-11-07 08:09:11,N2,SUPPLY_PRESS_LO,Minor
+RABS 3 differential pressure low 2026-11-07 08:08:47,2026-11-07 08:08:47,2026-11-07 08:15:58,RAB3,DP_LOW,Critical
+Conveyor 3 accumulation table full 2026-11-07 08:16:03,2026-11-07 08:16:03,2026-11-07 08:40:24,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-07 08:32:21,2026-11-07 08:32:21,2026-11-07 08:49:50,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-07 08:51:49,2026-11-07 08:51:49,2026-11-07 09:07:51,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-07 08:52:11,2026-11-07 08:52:11,2026-11-07 08:53:36,FIL3,CHECKWEIGH_REJ,Minor
+Capper 3 torque deviation 2026-11-07 09:01:34,2026-11-07 09:01:34,2026-11-07 09:25:25,CAP3,TORQUE_DEV,Information
+Vial washer final rinse conductivity high 2026-11-07 09:17:27,2026-11-07 09:17:27,2026-11-07 09:33:13,WSH2,FINAL_RINSE_COND,Minor
+Filler 3 check-weigh reject rate high 2026-11-07 09:25:47,2026-11-07 09:25:47,2026-11-07 09:49:26,FIL3,CHECKWEIGH_REJ,Minor
+Inspection 3 reject bin full 2026-11-07 09:34:28,2026-11-07 09:34:28,2026-11-07 09:35:51,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-07 09:42:24,2026-11-07 09:42:24,2026-11-07 10:00:19,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-07 09:58:03,2026-11-07 09:58:03,2026-11-07 10:09:59,FIL3,STOPPER_BOWL_LOW,Information
+Clean dry air header pressure low 2026-11-07 10:00:10,2026-11-07 10:00:10,2026-11-07 10:18:28,CDA,HDR_PRESS_LO,Minor
+Capper 3 torque deviation 2026-11-07 10:02:07,2026-11-07 10:02:07,2026-11-07 10:31:00,CAP3,TORQUE_DEV,Information
+Depyro tunnel belt speed deviation 2026-11-07 10:04:10,2026-11-07 10:04:10,2026-11-07 10:08:10,TUN1,BELT_SPEED_DEV,Minor
+Depyro tunnel belt speed deviation 2026-11-07 10:19:07,2026-11-07 10:19:07,2026-11-07 10:37:05,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-07 10:29:38,2026-11-07 10:29:38,2026-11-07 10:44:42,FIL3,STOPPER_BOWL_LOW,Information
+RABS 3 glove integrity test failed 2026-11-07 10:29:55,2026-11-07 10:29:55,2026-11-07 10:57:56,RAB3,GLOVE_INTEGRITY,Critical
+Capper 3 torque deviation 2026-11-07 10:37:02,2026-11-07 10:37:02,2026-11-07 10:55:23,CAP3,TORQUE_DEV,Information
+Capper 3 torque deviation 2026-11-07 10:43:24,2026-11-07 10:43:24,2026-11-07 10:56:02,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-07 10:46:52,2026-11-07 10:46:52,2026-11-07 11:16:41,FIL3,STOPPER_BOWL_LOW,Information
+RABS 3 differential pressure low 2026-11-07 10:51:32,2026-11-07 10:51:32,2026-11-07 11:16:59,RAB3,DP_LOW,Critical
+Capper 3 torque deviation 2026-11-07 10:59:46,2026-11-07 10:59:46,2026-11-07 11:04:05,CAP3,TORQUE_DEV,Information
+Filler 3 filling needle blocked 2026-11-07 11:10:43,2026-11-07 11:10:43,2026-11-07 11:23:50,FIL3,NEEDLE_BLOCK,Critical
+Clean dry air header pressure low 2026-11-07 11:24:21,2026-11-07 11:24:21,2026-11-07 11:44:02,CDA,HDR_PRESS_LO,Minor
+Capper 3 torque deviation 2026-11-07 11:30:01,2026-11-07 11:30:01,2026-11-07 11:36:37,CAP3,TORQUE_DEV,Information
+Depyro tunnel hot-zone temperature low 2026-11-07 11:31:37,2026-11-07 11:31:37,2026-11-07 11:52:04,TUN1,HOT_ZONE_TEMP_LO,Critical
+Depyro tunnel belt speed deviation 2026-11-07 11:31:52,2026-11-07 11:31:52,2026-11-07 11:57:22,TUN1,BELT_SPEED_DEV,Minor
+Inspection 3 reject bin full 2026-11-07 11:33:48,2026-11-07 11:33:48,2026-11-07 11:33:51,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-07 11:33:56,2026-11-07 11:33:56,2026-11-07 11:33:59,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-07 11:34:02,2026-11-07 11:34:02,2026-11-07 11:34:05,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-07 11:34:09,2026-11-07 11:34:09,2026-11-07 11:34:12,INS3,REJECT_BIN_FULL,Information
+Conveyor 3 accumulation table full 2026-11-07 11:35:14,2026-11-07 11:35:14,2026-11-07 11:39:53,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-07 11:37:30,2026-11-07 11:37:30,2026-11-07 11:51:54,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-07 11:39:22,2026-11-07 11:39:22,2026-11-07 12:04:49,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-07 11:42:32,2026-11-07 11:42:32,2026-11-07 12:05:08,CONV3,ACCUM_FULL,Information
+RABS 3 differential pressure low 2026-11-07 11:56:31,2026-11-07 11:56:31,2026-11-07 12:13:07,RAB3,DP_LOW,Critical
+Clean dry air header pressure low 2026-11-07 12:04:47,2026-11-07 12:04:47,2026-11-07 12:22:48,CDA,HDR_PRESS_LO,Minor
+Conveyor 3 accumulation table full 2026-11-07 12:04:49,2026-11-07 12:04:49,2026-11-07 12:22:46,CONV3,ACCUM_FULL,Information
+WFI loop return temperature low 2026-11-07 12:11:35,2026-11-07 12:11:35,2026-11-07 12:36:11,WFI,LOOP_TEMP_LO,Minor
+Conveyor 3 accumulation table full 2026-11-07 12:18:14,2026-11-07 12:18:14,2026-11-07 12:34:26,CONV3,ACCUM_FULL,Information
+RABS 3 differential pressure low 2026-11-07 12:22:00,2026-11-07 12:22:00,2026-11-07 12:40:12,RAB3,DP_LOW,Critical
+Depyro tunnel hot-zone temperature low 2026-11-07 12:32:03,2026-11-07 12:32:03,2026-11-07 12:52:56,TUN1,HOT_ZONE_TEMP_LO,Critical
+Depyro tunnel belt speed deviation 2026-11-07 12:32:25,2026-11-07 12:32:25,2026-11-07 12:48:44,TUN1,BELT_SPEED_DEV,Minor
+Depyro tunnel belt speed deviation 2026-11-07 12:38:24,2026-11-07 12:38:24,2026-11-07 13:02:20,TUN1,BELT_SPEED_DEV,Minor
+Inspection 3 reject bin full 2026-11-07 12:42:18,2026-11-07 12:42:18,2026-11-07 12:58:45,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-07 12:54:52,2026-11-07 12:54:52,2026-11-07 13:06:04,FIL3,STOPPER_BOWL_LOW,Information
+RABS 3 glove integrity test failed 2026-11-07 13:09:07,2026-11-07 13:09:07,2026-11-07 13:27:14,RAB3,GLOVE_INTEGRITY,Critical
+RABS 3 glove integrity test failed 2026-11-07 13:19:23,2026-11-07 13:19:23,2026-11-07 13:34:24,RAB3,GLOVE_INTEGRITY,Critical
+Capper 3 torque deviation 2026-11-07 13:21:11,2026-11-07 13:21:11,2026-11-07 13:40:28,CAP3,TORQUE_DEV,Information
+Capper 3 torque deviation 2026-11-07 13:22:17,2026-11-07 13:22:17,2026-11-07 13:45:08,CAP3,TORQUE_DEV,Information
+Capper 3 torque deviation 2026-11-07 13:28:18,2026-11-07 13:28:18,2026-11-07 13:55:16,CAP3,TORQUE_DEV,Information
+Depyro tunnel belt speed deviation 2026-11-07 13:31:38,2026-11-07 13:31:38,2026-11-07 13:55:38,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-07 13:42:14,2026-11-07 13:42:14,2026-11-07 14:02:42,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-07 13:46:28,2026-11-07 13:46:28,2026-11-07 13:48:19,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-07 13:50:09,2026-11-07 13:50:09,2026-11-07 13:57:58,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-07 13:52:32,2026-11-07 13:52:32,2026-11-07 14:12:09,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-07 13:54:45,2026-11-07 13:54:45,2026-11-07 14:16:51,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-07 14:05:32,2026-11-07 14:05:32,2026-11-07 14:10:01,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-07 14:12:54,2026-11-07 14:12:54,2026-11-07 14:39:14,CAP3,TORQUE_DEV,Information
+Inspection 3 reject bin full 2026-11-07 14:20:54,2026-11-07 14:20:54,2026-11-07 14:48:40,INS3,REJECT_BIN_FULL,Information
+Capper 3 torque deviation 2026-11-07 14:33:10,2026-11-07 14:33:10,2026-11-07 14:47:11,CAP3,TORQUE_DEV,Information
+Clean dry air header pressure low 2026-11-07 14:36:56,2026-11-07 14:36:56,2026-11-07 14:56:46,CDA,HDR_PRESS_LO,Minor
+Conveyor 3 accumulation table full 2026-11-07 14:37:22,2026-11-07 14:37:22,2026-11-07 14:59:32,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-07 14:52:59,2026-11-07 14:52:59,2026-11-07 15:22:18,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-07 14:54:57,2026-11-07 14:54:57,2026-11-07 15:21:43,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-07 15:01:47,2026-11-07 15:01:47,2026-11-07 15:29:16,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-07 15:11:43,2026-11-07 15:11:43,2026-11-07 15:18:46,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-07 15:39:29,2026-11-07 15:39:29,2026-11-07 15:39:32,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-07 15:39:36,2026-11-07 15:39:36,2026-11-07 15:39:39,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-07 15:39:44,2026-11-07 15:39:44,2026-11-07 15:39:47,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-07 15:39:47,2026-11-07 15:39:47,2026-11-07 15:39:50,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-07 15:43:16,2026-11-07 15:43:16,2026-11-07 15:56:15,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-07 15:48:49,2026-11-07 15:48:49,2026-11-07 15:59:20,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-07 15:55:04,2026-11-07 15:55:04,2026-11-07 16:09:21,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-07 15:58:09,2026-11-07 15:58:09,2026-11-07 16:00:30,CAP3,TORQUE_DEV,Information
+Filler 3 check-weigh reject rate high 2026-11-07 15:59:26,2026-11-07 15:59:26,2026-11-07 16:26:50,FIL3,CHECKWEIGH_REJ,Minor
+Capper 3 torque deviation 2026-11-07 16:20:10,2026-11-07 16:20:10,2026-11-07 16:37:54,CAP3,TORQUE_DEV,Information
+RABS 3 glove integrity test failed 2026-11-07 16:32:10,2026-11-07 16:32:10,2026-11-07 16:59:55,RAB3,GLOVE_INTEGRITY,Critical
+Vial washer final rinse conductivity high 2026-11-07 16:41:37,2026-11-07 16:41:37,2026-11-07 17:00:23,WSH2,FINAL_RINSE_COND,Minor
+Vial washer final rinse conductivity high 2026-11-07 16:42:10,2026-11-07 16:42:10,2026-11-07 17:01:42,WSH2,FINAL_RINSE_COND,Minor
+Filler 3 stopper bowl level low 2026-11-07 16:48:05,2026-11-07 16:48:05,2026-11-07 16:56:21,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-07 16:56:28,2026-11-07 16:56:28,2026-11-07 17:04:55,INS3,REJECT_BIN_FULL,Information
+Capper 3 torque deviation 2026-11-07 17:19:33,2026-11-07 17:19:33,2026-11-07 17:39:42,CAP3,TORQUE_DEV,Information
+Nitrogen supply pressure low 2026-11-07 17:32:54,2026-11-07 17:32:54,2026-11-07 17:37:48,N2,SUPPLY_PRESS_LO,Minor
+Depyro tunnel belt speed deviation 2026-11-07 17:41:25,2026-11-07 17:41:25,2026-11-07 17:43:46,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 check-weigh reject rate high 2026-11-07 17:50:14,2026-11-07 17:50:14,2026-11-07 18:04:24,FIL3,CHECKWEIGH_REJ,Minor
+Conveyor 3 accumulation table full 2026-11-07 17:52:31,2026-11-07 17:52:31,2026-11-07 18:11:09,CONV3,ACCUM_FULL,Information
+Inspection 3 reject bin full 2026-11-07 18:05:48,2026-11-07 18:05:48,2026-11-07 18:22:00,INS3,REJECT_BIN_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-07 18:10:56,2026-11-07 18:10:56,2026-11-07 18:22:52,FIL3,CHECKWEIGH_REJ,Minor
+Purified water TOC high 2026-11-07 18:16:29,2026-11-07 18:16:29,2026-11-07 18:43:52,PW,TOC_HIGH,Minor
+Filler 3 stopper bowl level low 2026-11-07 18:22:25,2026-11-07 18:22:25,2026-11-07 18:30:36,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-07 18:30:57,2026-11-07 18:30:57,2026-11-07 19:00:28,CONV3,ACCUM_FULL,Information
+RABS 3 glove integrity test failed 2026-11-07 18:31:48,2026-11-07 18:31:48,2026-11-07 18:54:52,RAB3,GLOVE_INTEGRITY,Critical
+Filler 3 stopper bowl level low 2026-11-07 18:44:51,2026-11-07 18:44:51,2026-11-07 18:46:39,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-07 18:49:35,2026-11-07 18:49:35,2026-11-07 18:53:05,INS3,REJECT_BIN_FULL,Information
+Conveyor 3 accumulation table full 2026-11-07 18:50:01,2026-11-07 18:50:01,2026-11-07 19:10:38,CONV3,ACCUM_FULL,Information
+WFI loop return temperature low 2026-11-07 19:03:16,2026-11-07 19:03:16,2026-11-07 19:17:30,WFI,LOOP_TEMP_LO,Minor
+Inspection 3 camera 2 fault 2026-11-07 19:07:53,2026-11-07 19:07:53,2026-11-07 19:09:27,INS3,CAMERA_FAULT,Minor
+Filler 3 stopper bowl level low 2026-11-07 19:11:41,2026-11-07 19:11:41,2026-11-07 19:34:34,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-07 19:21:29,2026-11-07 19:21:29,2026-11-07 19:46:24,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-07 19:35:59,2026-11-07 19:35:59,2026-11-07 19:40:36,INS3,REJECT_BIN_FULL,Information
+Capper 3 torque deviation 2026-11-07 19:38:37,2026-11-07 19:38:37,2026-11-07 19:49:13,CAP3,TORQUE_DEV,Information
+Depyro tunnel belt speed deviation 2026-11-07 19:49:46,2026-11-07 19:49:46,2026-11-07 20:06:35,TUN1,BELT_SPEED_DEV,Minor
+Depyro tunnel belt speed deviation 2026-11-07 19:58:05,2026-11-07 19:58:05,2026-11-07 20:18:49,TUN1,BELT_SPEED_DEV,Minor
+Inspection 3 reject bin full 2026-11-07 19:59:12,2026-11-07 19:59:12,2026-11-07 20:10:16,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-07 20:24:00,2026-11-07 20:24:00,2026-11-07 20:25:22,FIL3,STOPPER_BOWL_LOW,Information
+RABS 3 glove integrity test failed 2026-11-07 20:30:12,2026-11-07 20:30:12,2026-11-07 20:32:37,RAB3,GLOVE_INTEGRITY,Critical
+RABS 3 differential pressure low 2026-11-07 20:30:14,2026-11-07 20:30:14,2026-11-07 20:49:55,RAB3,DP_LOW,Critical
+Filler 3 check-weigh reject rate high 2026-11-07 20:52:50,2026-11-07 20:52:50,2026-11-07 21:01:03,FIL3,CHECKWEIGH_REJ,Minor
+Capper 3 torque deviation 2026-11-07 20:56:55,2026-11-07 20:56:55,2026-11-07 21:02:46,CAP3,TORQUE_DEV,Information
+Filler 3 filling needle blocked 2026-11-07 20:58:16,2026-11-07 20:58:16,2026-11-07 21:05:53,FIL3,NEEDLE_BLOCK,Critical
+Capper 3 torque deviation 2026-11-07 20:59:13,2026-11-07 20:59:13,2026-11-07 21:25:51,CAP3,TORQUE_DEV,Information
+Nitrogen supply pressure low 2026-11-07 21:19:56,2026-11-07 21:19:56,2026-11-07 21:42:56,N2,SUPPLY_PRESS_LO,Minor
+Filler 3 check-weigh reject rate high 2026-11-07 21:26:04,2026-11-07 21:26:04,2026-11-07 21:35:37,FIL3,CHECKWEIGH_REJ,Minor
+Conveyor 3 accumulation table full 2026-11-07 21:26:52,2026-11-07 21:26:52,2026-11-07 21:39:09,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-07 21:30:16,2026-11-07 21:30:16,2026-11-07 21:34:40,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-07 21:32:51,2026-11-07 21:32:51,2026-11-07 21:44:41,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-07 21:37:58,2026-11-07 21:37:58,2026-11-07 21:42:49,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-07 21:42:46,2026-11-07 21:42:46,2026-11-07 21:42:56,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-07 21:42:53,2026-11-07 21:42:53,2026-11-07 21:43:05,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-07 21:43:02,2026-11-07 21:43:02,2026-11-07 21:43:16,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-07 21:43:13,2026-11-07 21:43:13,2026-11-07 22:02:38,INS3,REJECT_BIN_FULL,Information
+RABS 3 differential pressure low 2026-11-07 21:44:43,2026-11-07 21:44:43,2026-11-07 22:13:17,RAB3,DP_LOW,Critical
+Depyro tunnel belt speed deviation 2026-11-07 21:47:38,2026-11-07 21:47:38,2026-11-07 21:59:19,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 filling needle blocked 2026-11-07 21:49:48,2026-11-07 21:49:48,2026-11-07 22:00:14,FIL3,NEEDLE_BLOCK,Critical
+Filler 3 stopper bowl level low 2026-11-07 22:03:55,2026-11-07 22:03:55,2026-11-07 22:21:17,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-07 22:08:41,2026-11-07 22:08:41,2026-11-07 22:26:18,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-07 22:14:52,2026-11-07 22:14:52,2026-11-07 22:42:54,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-07 22:17:24,2026-11-07 22:17:24,2026-11-07 22:25:06,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-07 22:19:45,2026-11-07 22:19:45,2026-11-07 22:45:34,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-07 22:20:21,2026-11-07 22:20:21,2026-11-07 22:44:35,FIL3,STOPPER_BOWL_LOW,Information
+RABS 3 differential pressure low 2026-11-07 22:20:36,2026-11-07 22:20:36,2026-11-07 22:47:51,RAB3,DP_LOW,Critical
+Conveyor 3 accumulation table full 2026-11-07 22:27:27,2026-11-07 22:27:27,2026-11-07 22:47:00,CONV3,ACCUM_FULL,Information
+RABS 3 glove integrity test failed 2026-11-07 22:44:43,2026-11-07 22:44:43,2026-11-07 22:58:12,RAB3,GLOVE_INTEGRITY,Critical
+Conveyor 3 accumulation table full 2026-11-07 22:48:33,2026-11-07 22:48:33,2026-11-07 22:54:07,CONV3,ACCUM_FULL,Information
+Vial washer final rinse conductivity high 2026-11-07 22:53:21,2026-11-07 22:53:21,2026-11-07 23:06:46,WSH2,FINAL_RINSE_COND,Minor
+Capper 3 torque deviation 2026-11-07 22:58:43,2026-11-07 22:58:43,2026-11-07 23:25:33,CAP3,TORQUE_DEV,Information
+Depyro tunnel belt speed deviation 2026-11-07 23:04:16,2026-11-07 23:04:16,2026-11-07 23:24:35,TUN1,BELT_SPEED_DEV,Minor
+Capper 3 torque deviation 2026-11-07 23:27:07,2026-11-07 23:27:07,2026-11-07 23:53:14,CAP3,TORQUE_DEV,Information
+Purified water TOC high 2026-11-07 23:37:15,2026-11-07 23:37:15,2026-11-07 23:45:43,PW,TOC_HIGH,Minor
+Filler 3 filling needle blocked 2026-11-07 23:48:17,2026-11-07 23:48:17,2026-11-08 00:01:53,FIL3,NEEDLE_BLOCK,Critical
+Capper 3 torque deviation 2026-11-07 23:50:20,2026-11-07 23:50:20,2026-11-08 00:18:20,CAP3,TORQUE_DEV,Information
+Depyro tunnel belt speed deviation 2026-11-07 23:53:46,2026-11-07 23:53:46,2026-11-07 23:56:21,TUN1,BELT_SPEED_DEV,Minor
+Capper 3 torque deviation 2026-11-07 23:54:05,2026-11-07 23:54:05,2026-11-08 00:19:06,CAP3,TORQUE_DEV,Information
+Capper 3 torque deviation 2026-11-08 00:20:40,2026-11-08 00:20:40,2026-11-08 00:50:09,CAP3,TORQUE_DEV,Information
+RABS 3 differential pressure low 2026-11-08 00:31:05,2026-11-08 00:31:05,2026-11-08 00:44:56,RAB3,DP_LOW,Critical
+Inspection 3 reject bin full 2026-11-08 00:39:15,2026-11-08 00:39:15,2026-11-08 00:57:53,INS3,REJECT_BIN_FULL,Information
+Clean dry air header pressure low 2026-11-08 00:41:29,2026-11-08 00:41:29,2026-11-08 01:00:06,CDA,HDR_PRESS_LO,Minor
+Conveyor 3 accumulation table full 2026-11-08 00:45:29,2026-11-08 00:45:29,2026-11-08 01:03:06,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-08 00:57:35,2026-11-08 00:57:35,2026-11-08 01:15:42,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-08 01:14:02,2026-11-08 01:14:02,2026-11-08 01:17:39,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 check-weigh reject rate high 2026-11-08 01:19:35,2026-11-08 01:19:35,2026-11-08 01:26:57,FIL3,CHECKWEIGH_REJ,Minor
+RABS 3 differential pressure low 2026-11-08 01:20:54,2026-11-08 01:20:54,2026-11-08 01:44:27,RAB3,DP_LOW,Critical
+Conveyor 3 accumulation table full 2026-11-08 01:22:55,2026-11-08 01:22:55,2026-11-08 01:40:21,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-08 01:31:34,2026-11-08 01:31:34,2026-11-08 01:54:39,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-08 01:45:21,2026-11-08 01:45:21,2026-11-08 01:50:42,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-08 01:51:54,2026-11-08 01:51:54,2026-11-08 01:54:14,FIL3,STOPPER_BOWL_LOW,Information
+Depyro tunnel hot-zone temperature low 2026-11-08 01:56:03,2026-11-08 01:56:03,2026-11-08 02:21:03,TUN1,HOT_ZONE_TEMP_LO,Critical
+Depyro tunnel belt speed deviation 2026-11-08 01:56:20,2026-11-08 01:56:20,2026-11-08 02:06:57,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-08 02:08:56,2026-11-08 02:08:56,2026-11-08 02:18:44,FIL3,STOPPER_BOWL_LOW,Information
+Vial washer final rinse conductivity high 2026-11-08 02:28:36,2026-11-08 02:28:36,2026-11-08 02:50:03,WSH2,FINAL_RINSE_COND,Minor
+Capper 3 torque deviation 2026-11-08 02:55:23,2026-11-08 02:55:23,2026-11-08 02:59:18,CAP3,TORQUE_DEV,Information
+Capper 3 torque deviation 2026-11-08 02:57:16,2026-11-08 02:57:16,2026-11-08 03:14:42,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-08 02:58:42,2026-11-08 02:58:42,2026-11-08 03:15:27,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-08 03:05:26,2026-11-08 03:05:26,2026-11-08 03:26:49,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-08 03:06:50,2026-11-08 03:06:50,2026-11-08 03:28:11,CAP3,TORQUE_DEV,Information
+Filler 3 filling needle blocked 2026-11-08 03:13:43,2026-11-08 03:13:43,2026-11-08 03:19:13,FIL3,NEEDLE_BLOCK,Critical
+Filler 3 stopper bowl level low 2026-11-08 03:14:36,2026-11-08 03:14:36,2026-11-08 03:25:50,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-08 03:18:47,2026-11-08 03:18:47,2026-11-08 03:38:57,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-08 03:23:45,2026-11-08 03:23:45,2026-11-08 03:51:30,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-08 03:29:35,2026-11-08 03:29:35,2026-11-08 03:47:02,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-08 03:37:52,2026-11-08 03:37:52,2026-11-08 03:57:02,CONV3,ACCUM_FULL,Information
+Purified water TOC high 2026-11-08 03:37:53,2026-11-08 03:37:53,2026-11-08 03:56:42,PW,TOC_HIGH,Minor
+Conveyor 3 accumulation table full 2026-11-08 03:42:05,2026-11-08 03:42:05,2026-11-08 03:57:43,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-08 03:44:05,2026-11-08 03:44:05,2026-11-08 04:04:22,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-08 03:50:55,2026-11-08 03:50:55,2026-11-08 04:06:26,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-08 03:52:02,2026-11-08 03:52:02,2026-11-08 03:55:53,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-08 03:54:35,2026-11-08 03:54:35,2026-11-08 04:07:06,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-08 03:56:12,2026-11-08 03:56:12,2026-11-08 04:16:55,CAP3,TORQUE_DEV,Information
+Vial washer final rinse conductivity high 2026-11-08 04:01:53,2026-11-08 04:01:53,2026-11-08 04:25:13,WSH2,FINAL_RINSE_COND,Minor
+Conveyor 3 accumulation table full 2026-11-08 04:03:39,2026-11-08 04:03:39,2026-11-08 04:17:00,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-08 04:04:31,2026-11-08 04:04:31,2026-11-08 04:14:26,TUN1,BELT_SPEED_DEV,Minor
+Depyro tunnel belt speed deviation 2026-11-08 04:19:23,2026-11-08 04:19:23,2026-11-08 04:41:16,TUN1,BELT_SPEED_DEV,Minor
+Capper 3 torque deviation 2026-11-08 04:21:51,2026-11-08 04:21:51,2026-11-08 04:36:57,CAP3,TORQUE_DEV,Information
+RABS 3 glove integrity test failed 2026-11-08 04:28:02,2026-11-08 04:28:02,2026-11-08 04:41:40,RAB3,GLOVE_INTEGRITY,Critical
+Depyro tunnel belt speed deviation 2026-11-08 04:34:20,2026-11-08 04:34:20,2026-11-08 04:55:03,TUN1,BELT_SPEED_DEV,Minor
+Capper 3 torque deviation 2026-11-08 04:37:35,2026-11-08 04:37:35,2026-11-08 04:53:03,CAP3,TORQUE_DEV,Information
+Filler 3 filling needle blocked 2026-11-08 04:38:33,2026-11-08 04:38:33,2026-11-08 04:42:58,FIL3,NEEDLE_BLOCK,Critical
+Inspection 3 camera 2 fault 2026-11-08 04:40:25,2026-11-08 04:40:25,2026-11-08 05:08:45,INS3,CAMERA_FAULT,Minor
+Capper 3 torque deviation 2026-11-08 04:46:34,2026-11-08 04:46:34,2026-11-08 05:01:05,CAP3,TORQUE_DEV,Information
+Capper 3 torque deviation 2026-11-08 04:50:21,2026-11-08 04:50:21,2026-11-08 05:15:08,CAP3,TORQUE_DEV,Information
+WFI loop return temperature low 2026-11-08 04:51:34,2026-11-08 04:51:34,2026-11-08 04:55:34,WFI,LOOP_TEMP_LO,Minor
+Filler 3 filling needle blocked 2026-11-08 04:52:04,2026-11-08 04:52:04,2026-11-08 05:13:51,FIL3,NEEDLE_BLOCK,Critical
+Inspection 3 reject bin full 2026-11-08 04:52:22,2026-11-08 04:52:22,2026-11-08 05:14:19,INS3,REJECT_BIN_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-08 05:00:35,2026-11-08 05:00:35,2026-11-08 05:27:59,FIL3,CHECKWEIGH_REJ,Minor
+Capper 3 torque deviation 2026-11-08 05:13:47,2026-11-08 05:13:47,2026-11-08 05:19:27,CAP3,TORQUE_DEV,Information
+Capper 3 torque deviation 2026-11-08 05:15:31,2026-11-08 05:15:31,2026-11-08 05:26:16,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-08 05:17:11,2026-11-08 05:17:11,2026-11-08 05:35:47,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-08 05:26:24,2026-11-08 05:26:24,2026-11-08 05:39:40,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-08 05:28:30,2026-11-08 05:28:30,2026-11-08 05:32:27,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-08 06:12:44,2026-11-08 06:12:44,2026-11-08 06:36:35,CONV3,ACCUM_FULL,Information
+RABS 3 differential pressure low 2026-11-08 06:16:36,2026-11-08 06:16:36,2026-11-08 06:18:07,RAB3,DP_LOW,Critical
+Filler 3 stopper bowl level low 2026-11-08 06:26:53,2026-11-08 06:26:53,2026-11-08 06:46:38,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-08 06:29:27,2026-11-08 06:29:27,2026-11-08 06:42:18,CONV3,ACCUM_FULL,Information
+Inspection 3 reject bin full 2026-11-08 06:41:54,2026-11-08 06:41:54,2026-11-08 06:41:57,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-08 06:42:00,2026-11-08 06:42:00,2026-11-08 06:42:03,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-08 06:42:06,2026-11-08 06:42:06,2026-11-08 06:42:09,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-08 06:42:09,2026-11-08 06:42:09,2026-11-08 06:42:12,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-08 06:42:14,2026-11-08 06:42:14,2026-11-08 06:42:17,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-08 06:42:34,2026-11-08 06:42:34,2026-11-08 06:42:37,INS3,REJECT_BIN_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-08 06:54:52,2026-11-08 06:54:52,2026-11-08 07:11:23,FIL3,CHECKWEIGH_REJ,Minor
+RABS 3 differential pressure low 2026-11-08 07:15:18,2026-11-08 07:15:18,2026-11-08 07:22:16,RAB3,DP_LOW,Critical
+Filler 3 stopper bowl level low 2026-11-08 07:19:19,2026-11-08 07:19:19,2026-11-08 07:37:29,FIL3,STOPPER_BOWL_LOW,Information
+Purified water TOC high 2026-11-08 07:22:00,2026-11-08 07:22:00,2026-11-08 07:31:47,PW,TOC_HIGH,Minor
+Inspection 3 reject bin full 2026-11-08 07:23:05,2026-11-08 07:23:05,2026-11-08 07:23:08,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-08 07:23:13,2026-11-08 07:23:13,2026-11-08 07:23:16,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-08 07:23:19,2026-11-08 07:23:19,2026-11-08 07:23:22,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-08 07:23:23,2026-11-08 07:23:23,2026-11-08 07:23:26,INS3,REJECT_BIN_FULL,Information
+Conveyor 3 accumulation table full 2026-11-08 07:38:04,2026-11-08 07:38:04,2026-11-08 08:02:45,CONV3,ACCUM_FULL,Information
+Inspection 3 reject bin full 2026-11-08 07:42:34,2026-11-08 07:42:34,2026-11-08 08:08:57,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-08 07:44:42,2026-11-08 07:44:42,2026-11-08 08:09:50,INS3,REJECT_BIN_FULL,Information
+RABS 3 differential pressure low 2026-11-08 07:49:27,2026-11-08 07:49:27,2026-11-08 08:06:54,RAB3,DP_LOW,Critical
+Filler 3 stopper bowl level low 2026-11-08 07:50:24,2026-11-08 07:50:24,2026-11-08 08:14:30,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-08 07:59:42,2026-11-08 07:59:42,2026-11-08 08:12:45,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-08 08:05:17,2026-11-08 08:05:17,2026-11-08 08:14:45,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 camera 2 fault 2026-11-08 08:07:54,2026-11-08 08:07:54,2026-11-08 08:11:29,INS3,CAMERA_FAULT,Minor
+Filler 3 stopper bowl level low 2026-11-08 08:14:07,2026-11-08 08:14:07,2026-11-08 08:27:11,FIL3,STOPPER_BOWL_LOW,Information
+RABS 3 differential pressure low 2026-11-08 08:16:01,2026-11-08 08:16:01,2026-11-08 08:42:29,RAB3,DP_LOW,Critical
+WFI loop return temperature low 2026-11-08 08:24:51,2026-11-08 08:24:51,2026-11-08 08:51:00,WFI,LOOP_TEMP_LO,Minor
+Conveyor 3 accumulation table full 2026-11-08 08:26:34,2026-11-08 08:26:34,2026-11-08 08:34:37,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-08 08:28:34,2026-11-08 08:28:34,2026-11-08 08:34:53,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-08 08:40:11,2026-11-08 08:40:11,2026-11-08 09:04:15,FIL3,STOPPER_BOWL_LOW,Information
+Vial washer final rinse conductivity high 2026-11-08 09:04:10,2026-11-08 09:04:10,2026-11-08 09:31:15,WSH2,FINAL_RINSE_COND,Minor
+Clean dry air header pressure low 2026-11-08 09:19:08,2026-11-08 09:19:08,2026-11-08 09:32:48,CDA,HDR_PRESS_LO,Minor
+Vial washer final rinse conductivity high 2026-11-08 09:26:35,2026-11-08 09:26:35,2026-11-08 09:44:20,WSH2,FINAL_RINSE_COND,Minor
+Conveyor 3 accumulation table full 2026-11-08 09:28:08,2026-11-08 09:28:08,2026-11-08 09:34:53,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-08 09:32:03,2026-11-08 09:32:03,2026-11-08 09:38:41,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-08 09:37:47,2026-11-08 09:37:47,2026-11-08 09:39:53,TUN1,BELT_SPEED_DEV,Minor
+Inspection 3 reject bin full 2026-11-08 09:43:09,2026-11-08 09:43:09,2026-11-08 09:59:45,INS3,REJECT_BIN_FULL,Information
+Capper 3 torque deviation 2026-11-08 10:12:00,2026-11-08 10:12:00,2026-11-08 10:23:46,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-08 10:21:00,2026-11-08 10:21:00,2026-11-08 10:34:57,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 check-weigh reject rate high 2026-11-08 10:27:41,2026-11-08 10:27:41,2026-11-08 10:35:04,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 check-weigh reject rate high 2026-11-08 10:33:48,2026-11-08 10:33:48,2026-11-08 10:55:43,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 stopper bowl level low 2026-11-08 10:37:02,2026-11-08 10:37:02,2026-11-08 10:45:13,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-08 10:41:13,2026-11-08 10:41:13,2026-11-08 10:55:53,CONV3,ACCUM_FULL,Information
+Depyro tunnel hot-zone temperature low 2026-11-08 10:42:39,2026-11-08 10:42:39,2026-11-08 10:56:15,TUN1,HOT_ZONE_TEMP_LO,Critical
+Filler 3 stopper bowl level low 2026-11-08 10:43:44,2026-11-08 10:43:44,2026-11-08 11:04:23,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-08 10:52:39,2026-11-08 10:52:39,2026-11-08 11:21:05,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-08 10:54:43,2026-11-08 10:54:43,2026-11-08 11:02:24,TUN1,BELT_SPEED_DEV,Minor
+Clean dry air header pressure low 2026-11-08 10:55:56,2026-11-08 10:55:56,2026-11-08 11:13:04,CDA,HDR_PRESS_LO,Minor
+Filler 3 stopper bowl level low 2026-11-08 11:08:32,2026-11-08 11:08:32,2026-11-08 11:14:07,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-08 11:50:12,2026-11-08 11:50:12,2026-11-08 12:09:25,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-08 12:00:01,2026-11-08 12:00:01,2026-11-08 12:09:34,CONV3,ACCUM_FULL,Information
+RABS 3 differential pressure low 2026-11-08 12:06:22,2026-11-08 12:06:22,2026-11-08 12:10:44,RAB3,DP_LOW,Critical
+Filler 3 stopper bowl level low 2026-11-08 12:15:23,2026-11-08 12:15:23,2026-11-08 12:32:38,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-08 12:29:26,2026-11-08 12:29:26,2026-11-08 12:39:18,FIL3,STOPPER_BOWL_LOW,Information
+RABS 3 differential pressure low 2026-11-08 12:32:53,2026-11-08 12:32:53,2026-11-08 12:45:37,RAB3,DP_LOW,Critical
+Filler 3 stopper bowl level low 2026-11-08 12:33:02,2026-11-08 12:33:02,2026-11-08 12:53:43,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-08 12:39:38,2026-11-08 12:39:38,2026-11-08 13:07:16,CAP3,TORQUE_DEV,Information
+Filler 3 check-weigh reject rate high 2026-11-08 12:42:13,2026-11-08 12:42:13,2026-11-08 12:59:51,FIL3,CHECKWEIGH_REJ,Minor
+Depyro tunnel belt speed deviation 2026-11-08 12:53:40,2026-11-08 12:53:40,2026-11-08 13:07:40,TUN1,BELT_SPEED_DEV,Minor
+Depyro tunnel belt speed deviation 2026-11-08 13:00:59,2026-11-08 13:00:59,2026-11-08 13:07:42,TUN1,BELT_SPEED_DEV,Minor
+WFI loop return temperature low 2026-11-08 13:08:52,2026-11-08 13:08:52,2026-11-08 13:31:24,WFI,LOOP_TEMP_LO,Minor
+Inspection 3 camera 2 fault 2026-11-08 13:16:09,2026-11-08 13:16:09,2026-11-08 13:19:51,INS3,CAMERA_FAULT,Minor
+Filler 3 filling needle blocked 2026-11-08 13:17:31,2026-11-08 13:17:31,2026-11-08 13:40:48,FIL3,NEEDLE_BLOCK,Critical
+Filler 3 check-weigh reject rate high 2026-11-08 13:20:10,2026-11-08 13:20:10,2026-11-08 13:30:25,FIL3,CHECKWEIGH_REJ,Minor
+Conveyor 3 accumulation table full 2026-11-08 13:36:59,2026-11-08 13:36:59,2026-11-08 13:55:45,CONV3,ACCUM_FULL,Information
+Clean dry air header pressure low 2026-11-08 13:43:47,2026-11-08 13:43:47,2026-11-08 13:50:29,CDA,HDR_PRESS_LO,Minor
+Filler 3 stopper bowl level low 2026-11-08 13:45:21,2026-11-08 13:45:21,2026-11-08 14:06:08,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-08 13:47:34,2026-11-08 13:47:34,2026-11-08 14:03:30,CONV3,ACCUM_FULL,Information
+Filler 3 stopper bowl level low 2026-11-08 13:48:59,2026-11-08 13:48:59,2026-11-08 14:08:56,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-08 13:55:06,2026-11-08 13:55:06,2026-11-08 14:13:59,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-08 14:06:14,2026-11-08 14:06:14,2026-11-08 14:28:19,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-08 14:07:32,2026-11-08 14:07:32,2026-11-08 14:19:05,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-08 14:09:32,2026-11-08 14:09:32,2026-11-08 14:31:55,CONV3,ACCUM_FULL,Information
+Vial washer final rinse conductivity high 2026-11-08 14:10:34,2026-11-08 14:10:34,2026-11-08 14:12:32,WSH2,FINAL_RINSE_COND,Minor
+Inspection 3 reject bin full 2026-11-08 14:10:51,2026-11-08 14:10:51,2026-11-08 14:28:06,INS3,REJECT_BIN_FULL,Information
+Conveyor 3 accumulation table full 2026-11-08 14:15:42,2026-11-08 14:15:42,2026-11-08 14:35:25,CONV3,ACCUM_FULL,Information
+Clean dry air header pressure low 2026-11-08 14:20:13,2026-11-08 14:20:13,2026-11-08 14:27:15,CDA,HDR_PRESS_LO,Minor
+Depyro tunnel belt speed deviation 2026-11-08 14:27:06,2026-11-08 14:27:06,2026-11-08 14:45:58,TUN1,BELT_SPEED_DEV,Minor
+Vial washer final rinse conductivity high 2026-11-08 14:34:57,2026-11-08 14:34:57,2026-11-08 14:52:23,WSH2,FINAL_RINSE_COND,Minor
+Conveyor 3 accumulation table full 2026-11-08 14:40:55,2026-11-08 14:40:55,2026-11-08 14:52:25,CONV3,ACCUM_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-08 14:44:25,2026-11-08 14:44:25,2026-11-08 14:45:46,FIL3,CHECKWEIGH_REJ,Minor
+Conveyor 3 accumulation table full 2026-11-08 14:44:25,2026-11-08 14:44:25,2026-11-08 14:57:09,CONV3,ACCUM_FULL,Information
+Inspection 3 reject bin full 2026-11-08 14:44:26,2026-11-08 14:44:26,2026-11-08 14:44:29,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-08 14:44:33,2026-11-08 14:44:33,2026-11-08 14:44:36,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-08 14:44:44,2026-11-08 14:44:44,2026-11-08 14:44:47,INS3,REJECT_BIN_FULL,Information
+RABS 3 glove integrity test failed 2026-11-08 14:47:01,2026-11-08 14:47:01,2026-11-08 15:13:48,RAB3,GLOVE_INTEGRITY,Critical
+Filler 3 stopper bowl level low 2026-11-08 14:52:00,2026-11-08 14:52:00,2026-11-08 15:20:14,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 filling needle blocked 2026-11-08 14:54:40,2026-11-08 14:54:40,2026-11-08 15:14:22,FIL3,NEEDLE_BLOCK,Critical
+Inspection 3 camera 2 fault 2026-11-08 14:58:16,2026-11-08 14:58:16,2026-11-08 15:12:44,INS3,CAMERA_FAULT,Minor
+Capper 3 torque deviation 2026-11-08 15:00:29,2026-11-08 15:00:29,2026-11-08 15:29:45,CAP3,TORQUE_DEV,Information
+Filler 3 check-weigh reject rate high 2026-11-08 15:04:08,2026-11-08 15:04:08,2026-11-08 15:26:28,FIL3,CHECKWEIGH_REJ,Minor
+Conveyor 3 accumulation table full 2026-11-08 15:06:15,2026-11-08 15:06:15,2026-11-08 15:16:58,CONV3,ACCUM_FULL,Information
+Vial washer final rinse conductivity high 2026-11-08 15:14:17,2026-11-08 15:14:17,2026-11-08 15:27:43,WSH2,FINAL_RINSE_COND,Minor
+Filler 3 stopper bowl level low 2026-11-08 15:15:53,2026-11-08 15:15:53,2026-11-08 15:26:46,FIL3,STOPPER_BOWL_LOW,Information
+Depyro tunnel belt speed deviation 2026-11-08 15:16:47,2026-11-08 15:16:47,2026-11-08 15:27:04,TUN1,BELT_SPEED_DEV,Minor
+Vial washer final rinse conductivity high 2026-11-08 15:26:04,2026-11-08 15:26:04,2026-11-08 15:29:22,WSH2,FINAL_RINSE_COND,Minor
+Clean dry air header pressure low 2026-11-08 15:27:20,2026-11-08 15:27:20,2026-11-08 15:34:40,CDA,HDR_PRESS_LO,Minor
+Filler 3 check-weigh reject rate high 2026-11-08 15:54:56,2026-11-08 15:54:56,2026-11-08 16:20:20,FIL3,CHECKWEIGH_REJ,Minor
+Filler 3 stopper bowl level low 2026-11-08 15:59:22,2026-11-08 15:59:22,2026-11-08 16:05:30,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 filling needle blocked 2026-11-08 15:59:29,2026-11-08 15:59:29,2026-11-08 16:11:07,FIL3,NEEDLE_BLOCK,Critical
+Vial washer final rinse conductivity high 2026-11-08 16:11:20,2026-11-08 16:11:20,2026-11-08 16:28:09,WSH2,FINAL_RINSE_COND,Minor
+Filler 3 stopper bowl level low 2026-11-08 16:20:31,2026-11-08 16:20:31,2026-11-08 16:50:18,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-08 16:31:12,2026-11-08 16:31:12,2026-11-08 16:58:40,FIL3,STOPPER_BOWL_LOW,Information
+RABS 3 glove integrity test failed 2026-11-08 16:35:02,2026-11-08 16:35:02,2026-11-08 16:42:35,RAB3,GLOVE_INTEGRITY,Critical
+Filler 3 check-weigh reject rate high 2026-11-08 16:52:25,2026-11-08 16:52:25,2026-11-08 17:21:41,FIL3,CHECKWEIGH_REJ,Minor
+Clean dry air header pressure low 2026-11-08 16:52:31,2026-11-08 16:52:31,2026-11-08 17:06:39,CDA,HDR_PRESS_LO,Minor
+Depyro tunnel belt speed deviation 2026-11-08 17:03:52,2026-11-08 17:03:52,2026-11-08 17:11:39,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-08 17:08:37,2026-11-08 17:08:37,2026-11-08 17:32:20,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-08 17:39:34,2026-11-08 17:39:34,2026-11-08 17:51:35,TUN1,BELT_SPEED_DEV,Minor
+Conveyor 3 accumulation table full 2026-11-08 17:40:54,2026-11-08 17:40:54,2026-11-08 17:46:04,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-08 17:43:08,2026-11-08 17:43:08,2026-11-08 17:56:26,CAP3,TORQUE_DEV,Information
+Conveyor 3 accumulation table full 2026-11-08 17:59:57,2026-11-08 17:59:57,2026-11-08 18:04:48,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-08 18:02:01,2026-11-08 18:02:01,2026-11-08 18:08:43,TUN1,BELT_SPEED_DEV,Minor
+RABS 3 differential pressure low 2026-11-08 18:14:11,2026-11-08 18:14:11,2026-11-08 18:42:07,RAB3,DP_LOW,Critical
+Clean dry air header pressure low 2026-11-08 18:16:20,2026-11-08 18:16:20,2026-11-08 18:40:49,CDA,HDR_PRESS_LO,Minor
+Inspection 3 reject bin full 2026-11-08 18:23:18,2026-11-08 18:23:18,2026-11-08 18:32:47,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-08 18:24:37,2026-11-08 18:24:37,2026-11-08 18:47:01,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-08 18:32:10,2026-11-08 18:32:10,2026-11-08 18:51:32,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-08 18:38:05,2026-11-08 18:38:05,2026-11-08 18:57:06,FIL3,STOPPER_BOWL_LOW,Information
+RABS 3 differential pressure low 2026-11-08 18:41:01,2026-11-08 18:41:01,2026-11-08 19:09:30,RAB3,DP_LOW,Critical
+Inspection 3 reject bin full 2026-11-08 18:53:07,2026-11-08 18:53:07,2026-11-08 18:53:10,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-08 18:53:16,2026-11-08 18:53:16,2026-11-08 18:53:19,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-08 18:53:19,2026-11-08 18:53:19,2026-11-08 18:53:22,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-08 18:53:31,2026-11-08 18:53:31,2026-11-08 18:53:34,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-08 18:53:35,2026-11-08 18:53:35,2026-11-08 18:53:38,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-08 18:53:47,2026-11-08 18:53:47,2026-11-08 18:53:50,INS3,REJECT_BIN_FULL,Information
+Conveyor 3 accumulation table full 2026-11-08 18:58:07,2026-11-08 18:58:07,2026-11-08 19:04:06,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-08 19:01:46,2026-11-08 19:01:46,2026-11-08 19:22:38,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-08 19:06:53,2026-11-08 19:06:53,2026-11-08 19:26:24,TUN1,BELT_SPEED_DEV,Minor
+Inspection 3 reject bin full 2026-11-08 19:07:23,2026-11-08 19:07:23,2026-11-08 19:07:26,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-08 19:07:31,2026-11-08 19:07:31,2026-11-08 19:07:34,INS3,REJECT_BIN_FULL,Information
+Inspection 3 reject bin full 2026-11-08 19:07:33,2026-11-08 19:07:33,2026-11-08 19:07:36,INS3,REJECT_BIN_FULL,Information
+Filler 3 stopper bowl level low 2026-11-08 19:16:04,2026-11-08 19:16:04,2026-11-08 19:35:37,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-08 19:19:21,2026-11-08 19:19:21,2026-11-08 19:29:43,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-08 19:26:22,2026-11-08 19:26:22,2026-11-08 19:48:43,CONV3,ACCUM_FULL,Information
+Depyro tunnel belt speed deviation 2026-11-08 19:32:12,2026-11-08 19:32:12,2026-11-08 19:51:41,TUN1,BELT_SPEED_DEV,Minor
+Filler 3 stopper bowl level low 2026-11-08 19:35:43,2026-11-08 19:35:43,2026-11-08 19:49:39,FIL3,STOPPER_BOWL_LOW,Information
+Conveyor 3 accumulation table full 2026-11-08 19:45:54,2026-11-08 19:45:54,2026-11-08 20:13:23,CONV3,ACCUM_FULL,Information
+Filler 3 check-weigh reject rate high 2026-11-08 19:53:21,2026-11-08 19:53:21,2026-11-08 20:16:49,FIL3,CHECKWEIGH_REJ,Minor
+Conveyor 3 accumulation table full 2026-11-08 20:19:37,2026-11-08 20:19:37,2026-11-08 20:38:30,CONV3,ACCUM_FULL,Information
+Conveyor 3 accumulation table full 2026-11-08 20:28:28,2026-11-08 20:28:28,2026-11-08 20:50:23,CONV3,ACCUM_FULL,Information
+Inspection 3 camera 2 fault 2026-11-08 20:31:01,2026-11-08 20:31:01,2026-11-08 20:35:47,INS3,CAMERA_FAULT,Minor
+Capper 3 torque deviation 2026-11-08 20:31:48,2026-11-08 20:31:48,2026-11-08 21:01:18,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-08 20:53:10,2026-11-08 20:53:10,2026-11-08 21:01:03,FIL3,STOPPER_BOWL_LOW,Information
+Filler 3 stopper bowl level low 2026-11-08 20:54:02,2026-11-08 20:54:02,2026-11-08 21:14:31,FIL3,STOPPER_BOWL_LOW,Information
+Inspection 3 reject bin full 2026-11-08 21:01:56,2026-11-08 21:01:56,2026-11-08 21:20:52,INS3,REJECT_BIN_FULL,Information
+RABS 3 differential pressure low 2026-11-08 21:09:27,2026-11-08 21:09:27,2026-11-08 21:22:57,RAB3,DP_LOW,Critical
+Capper 3 torque deviation 2026-11-08 21:11:23,2026-11-08 21:11:23,2026-11-08 21:19:30,CAP3,TORQUE_DEV,Information
+WFI loop return temperature low 2026-11-08 21:19:35,2026-11-08 21:19:35,2026-11-08 21:36:33,WFI,LOOP_TEMP_LO,Minor
+Filler 3 stopper bowl level low 2026-11-08 21:32:00,2026-11-08 21:32:00,2026-11-08 21:39:31,FIL3,STOPPER_BOWL_LOW,Information
+Capper 3 torque deviation 2026-11-08 21:35:33,2026-11-08 21:35:33,2026-11-08 21:54:36,CAP3,TORQUE_DEV,Information
+Filler 3 stopper bowl level low 2026-11-08 21:35:52,2026-11-08 21:35:52,2026-11-08 22:01:03,FIL3,STOPPER_BOWL_LOW,Information
+Clean dry air header pressure low 2026-11-08 21:58:07,2026-11-08 21:58:07,2026-11-08 22:02:34,CDA,HDR_PRESS_LO,Minor
+Vial washer final rinse conductivity high 2026-11-08 22:08:03,2026-11-08 22:08:03,2026-11-08 22:15:38,WSH2,FINAL_RINSE_COND,Minor
+Filler 3 check-weigh reject rate high 2026-11-08 22:13:48,2026-11-08 22:13:48,2026-11-08 22:33:51,FIL3,CHECKWEIGH_REJ,Minor
+Inspection 3 camera 2 fault 2026-11-08 22:24:26,2026-11-08 22:24:26,2026-11-08 22:51:35,INS3,CAMERA_FAULT,Minor
+Inspection 3 reject bin full 2026-11-08 22:32:16,2026-11-08 22:32:16,2026-11-08 22:57:14,INS3,REJECT_BIN_FULL,Information
+Conveyor 3 accumulation table full 2026-11-08 22:40:41,2026-11-08 22:40:41,2026-11-08 23:08:43,CONV3,ACCUM_FULL,Information
+Inspection 3 camera 2 fault 2026-11-08 22:42:13,2026-11-08 22:42:13,2026-11-08 23:05:39,INS3,CAMERA_FAULT,Minor
+Nitrogen supply pressure low 2026-11-08 22:43:32,2026-11-08 22:43:32,2026-11-08 22:56:33,N2,SUPPLY_PRESS_LO,Minor
+RABS 3 glove integrity test failed 2026-11-08 23:01:27,2026-11-08 23:01:27,2026-11-08 23:31:17,RAB3,GLOVE_INTEGRITY,Critical
+Conveyor 3 accumulation table full 2026-11-08 23:05:01,2026-11-08 23:05:01,2026-11-08 23:34:12,CONV3,ACCUM_FULL,Information
+Capper 3 torque deviation 2026-11-08 23:14:59,2026-11-08 23:14:59,2026-11-08 23:23:17,CAP3,TORQUE_DEV,Information
+RABS 3 glove integrity test failed 2026-11-08 23:18:35,2026-11-08 23:18:35,2026-11-08 23:31:52,RAB3,GLOVE_INTEGRITY,Critical
+Depyro tunnel belt speed deviation 2026-11-08 23:43:41,2026-11-08 23:43:41,2026-11-08 23:44:41,TUN1,BELT_SPEED_DEV,Minor
+Nitrogen supply pressure low 2026-11-08 23:53:39,2026-11-08 23:53:39,2026-11-09 00:12:19,N2,SUPPLY_PRESS_LO,Minor
+Conveyor 3 accumulation table full 2026-11-08 23:54:46,2026-11-08 23:54:46,2026-11-09 00:06:01,CONV3,ACCUM_FULL,Information

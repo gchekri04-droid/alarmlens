@@ -67,9 +67,30 @@ def parse_priority_map(text):
     return out
 
 
-def load_alarm_log(path_or_buffer, column_map=None, priority_map=None):
+def _looks_like_scada(raw, column_map):
+    """True when the file has time/tag/state columns whose state words AlarmLens understands."""
+    cols = {f: column_map.get(f) or _find(raw.columns, f) for f in ("time", "tag", "state")}
+    if any(c is None or c not in raw.columns for c in cols.values()):
+        return False
+    states = raw[cols["state"]].dropna().head(500).map(normalize_state)
+    return len(states) > 0 and (states != "OTHER").mean() >= 0.5
+
+
+def load_alarm_log(path_or_buffer, column_map=None, priority_map=None, fmt="auto",
+                   alarm_values=None, normal_values=None):
+    """fmt: "auto", "scada", "pi-values" or "pi-events". PI exports are read by alarmlens.pi."""
     raw = pd.read_csv(path_or_buffer)
     column_map = dict(column_map or {})
+    if fmt in ("pi-values", "pi-events") or (fmt == "auto" and not _looks_like_scada(raw, column_map)):
+        from .pi import detect, load_pi
+        if fmt != "auto" or detect(raw):
+            kind = {"pi-values": "values", "pi-events": "events"}.get(fmt, "auto")
+            df = load_pi(raw, kind, alarm_values, normal_values)
+            if df.empty:
+                raise ValueError("No alarm changes found in this PI export. Check which values mean "
+                                 "'in alarm' and 'normal' (--alarm-values / --normal-values).")
+            df.attrs["dropped_rows"] = 0
+            return df
     for field, name in column_map.items():
         if name and name not in raw.columns:
             raise ValueError(f"There is no column called '{name}' (given for {field}). "

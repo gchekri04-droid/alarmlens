@@ -260,5 +260,6 @@ def analyze(df, flood_threshold=10, chatter_count=3, chatter_window_s=60, stale_
                     consequential=find_consequential(active),
                     fleeting=fleeting, tag_stats=tag_stats,
                     settings={"distinct_tags": int(active["tag"].nunique()), "fleeting_s": fleeting_s,
+                              "source_format": df.attrs.get("source_format"),
                               "flood_threshold": flood_threshold, "chatter_count": chatter_count,
                               "chatter_window_s": chatter_window_s, "stale_hours": stale_hours})
