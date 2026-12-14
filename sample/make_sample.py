@@ -91,11 +91,22 @@ for d in range(DAYS):
             alarm("TUN1_BELT_SPEED_DEV", c + timedelta(seconds=random.randint(6, 25)))
 
 events.sort(key=lambda e: e[0])
+
+
+def area(tag):
+    """Which (fictional) operator console the alarm shows on, so logs can be split by area."""
+    if tag.startswith(("TUN1", "WSH2")):
+        return "Wash and depyro"
+    if tag.startswith(("WFI", "PW_", "CDA", "N2_")):
+        return "Utilities"
+    return "Filling line 3"
+
+
 name = "alarm_log_sample_after.csv" if IMPROVED else "alarm_log_sample.csv"
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), name)
 with open(out, "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
-    w.writerow(["Timestamp", "Tag", "Message", "Priority", "State"])
+    w.writerow(["Timestamp", "Tag", "Message", "Priority", "State", "Area"])
     for ts, tag, msg, pri, st in events:
-        w.writerow([ts.strftime("%Y-%m-%d %H:%M:%S"), tag, msg, pri, st])
+        w.writerow([ts.strftime("%Y-%m-%d %H:%M:%S"), tag, msg, pri, st, area(tag)])
 print(f"Wrote {len(events)} events to {out}")

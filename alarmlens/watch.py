@@ -4,7 +4,9 @@
 
 CSV files already in the folder when watching starts are left alone; only new or changed ones are analyzed.
 A file is analyzed once its size has stopped changing between two checks, so a half-written export is
-never read. Reports (HTML, Excel, PDF) go into an "AlarmLens reports" folder inside the watched folder.
+never read. Reports (HTML, Excel, PDF and a rationalization worksheet) go into an "AlarmLens reports"
+folder inside the watched folder, which also keeps history.csv and trend.html: every KPI across all the
+logs analyzed so far.
 """
 import os
 import time
@@ -54,11 +56,12 @@ class FolderWatcher:
 def report_paths(csv_path):
     folder = os.path.join(os.path.dirname(csv_path), REPORTS_DIR)
     stem = os.path.join(folder, os.path.splitext(os.path.basename(csv_path))[0])
-    return folder, stem + "_report.html", stem + "_report.xlsx", stem + "_report.pdf"
+    return folder, stem + "_report.html", stem + "_report.xlsx", stem + "_report.pdf", stem + "_worksheet.xlsx"
 
 
 def analyze_file(csv_path, flood_threshold=10):
-    """Analyze one CSV and write HTML, Excel and PDF reports. Returns (analysis, recommendations, paths, problems)."""
+    """Analyze one CSV; write HTML, Excel, PDF and worksheet; update the trend.
+    Returns (analysis, recommendations, paths written, problems)."""
     from .ai import rule_recommendations
     from .export import to_excel, to_pdf
     from .load import load_alarm_log
@@ -67,18 +70,22 @@ def analyze_file(csv_path, flood_threshold=10):
 
     a = analyze(load_alarm_log(csv_path), flood_threshold=flood_threshold)
     recs = rule_recommendations(a)
-    folder, html, xlsx, pdf = report_paths(csv_path)
+    from .history import update_trend
+    from .worksheet import write_worksheet
+
+    folder, html, xlsx, pdf, sheet = report_paths(csv_path)
     os.makedirs(folder, exist_ok=True)
     name = os.path.basename(csv_path)
     with open(html, "w", encoding="utf-8") as f:
         f.write(render(a, recs, None, "AI summary not requested.", name, False))
     written, problems = [html], []
-    for fn, path in ((to_excel, xlsx), (to_pdf, pdf)):
+    jobs = ((lambda p: to_excel(a, recs, p, name), xlsx), (lambda p: to_pdf(a, recs, p, name), pdf),
+            (lambda p: write_worksheet(a, p, name), sheet), (lambda p: update_trend(folder, a, name), None))
+    for job, path in jobs:
         try:
-            fn(a, recs, path, name)
-            written.append(path)
+            written.append(job(path))
         except Exception as e:  # e.g. the old Excel file is open in Excel
-            problems.append(f"{os.path.basename(path)}: {e}")
+            problems.append(f"{os.path.basename(path or 'trend.html')}: {e}")
     return a, recs, written, problems
 
 

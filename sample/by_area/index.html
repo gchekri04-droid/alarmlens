@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlarmLens by area</title>
+<style>
+:root{--bg:#f3f7f4;--card:#fff;--line:#d9e0ea;--fg:#14202e;--mu:#5b6b80;--ac:#0f7a4f;--ok:#1a7f4b;--warn:#a86400;--bad:#c2362b;
+--okb:#e3f4ea;--warnb:#fdf0dc;--badb:#fbe5e3;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#04110c;--card:#0a1f17;--line:#1d3a2d;--fg:#e3e9f1;--mu:#9db3a6;--ac:#3ddc97;
+--ok:#4cc985;--warn:#f0b04e;--bad:#f07468;--okb:#13301f;--warnb:#3a2a10;--badb:#3d1917;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+.w{max-width:1200px;margin:0 auto;padding:28px 18px 48px;display:grid;gap:20px}h1{margin:0;font-size:1.7rem}
+.meta,.note{color:var(--mu);font-size:.9rem;margin:0}.sample{background:var(--warnb);color:var(--warn);padding:8px 12px;border-radius:8px;margin:10px 0 0;font-size:.9rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{color:var(--mu);font-weight:600}td{font-variant-numeric:tabular-nums}a{color:var(--ac)}
+td small{display:block;font-size:.72rem;font-weight:600}td.ok{background:var(--okb)}td.ok small{color:var(--ok)}
+td.warn{background:var(--warnb)}td.warn small{color:var(--warn)}td.bad{background:var(--badb)}td.bad small{color:var(--bad)}
+</style></head><body><div class="w">
+<header><h1>AlarmLens · by area</h1>
+<p class="meta">alarm_log_sample.csv · 02 Nov 2026 → 09 Nov 2026 · 3 areas</p><p class="sample">Sample data: a fictional filling line generated for demonstration. Not from any real plant.</p></header>
+<p class="note">Benchmarks apply per operator position, so each area is graded on its own. Click an area for its full report. Top-10 share shows n/a for an area with 10 or fewer alarm tags, where it is always 100%.</p>
+<div class="tw"><table><thead><tr><th>Area</th><th>Activations</th><th>KPIs needing action</th><th>Alarms per day</th><th>Average per 10 min</th><th>Time in flood</th><th>Peak in 10 min</th><th>Top-10 share of load</th><th>Chattering alarms</th><th>Stale alarms</th><th>High-priority share</th></tr></thead>
+<tbody><tr><th scope="row"><a href="Filling_line_3.html">Filling line 3</a></th><td>1,231</td><td>2</td><td class="warn" title="~150 very likely acceptable · ~300 maximum manageable">176<small>Watch</small></td><td class="warn" title="~1 very likely acceptable · ~2 maximum manageable">1.22<small>Watch</small></td><td class="ok" title="&lt; ~1% of 10-min periods over 10 alarms">0.1%<small>OK</small></td><td class="bad" title="≤ 10">48<small>Action</small></td><td title="Not meaningful with 10 or fewer alarm tags">n/a</td><td class="bad" title="0 (≥3 activations in 60s)">5<small>Action</small></td><td class="ok" title="&lt; 5 active longer than 24h">1<small>OK</small></td><td class="warn" title="~5% (typical mix ~80% low / 15% medium / 5% high)">12.2%<small>Watch</small></td></tr><tr><th scope="row"><a href="Wash_and_depyro.html">Wash and depyro</a></th><td>209</td><td>1</td><td class="ok" title="~150 very likely acceptable · ~300 maximum manageable">30<small>OK</small></td><td class="ok" title="~1 very likely acceptable · ~2 maximum manageable">0.21<small>OK</small></td><td class="ok" title="&lt; ~1% of 10-min periods over 10 alarms">0.0%<small>OK</small></td><td class="ok" title="≤ 10">8<small>OK</small></td><td title="Not meaningful with 10 or fewer alarm tags">n/a</td><td class="bad" title="0 (≥3 activations in 60s)">1<small>Action</small></td><td class="ok" title="&lt; 5 active longer than 24h">0<small>OK</small></td><td class="warn" title="~5% (typical mix ~80% low / 15% medium / 5% high)">10.5%<small>Watch</small></td></tr><tr><th scope="row"><a href="Utilities.html">Utilities</a></th><td>116</td><td>0</td><td class="ok" title="~150 very likely acceptable · ~300 maximum manageable">17<small>OK</small></td><td class="ok" title="~1 very likely acceptable · ~2 maximum manageable">0.12<small>OK</small></td><td class="ok" title="&lt; ~1% of 10-min periods over 10 alarms">0.0%<small>OK</small></td><td class="ok" title="≤ 10">5<small>OK</small></td><td title="Not meaningful with 10 or fewer alarm tags">n/a</td><td class="ok" title="0 (≥3 activations in 60s)">0<small>OK</small></td><td class="ok" title="&lt; 5 active longer than 24h">0<small>OK</small></td><td class="ok" title="~5% (typical mix ~80% low / 15% medium / 5% high)">0.0%<small>OK</small></td></tr></tbody></table></div>
+<p class="note">Benchmarks are approximate, paraphrased from commonly cited ISA-18.2 / EEMUA 191 guidance. Confirm against the standard and your site alarm philosophy.</p>
+</div></body></html>

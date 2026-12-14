@@ -33,6 +33,8 @@ class Analysis:
     floods: pd.DataFrame
     response: dict = field(default_factory=dict)
     consequential: pd.DataFrame = field(default_factory=pd.DataFrame)
+    fleeting: pd.DataFrame = field(default_factory=pd.DataFrame)
+    tag_stats: pd.DataFrame = field(default_factory=pd.DataFrame)
     settings: dict = field(default_factory=dict)
 
 
@@ -68,6 +70,33 @@ def find_stale(df, end, hours=24):
     out = stale[["message", "priority", "time"]].rename(columns={"time": "active_since"}).reset_index()
     out["hours_active"] = ((end - out["active_since"]).dt.total_seconds() / 3600).round(1)
     return out.sort_values("hours_active", ascending=False, kind="stable").reset_index(drop=True)
+
+
+def find_fleeting(df, seconds=5, min_count=3):
+    """Tags whose alarms often clear again within `seconds`, before an operator could act.
+
+    An activation is fleeting when the same tag's next ACTIVE/CLEARED event is a CLEARED within
+    `seconds`. Tags with at least `min_count` fleeting activations are listed. Fleeting alarms are
+    usually fixed with an on-delay, a deadband or a better sensor, not by the operator.
+    """
+    cols = ["tag", "message", "fleeting", "activations", "fleeting_pct", "median_on_s"]
+    ev = df[df["state"].isin(["ACTIVE", "CLEARED"])].sort_values("time", kind="stable")
+    if ev.empty:
+        return pd.DataFrame(columns=cols)
+    ev = ev.assign(next_state=ev.groupby("tag")["state"].shift(-1),
+                   next_time=ev.groupby("tag")["time"].shift(-1))
+    act = ev[ev["state"] == "ACTIVE"].copy()
+    act["on_s"] = (act["next_time"] - act["time"]).dt.total_seconds()
+    act["fleeting"] = (act["next_state"] == "CLEARED") & (act["on_s"] <= seconds)
+    g = (act.groupby("tag")
+         .agg(message=("message", "first"), fleeting=("fleeting", "sum"), activations=("fleeting", "size"))
+         .reset_index())
+    med = act[act["fleeting"]].groupby("tag")["on_s"].median()
+    g = g[g["fleeting"] >= min_count].copy()
+    g["fleeting"] = g["fleeting"].astype(int)
+    g["fleeting_pct"] = (g["fleeting"] / g["activations"] * 100).round(1)
+    g["median_on_s"] = g["tag"].map(med).round(1)
+    return g[cols].sort_values(["fleeting", "fleeting_pct"], ascending=False, kind="stable").reset_index(drop=True)
 
 
 def find_floods(per_10min, threshold=10):
@@ -140,7 +169,8 @@ def operator_response(df):
     act = df[df["state"] == "ACTIVE"][["time", "tag", "message"]].sort_values("time", kind="stable")
     ack = df[df["state"] == "ACK"][["time", "tag"]].sort_values("time", kind="stable")
     empty = {"has_acks": False, "median_s": None, "p90_s": None, "unacked_pct": None,
-             "slowest": pd.DataFrame(columns=["tag", "message", "median_min", "unacked", "activations"])}
+             "slowest": pd.DataFrame(columns=["tag", "message", "median_min", "unacked", "activations"]),
+             "per_tag": pd.DataFrame(columns=["tag", "message", "median_min", "unacked", "activations"])}
     if act.empty or ack.empty:
         return empty
     act = act.reset_index(drop=True)
@@ -162,10 +192,11 @@ def operator_response(df):
             "median_s": float(acked.median()) if len(acked) else None,
             "p90_s": float(acked.quantile(0.9)) if len(acked) else None,
             "unacked_pct": float(m["ack_s"].isna().mean() * 100),
-            "slowest": slowest}
+            "slowest": slowest,
+            "per_tag": per_tag[["tag", "message", "median_min", "unacked", "activations"]].reset_index(drop=True)}
 
 
-def analyze(df, flood_threshold=10, chatter_count=3, chatter_window_s=60, stale_hours=24):
+def analyze(df, flood_threshold=10, chatter_count=3, chatter_window_s=60, stale_hours=24, fleeting_s=5):
     if df.empty:
         raise ValueError("The alarm log has no usable rows.")
     start, end = df["time"].min(), df["time"].max()
@@ -194,6 +225,13 @@ def analyze(df, flood_threshold=10, chatter_count=3, chatter_window_s=60, stale_
     chattering = find_chattering(active, chatter_count, chatter_window_s)
     stale = find_stale(df, end, stale_hours)
     floods = find_floods(per_10, flood_threshold)
+    fleeting = find_fleeting(df, fleeting_s)
+
+    flood_bins = set(per_10.index[per_10 > flood_threshold])
+    in_flood = active[active["time"].dt.floor("10min").isin(flood_bins)].groupby("tag").size()
+    tag_stats = counts.reset_index()
+    tag_stats["share_pct"] = (tag_stats["count"] / n * 100).round(1)
+    tag_stats["in_flood"] = tag_stats["tag"].map(in_flood).fillna(0).astype(int)
 
     mix = active["priority"].value_counts(normalize=True).mul(100).round(1)
     mix = mix.reindex([p for p in ["High", "Medium", "Low", "Unmapped"] if p in mix.index])
@@ -220,6 +258,7 @@ def analyze(df, flood_threshold=10, chatter_count=3, chatter_window_s=60, stale_
     return Analysis(start, end, n, kpis, per_10, top10, chattering, stale, mix, floods,
                     response=operator_response(df),
                     consequential=find_consequential(active),
-                    settings={"distinct_tags": int(active["tag"].nunique()),
+                    fleeting=fleeting, tag_stats=tag_stats,
+                    settings={"distinct_tags": int(active["tag"].nunique()), "fleeting_s": fleeting_s,
                               "flood_threshold": flood_threshold, "chatter_count": chatter_count,
                               "chatter_window_s": chatter_window_s, "stale_hours": stale_hours})

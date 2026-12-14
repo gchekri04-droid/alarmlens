@@ -28,13 +28,16 @@ Drag-and-drop uses the small `tkinterdnd2` add-on. If it can't be installed, the
 Command line:
 ```
 python -m alarmlens my_alarm_log.csv --open
-python -m alarmlens my_alarm_log.csv --excel --pdf
+python -m alarmlens my_alarm_log.csv --excel --pdf --worksheet
+python -m alarmlens split plant_log.csv
+python -m alarmlens trend "D:\Alarm exports"
 python -m alarmlens watch "D:\Alarm exports"
 python -m alarmlens log.csv --col-time "Raise Time" --col-tag "Source" --priority-map "1=High,2=Medium,3=Low"
 ```
 
 ## Input
-One row per alarm event, with columns for time, tag, state, and optionally message and priority.
+One row per alarm event, with columns for time, tag, state, and optionally message, priority and
+area (the operator console or plant area, used to split a log).
 Common column names are detected automatically, and you can override any of them with `--col-*`.
 State words such as `Came In / Raised / Active`, `Went Out / Cleared`, and `Acknowledged` are understood.
 Export formats differ between SCADA products and versions, so check your export's column names.
@@ -55,6 +58,11 @@ belt-speed alarm a few seconds after a tunnel-temperature alarm). AlarmLens list
 5 times that follow the first alarm at least 60% of the time, with the median delay. These are
 candidates for state-based suppression, grouping or first-out logic, so the operator sees the root
 cause first. A pattern is a lead to investigate, not proof of cause.
+
+**Fleeting alarms**: alarms that clear again within a few seconds (5 s by default, change it with
+`--fleeting-seconds`), before an operator could act. Tags with at least 3 are listed with how often it
+happens. They are usually fixed with an on-delay, a deadband or a sensor check. No benchmark is
+applied; the 5 s default is a starting point, not a standard value.
 
 These targets are paraphrased from commonly cited ISA-18.2 / EEMUA 191 guidance. Confirm them
 against the standards themselves and your site's alarm philosophy. Benchmarks are per operator
@@ -84,11 +92,54 @@ python -m alarmlens compare sample/alarm_log_sample.csv sample/alarm_log_sample_
 
 ## Excel and PDF reports
 Every analysis in the window also saves the report as an **Excel workbook** (one sheet per table: KPIs,
-bad actors, chattering, stale, floods, consequential alarms, operator response, alarms per 10 minutes)
+bad actors, chattering, stale, floods, consequential and fleeting alarms, operator response, alarms per 10 minutes)
 and a **PDF** you can print or send. Click **Show files** to open the folder. From the command line:
 ```
 python -m alarmlens my_alarm_log.csv --excel --pdf
 ```
+
+## Rationalization worksheet
+Measuring the problem is step one. Step two is deciding, alarm by alarm, what to change. AlarmLens
+writes a **rationalization worksheet** (Excel) with one row per alarm worth reviewing, worst first:
+
+- **Filled in from the log (grey):** activations, share of load, chattering, fleeting, stale hours,
+  activations during floods, the alarm it usually follows, time to acknowledge, why it is on the list
+  and a suggested first step.
+- **For the team to fill in (yellow):** cause, consequence if nobody acts, operator action, time to
+  respond, proposed priority, decision, proposed change, owner, change-control reference and status.
+  Priority, decision and status have drop-down lists.
+
+![Rationalization worksheet](docs/worksheet.png)
+
+The window saves it with every analysis; from the command line add `--worksheet`. The team columns
+are commonly used rationalization fields (ISA-18.2 / EEMUA 191 style); adapt them to your site's alarm
+philosophy. Suggestions are a starting point for the team, not a decision, and every change goes
+through change control.
+
+## Split by console or area
+The benchmarks apply **per operator position**. A plant-wide log mixes several consoles, so it can look
+worse (or better) than any one operator's shift. If the export has an area or console column:
+```
+python -m alarmlens split plant_log.csv --worksheet --open
+python -m alarmlens split plant_log.csv --col-area "Console"
+```
+You get a full report (and worksheet) per area, and an overview page grading every area side by side.
+Top-10 share shows n/a for an area with 10 or fewer alarm tags, where it is always 100%.
+
+![Overview by area](docs/areas.png)
+
+Try it: `python -m alarmlens split sample/alarm_log_sample.csv --sample --open`
+
+## Trend over time
+Is the alarm system getting better or worse? Put one export per week (or per shift, or per month) in a
+folder and run:
+```
+python -m alarmlens trend "D:\Alarm exports" --open
+```
+AlarmLens analyzes every CSV and charts each KPI across them, coloured by status, in `trend.html`
+(with the numbers in `history.csv`). Compare logs from the same console and of similar length.
+
+![KPI trend](docs/trend.png)
 
 ## Watch a folder
 Point AlarmLens at the folder your SCADA exports are saved to and it analyzes each new CSV by itself.
@@ -97,8 +148,9 @@ In the window click **Watch a folder…**; from the command line:
 python -m alarmlens watch "D:\Alarm exports"
 ```
 Files already in the folder are left alone. A new file is read only once it has stopped growing, so a
-half-written export is never analyzed. HTML, Excel and PDF reports go into an `AlarmLens reports`
-folder inside the watched folder.
+half-written export is never analyzed. HTML, Excel and PDF reports and a rationalization worksheet
+go into an `AlarmLens reports` folder inside the watched folder, which also keeps `history.csv` and
+`trend.html` up to date, so the trend grows by itself as new exports arrive.
 
 ## AI summary (optional, free, offline)
 If [Ollama](https://ollama.com) is running with `llama3.2`, AlarmLens asks it for a short

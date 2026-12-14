@@ -128,6 +128,7 @@ footer{{color:var(--mu);font-size:.8rem}}
 {_response_section(a.response)}
 <section><h2>Top 10 bad actors</h2>{_table(a.top10, ["tag","message","priority","count","share_pct"], ["Tag","Message","Priority","Activations","% of load"])}</section>
 <section><h2>Consequential alarms</h2><p class="none" style="margin-bottom:10px">Pairs where the second alarm usually follows the first within 60 s. Candidates for suppression, grouping or first-out logic.</p>{_table(a.consequential, ["leader","follower","times","confidence_pct","median_delay_s"], ["First alarm","Usually followed by","Times","% of first alarm","Median delay (s)"])}</section>
+<section><h2>Fleeting alarms</h2><p class="none" style="margin-bottom:10px">Alarms that cleared again within {a.settings.get("fleeting_s", 5)} s, before an operator could act. Usually fixed with an on-delay, a deadband or a sensor check.</p>{_table(a.fleeting, ["tag","message","fleeting","activations","fleeting_pct","median_on_s"], ["Tag","Message","Fleeting","Activations","% fleeting","Median time on (s)"])}</section>
 <div class="two">
 <section><h2>Chattering alarms</h2>{_table(a.chattering, ["tag","bursts","activations"], ["Tag","Bursts","Activations"])}</section>
 <section><h2>Priority mix</h2><ul class="mix">{mix}</ul></section>

@@ -19,6 +19,7 @@ from .report import render
 from .compare import compare, render_compare, summary_lines, tag_changes
 from .export import to_excel, to_pdf
 from .watch import FolderWatcher, analyze_file
+from .worksheet import write_worksheet
 
 try:
     from tkinterdnd2 import DND_FILES, TkinterDnD
@@ -267,12 +268,15 @@ class AlarmLensApp:
                 fh.write(render(a, recs, ai_text, note, os.path.basename(path), sample))
             problems = []
             stem = os.path.splitext(out)[0]
-            for fn, extra in ((to_excel, ()), (to_pdf, (sample, ai_text))):
-                ext = ".xlsx" if fn is to_excel else ".pdf"
+            name = os.path.basename(path)
+            jobs = ((lambda p: to_excel(a, recs, p, name), stem + ".xlsx"),
+                    (lambda p: to_pdf(a, recs, p, name, sample, ai_text), stem + ".pdf"),
+                    (lambda p: write_worksheet(a, p, name), os.path.splitext(path)[0] + "_worksheet.xlsx"))
+            for job, target in jobs:
                 try:
-                    fn(a, recs, stem + ext, os.path.basename(path), *extra)
+                    job(target)
                 except Exception as e:  # e.g. the old file is still open in Excel
-                    problems.append(f"{os.path.basename(stem + ext)} not saved: {e}")
+                    problems.append(f"{os.path.basename(target)} not saved: {e}")
             self.q.put(("done", (a, recs, out, problems)))
         except Exception as e:  # show any problem in the window rather than crashing
             self.q.put(("error", str(e)))
@@ -331,7 +335,7 @@ class AlarmLensApp:
         self.open_btn.set_enabled(True)
         self.files_btn.set_enabled(True)
         self.core.set_state("ok")
-        saved = "HTML, Excel and PDF" if not problems else "HTML (see the note below)"
+        saved = "HTML, Excel, PDF and worksheet" if not problems else "HTML (see the note below)"
         self._status(f"Done · {a.total_activations:,} activations · "
                      f"{a.start:%d %b} to {a.end:%d %b %Y} · {saved} saved {where}", STATUS_COLOR["ok"])
         parts = ([(heading + "\n\n", "h")] if heading else []) + [("ALARM KPIs\n", "h")]
@@ -347,7 +351,8 @@ class AlarmLensApp:
             parts.append((f"  {i}. {rec}\n", None))
         for prob in problems:
             parts.append(("\n" + prob + "\n", "warn"))
-        parts.append(("\nOpen the full report for charts and tables, or Show files for the Excel and PDF.", "m"))
+        parts.append(("\nOpen the full report for charts and tables, or Show files for the Excel, PDF and the\n"
+                      "rationalization worksheet (a fix list for your team to fill in).", "m"))
         self._show(parts, animate=True)
 
     # ---------- watch a folder ----------
@@ -368,7 +373,8 @@ class AlarmLensApp:
                     (f"  {folder}\n\n", None),
                     ("  Save or copy a new alarm-log CSV into this folder and AlarmLens analyzes it\n"
                      "  as soon as it has finished saving. Files already there are left alone.\n"
-                     "  Reports (HTML, Excel, PDF) go into its 'AlarmLens reports' folder.\n", "m")])
+                     "  Reports (HTML, Excel, PDF, worksheet) go into its 'AlarmLens reports' folder,\n"
+                     "  with trend.html charting every KPI across the files analyzed so far.\n", "m")])
         self.root.after(WATCH_EVERY_MS, self._watch_tick)
 
     def _watch_tick(self):

@@ -56,7 +56,7 @@ def test_analyze_file_writes_all_reports(tmp_path):
     csv = tmp_path / "line3.csv"
     shutil.copy(SAMPLE, csv)
     a, recs, written, problems = analyze_file(str(csv))
-    folder, html, xlsx, pdf = report_paths(str(csv))
-    assert problems == [] and written == [html, xlsx, pdf]
+    folder, html, xlsx, pdf, sheet = report_paths(str(csv))
+    assert problems == [] and written == [html, xlsx, pdf, sheet, os.path.join(folder, "trend.html")]
     assert all(os.path.getsize(p) > 0 for p in written)
     assert os.path.basename(folder) == "AlarmLens reports"

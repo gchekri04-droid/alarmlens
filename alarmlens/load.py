@@ -2,6 +2,7 @@
 
 SCADA systems name their export columns differently, so common names are auto-detected.
 Override any of them with column_map, e.g. {"time": "Raise Time", "tag": "Source"}.
+An optional area / console column is kept as "area" when present, so a plant-wide log can be split.
 """
 import pandas as pd
 
@@ -11,6 +12,9 @@ ALIASES = {
     "message": ["message", "text", "alarm text", "alarm message", "description", "event text"],
     "priority": ["priority", "severity", "alarm class", "class", "alarm priority"],
     "state": ["state", "event", "status", "event type", "alarm state", "transition"],
+    # optional: which operator console / plant area the alarm belongs to, used to split a log
+    "area": ["area", "console", "operator console", "operator position", "plant area", "process area",
+             "unit", "section"],
 }
 
 ACTIVE_WORDS = {"active", "raised", "came in", "come in", "incoming", "in", "alarm", "on", "set"}
@@ -66,8 +70,12 @@ def parse_priority_map(text):
 def load_alarm_log(path_or_buffer, column_map=None, priority_map=None):
     raw = pd.read_csv(path_or_buffer)
     column_map = dict(column_map or {})
+    for field, name in column_map.items():
+        if name and name not in raw.columns:
+            raise ValueError(f"There is no column called '{name}' (given for {field}). "
+                             f"Columns in the file: {list(raw.columns)}.")
     cols = {}
-    for field in ("time", "tag", "message", "priority", "state"):
+    for field in ("time", "tag", "message", "priority", "state", "area"):
         src = column_map.get(field) or _find(raw.columns, field)
         if src is None and field in ("time", "tag", "state"):
             raise ValueError(
@@ -83,6 +91,8 @@ def load_alarm_log(path_or_buffer, column_map=None, priority_map=None):
                      if cols["priority"] else "Unmapped"),
         "state": raw[cols["state"]].map(normalize_state),
     })
+    if cols["area"]:
+        df["area"] = raw[cols["area"]].fillna("(no area)").astype(str).str.strip()
     bad = df["time"].isna().sum()
     df = df.dropna(subset=["time"]).sort_values("time", kind="stable").reset_index(drop=True)
     df.attrs["dropped_rows"] = int(bad)

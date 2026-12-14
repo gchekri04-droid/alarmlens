@@ -12,6 +12,12 @@ def rule_recommendations(a):
         tags = ", ".join(a.chattering["tag"].head(3))
         recs.append(f"Fix chattering alarms first ({tags}). Review deadband, on-delay/off-delay "
                     "timers, or the sensor itself. These are usually the cheapest load reduction.")
+    fl = getattr(a, "fleeting", None)
+    if fl is not None and not fl.empty:
+        top = fl.iloc[0]
+        recs.append(f"Fix fleeting alarms: {top['tag']} cleared again within "
+                    f"{a.settings.get('fleeting_s', 5)} s {int(top['fleeting'])} times, before anyone could act. "
+                    "An on-delay, a deadband or a sensor check usually removes these without hiding real problems.")
     if k["Top-10 share of load"].status != "ok":
         top = a.top10.iloc[0]
         recs.append(f"Rationalize the bad actors: the top 10 tags produce "
@@ -55,6 +61,8 @@ def build_prompt(a):
     top = "\n".join(f"- {row['tag']}: {row['count']} activations ({row['share_pct']}%) — {row['message']}"
                     for _, row in a.top10.head(5).iterrows())
     chat = ", ".join(a.chattering["tag"].head(5)) or "none"
+    fl = getattr(a, "fleeting", None)
+    fleet = ", ".join(fl["tag"].head(5)) if fl is not None and not fl.empty else "none"
     return (
         "You are an experienced alarm-management engineer in GMP pharmaceutical manufacturing. "
         "Write a short alarm-performance summary for a plant automation team (max 180 words): "
@@ -62,7 +70,7 @@ def build_prompt(a):
         "tag names, and do not invent data that is not given.\n\n"
         f"Period: {a.start:%Y-%m-%d %H:%M} to {a.end:%Y-%m-%d %H:%M}, {a.total_activations} alarm activations.\n"
         "KPIs:\n" + "\n".join(lines) + "\n\nTop alarms:\n" + top +
-        f"\n\nChattering tags: {chat}\nFlood episodes: {len(a.floods)}\nStale alarms: {len(a.stale)}"
+        f"\n\nChattering tags: {chat}\nFleeting tags (clear within seconds): {fleet}\nFlood episodes: {len(a.floods)}\nStale alarms: {len(a.stale)}"
     )
 
 

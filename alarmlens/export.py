@@ -3,7 +3,7 @@
     to_excel(a, recs, "report.xlsx", "alarm_log.csv")
     to_pdf(a, recs, "report.pdf", "alarm_log.csv")
 
-Excel: one sheet per table (KPIs, bad actors, chattering, stale, floods, consequential, response),
+Excel: one sheet per table (KPIs, bad actors, chattering, stale, floods, consequential, fleeting, response),
 so the numbers can be filtered and charted. PDF: a printable one-page-style summary.
 """
 import datetime
@@ -32,11 +32,15 @@ def _tables(a):
     cons = a.consequential.rename(columns={"leader": "Leader (alarms first)", "follower": "Follower (comes after)",
                                            "times": "Times", "leader_activations": "Leader activations",
                                            "confidence_pct": "Follows (%)", "median_delay_s": "Median delay (s)"})
+    fleet = a.fleeting.rename(columns={"tag": "Tag", "message": "Message", "fleeting": "Fleeting",
+                                       "activations": "Activations", "fleeting_pct": "% fleeting",
+                                       "median_on_s": "Median time on (s)"})
     out = [("Bad actors", top, "No alarms."),
            ("Chattering", chat, "No chattering alarms."),
            ("Stale", stale, "No stale alarms."),
            ("Floods", floods, "No flood episodes."),
-           ("Consequential", cons, "No consequential alarm pairs found.")]
+           ("Consequential", cons, "No consequential alarm pairs found."),
+           ("Fleeting", fleet, "No fleeting alarms.")]
     slow = a.response.get("slowest") if a.response.get("has_acks") else None
     if slow is not None:
         out.append(("Response", slow.rename(columns={"tag": "Tag", "message": "Message",
