@@ -5,6 +5,7 @@ Nothing is uploaded anywhere: the file, the analysis and the downloads all stay 
 """
 import io
 import os
+import tempfile
 
 from alarmlens.ai import rule_recommendations
 from alarmlens.load import load_alarm_log, parse_priority_map
@@ -56,27 +57,30 @@ def analyze_file(path, name, opts):
     }
 
 
+OUT = "/tmp" if os.path.isdir("/tmp") else tempfile.gettempdir()  # /tmp in the browser
+
+
 def _stem():
     return os.path.splitext(_last["name"])[0] or "alarm_log"
 
 
 def make_excel():
     from alarmlens.export import to_excel
-    path = f"/tmp/{_stem()}_alarmlens.xlsx"
+    path = os.path.join(OUT, f"{_stem()}_alarmlens.xlsx")
     to_excel(_last["a"], _last["recs"], path, _last["name"])
     return path
 
 
 def make_worksheet():
     from alarmlens.worksheet import write_worksheet
-    path = f"/tmp/{_stem()}_worksheet.xlsx"
+    path = os.path.join(OUT, f"{_stem()}_worksheet.xlsx")
     write_worksheet(_last["a"], path, _last["name"])
     return path
 
 
 def make_pdf():
     from alarmlens.export import to_pdf
-    path = f"/tmp/{_stem()}_alarmlens.pdf"
+    path = os.path.join(OUT, f"{_stem()}_alarmlens.pdf")
     to_pdf(_last["a"], _last["recs"], path, _last["name"], _last["sample"], None)
     return path
 
