@@ -8,3 +8,4 @@ data/
 # generated reports (keep the published sample)
 *_report.html
 !sample/sample_report.html
+_site/

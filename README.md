@@ -15,6 +15,12 @@ Alarm floods and nuisance alarms bury the alarms that matter. In GMP aseptic man
 that means slower operator response and more deviations. Alarm rationalization starts with
 measuring the problem. This tool does that measurement in seconds.
 
+## Try it in your browser (no install)
+**[Open the AlarmLens web app](https://gchekri04-droid.github.io/alarmlens/)**: drop in an alarm log, or click a sample.
+It runs this same Python code inside your browser (with [Pyodide](https://pyodide.org)), so your file is never uploaded:
+there is no server and no account. You get the same report, plus Excel, fix-list worksheet and PDF downloads.
+The local AI summary needs the desktop version. The page is built from `web/` and published by GitHub Actions on every push.
+
 ## Quick start (Windows)
 1. Install Python 3 from python.org.
 2. Double-click **Run-AlarmLens.bat**. The first run sets everything up, then the AlarmLens window opens.
