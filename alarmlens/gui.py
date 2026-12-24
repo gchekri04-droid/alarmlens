@@ -31,7 +31,7 @@ SAMPLE = os.path.join(HERE, "sample", "alarm_log_sample.csv")
 
 BG, PANEL, LINE, FG, MUTED, ACCENT = hud.BG, hud.PANEL, hud.LINE, hud.TEXT, hud.MUTED, hud.CYAN
 STATUS_COLOR = {"ok": hud.OK, "warn": hud.WARN, "bad": hud.ERR}
-STATUS_TEXT = {"ok": "OK", "warn": "Watch", "bad": "Action"}
+STATUS_TEXT = {"ok": "OK", "warn": "Watch", "bad": "Action", "na": "n/a"}
 WATCH_EVERY_MS = 5000  # how often a watched folder is checked
 
 

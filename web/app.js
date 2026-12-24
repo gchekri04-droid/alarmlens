@@ -46,6 +46,9 @@ function options(sample) {
     format: $("o-format").value, flood_threshold: $("o-flood").value, stale_hours: $("o-stale").value,
     fleeting_s: $("o-fleet").value, priority_map: $("o-prio").value.trim(),
     alarm_values: $("o-alarm").value.trim(), normal_values: $("o-normal").value.trim(), sample,
+    // the samples use standard column names, so typed names only apply to your own file
+    ...(sample ? {} : { col_time: $("o-ctime").value.trim(), col_tag: $("o-ctag").value.trim(),
+      col_state: $("o-cstate").value.trim(), col_priority: $("o-cprio").value.trim() }),
   };
 }
 
@@ -56,7 +59,7 @@ function esc(s) {
 function pyError(e) {
   const msg = String(e && e.message || e);
   const lines = msg.trim().split("\n");
-  const last = lines[lines.length - 1].replace(/^\w+Error: /, "");
+  const last = lines[lines.length - 1].replace(/^[\w.]*Error: /, "");
   return last || "Something went wrong reading this file.";
 }
 
@@ -75,10 +78,10 @@ async function analyze(bytes, name, sample) {
     const r = py.globals.get("bridge").analyze_file("/tmp/input.csv", name, opts).toJs({ dict_converter: Object.fromEntries });
     opts.destroy();
     lastName = name.replace(/\.[^.]+$/, "") || "alarm_log"; lastHtml = r.html;
-    $("meta").textContent = `${name} · ${r.activations.toLocaleString()} alarm activations · ${r.start} to ${r.end}`;
+    $("meta").textContent = `${name} · ${r.activations.toLocaleString()} alarm activation${r.activations === 1 ? "" : "s"} · ${r.start} to ${r.end}`;
     $("notes").innerHTML = r.notes.map((n) => `<p class="note">${esc(n)}</p>`).join("");
     $("kpis").innerHTML = r.kpis.map((k) =>
-      `<div class="kpi ${esc(k.status)}"><small>${esc(k.name)}</small><b>${esc(k.display)}</b><small>Target: ${esc(k.target)}</small></div>`).join("");
+      `<div class="kpi ${esc(k.status)}"><small>${esc(k.name)}</small><b>${esc(k.display)}</b><small>${k.status === "na" ? "" : "Target: "}${esc(k.target)}</small></div>`).join("");
     $("report").srcdoc = r.html;
     $("result").hidden = false; $("report").hidden = false;
     status("Done. The full report is below.");

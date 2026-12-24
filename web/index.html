@@ -37,7 +37,7 @@ input,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid 
 .err{background:var(--badb);color:var(--bad);border-radius:8px;padding:10px 12px;margin:0}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 .kpi{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:8px;padding:10px 12px}
-.kpi.warn{border-left-color:var(--warn)}.kpi.bad{border-left-color:var(--bad)}
+.kpi.warn{border-left-color:var(--warn)}.kpi.bad{border-left-color:var(--bad)}.kpi.na{border-left-color:var(--mu)}
 .kpi small{display:block;color:var(--mu)}.kpi b{font-size:1.4rem;font-variant-numeric:tabular-nums}
 iframe{width:100%;height:80vh;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .spin{display:inline-block;width:.9em;height:.9em;border:2px solid var(--line);border-top-color:var(--ac);border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px;margin-right:6px}
@@ -58,7 +58,7 @@ a{color:var(--ac)}
   <section class="card" aria-labelledby="pick">
     <h2 id="pick" style="margin:0 0 10px;font-size:1.1rem">1. Pick an alarm log</h2>
     <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose an alarm log CSV file">
-      <b>Drop a CSV file here, or click to choose one</b>
+      <b>Drop a CSV file here, or tap to choose one</b>
       <span>A SCADA alarm export, or a PI System export (point values or Event Frames)</span>
     </div>
     <input id="file" type="file" accept=".csv,text/csv" hidden>
@@ -74,6 +74,10 @@ a{color:var(--ac)}
         <label>File type<select id="o-format">
           <option value="auto">Detect it for me</option><option value="scada">SCADA alarm export</option>
           <option value="pi-values">PI point values</option><option value="pi-events">PI Event Frames</option></select></label>
+        <label>Column with the time<input id="o-ctime" placeholder="leave empty to detect"></label>
+        <label>Column with the alarm tag<input id="o-ctag" placeholder="leave empty to detect"></label>
+        <label>Column with the state (raised / cleared)<input id="o-cstate" placeholder="leave empty to detect"></label>
+        <label>Column with the priority<input id="o-cprio" placeholder="leave empty to detect"></label>
         <label>Flood: more than this many alarms in 10 minutes<input id="o-flood" type="number" min="1" value="10"></label>
         <label>Stale: active longer than this many hours<input id="o-stale" type="number" min="1" value="24"></label>
         <label>Fleeting: clears within this many seconds<input id="o-fleet" type="number" min="1" value="5"></label>

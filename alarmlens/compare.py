@@ -43,14 +43,17 @@ def compare(a_before, a_after):
             pct = (ka.value - kb.value) / kb.value * 100
         else:
             pct = 0.0 if not ka.value else None
-        improved = ka.value < kb.value  # every AlarmLens KPI is "lower is better"
+        na = "na" in (kb.status, ka.status)  # one of the logs can't measure this KPI
+        improved = not na and ka.value < kb.value  # every AlarmLens KPI is "lower is better"
         rows.append({"kpi": kb.name, "before": kb.display, "after": ka.display, "change_pct": pct,
                      "status_before": kb.status, "status_after": ka.status,
-                     "improved": improved, "same": ka.value == kb.value})
+                     "improved": improved, "same": na or ka.value == kb.value, "na": na})
     return rows
 
 
 def _change_text(r):
+    if r.get("na"):
+        return "not measured"
     if r["same"]:
         return "no change"
     if r["change_pct"] is None:
@@ -101,7 +104,7 @@ def render_compare(a_before, a_after, rows, reduced, increased, gone, new,
 :root{{--bg:#f3f7f4;--card:#fff;--line:#d9e0ea;--fg:#14202e;--mu:#5b6b80;--ac:#0f7a4f;--ok:#1a7f4b;--bad:#c2362b;--warnb:#fdf0dc;--warn:#a86400;color-scheme:light}}
 @media (prefers-color-scheme:dark){{:root{{--bg:#04110c;--card:#0a1f17;--line:#1d3a2d;--fg:#e3e9f1;--mu:#9db3a6;--ac:#3ddc97;--ok:#4cc985;--bad:#f07468;--warnb:#3a2a10;--warn:#f0b04e;color-scheme:dark}}}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 "Segoe UI",system-ui,sans-serif}}
-.w{{max-width:1000px;margin:0 auto;padding:28px 18px 48px;display:grid;gap:24px}}
+.w{{max-width:1000px;margin:0 auto;padding:28px 18px 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}}
 h1{{margin:0;font-size:1.7rem}}h2{{margin:0 0 12px;font-size:1.1rem}}.meta{{color:var(--mu);font-size:.9rem;margin:4px 0 0}}
 .lead{{font-size:1.15rem;font-weight:600;margin:10px 0 0}}
 .sample{{background:var(--warnb);color:var(--warn);padding:8px 12px;border-radius:8px;margin:10px 0 0;font-size:.9rem}}
@@ -114,7 +117,7 @@ h1{{margin:0;font-size:1.7rem}}h2{{margin:0 0 12px;font-size:1.1rem}}.meta{{colo
 section{{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}}
 .tw{{overflow-x:auto}}table{{border-collapse:collapse;width:100%;font-size:.9rem}}
 th,td{{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}}th{{color:var(--mu);font-weight:600}}td{{font-variant-numeric:tabular-nums}}
-.none{{color:var(--mu);margin:0}}.two{{display:grid;grid-template-columns:1fr 1fr;gap:16px}}@media(max-width:700px){{.two{{grid-template-columns:1fr}}}}
+.none{{color:var(--mu);margin:0}}.two{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}@media(max-width:700px){{.two{{grid-template-columns:minmax(0,1fr)}}}}
 .chip{{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}}
 footer{{color:var(--mu);font-size:.8rem}}
 </style></head><body><div class="w">

@@ -11,7 +11,7 @@ from xml.sax.saxutils import escape
 
 import pandas as pd
 
-STATUS_TEXT = {"ok": "OK", "warn": "Watch", "bad": "Action"}
+STATUS_TEXT = {"ok": "OK", "warn": "Watch", "bad": "Action", "na": "Not measured"}
 
 
 def _kpi_frame(a):
@@ -89,7 +89,7 @@ def to_pdf(a, recs, path, source, sample=False, ai_text=None):
 
     ss = getSampleStyleSheet()
     body, small, h1, h2 = ss["BodyText"], ss["BodyText"].clone("small", fontSize=8, leading=10), ss["Title"], ss["Heading2"]
-    colour = {"ok": "#1f8a4c", "warn": "#b7791f", "bad": "#c53030"}
+    colour = {"ok": "#1f8a4c", "warn": "#b7791f", "bad": "#c53030", "na": "#5b6b80"}
     grid = TableStyle([("FONT", (0, 0), (-1, 0), "Helvetica-Bold", 8), ("FONT", (0, 1), (-1, -1), "Helvetica", 8),
                        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e8eef3")),
                        ("GRID", (0, 0), (-1, -1), 0.25, colors.HexColor("#b0bec5")),

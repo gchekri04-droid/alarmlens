@@ -17,7 +17,7 @@ from .load import load_alarm_log, parse_priority_map
 from .metrics import analyze
 from .report import render
 
-ICON = {"ok": "OK  ", "warn": "WARN", "bad": "BAD "}
+ICON = {"ok": "OK  ", "warn": "WARN", "bad": "BAD ", "na": "N/A "}
 
 
 FIELDS = ("time", "tag", "message", "priority", "state", "area")
