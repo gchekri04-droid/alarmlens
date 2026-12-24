@@ -67,16 +67,35 @@ def build_prompt(a):
         "You are an experienced alarm-management engineer in GMP pharmaceutical manufacturing. "
         "Write a short alarm-performance summary for a plant automation team (max 180 words): "
         "first one sentence on overall health, then 3 prioritized actions. Be specific, use the "
-        "tag names, and do not invent data that is not given.\n\n"
+        "tag names, and do not invent data that is not given. Base the actions on the findings below.\n\n"
         f"Period: {a.start:%Y-%m-%d %H:%M} to {a.end:%Y-%m-%d %H:%M}, {a.total_activations} alarm activations.\n"
         "KPIs:\n" + "\n".join(lines) + "\n\nTop alarms:\n" + top +
         f"\n\nChattering tags: {chat}\nFleeting tags (clear within seconds): {fleet}\nFlood episodes: {len(a.floods)}\nStale alarms: {len(a.stale)}"
+        "\n\nFindings, most important first:\n" + "\n".join(f"- {r}" for r in rule_recommendations(a)[:5])
     )
+
+
+KEEP_ALIVE = "30m"  # keep the model in memory between logs; loading it is often the slowest part
+
+
+def warm_up(model="llama3.2", url="http://localhost:11434", timeout=180):
+    """Load the model before it is needed (a request without a prompt only loads it). True if it worked."""
+    body = json.dumps({"model": model, "keep_alive": KEEP_ALIVE}).encode()
+    req = urllib.request.Request(url.rstrip("/") + "/api/generate", data=body,
+                                 headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return "error" not in json.load(r)
+    except (urllib.error.URLError, OSError, ValueError):
+        return False
 
 
 def ai_summary(a, model="llama3.2", url="http://localhost:11434", timeout=180):
     """Returns (text, error). Error is a readable message if Ollama isn't available."""
-    body = json.dumps({"model": model, "prompt": build_prompt(a), "stream": False}).encode()
+    body = json.dumps({"model": model, "prompt": build_prompt(a), "stream": False,
+                       "keep_alive": KEEP_ALIVE,
+                       # low temperature: stick to the numbers given; num_predict: stop after a short summary
+                       "options": {"temperature": 0.2, "num_predict": 350}}).encode()
     req = urllib.request.Request(url.rstrip("/") + "/api/generate", data=body,
                                  headers={"Content-Type": "application/json"})
     try:
