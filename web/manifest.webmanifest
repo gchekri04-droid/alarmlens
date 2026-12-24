@@ -1,13 +1,13 @@
 {
   "name": "AlarmLens",
   "short_name": "AlarmLens",
-  "description": "Replay an alarm log and try a fix before you touch the plant.",
+  "description": "See which machines cause the alarm noise and try a fix before you touch the plant.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#050b09",
-  "theme_color": "#050b09",
+  "background_color": "#00211f",
+  "theme_color": "#00211f",
   "icons": [
     {
       "src": "icons/icon-192.png",

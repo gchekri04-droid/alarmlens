@@ -18,18 +18,19 @@ measuring the problem. This tool does that measurement in seconds.
 ## Try it in your browser (no install)
 **[Open the AlarmLens web app](https://gchekri04-droid.github.io/alarmlens/)**: drop in an alarm log, or click a sample.
 It runs this same Python code inside your browser (with [Pyodide](https://pyodide.org)), so your file is never uploaded:
-there is no server and no account. You get the same report, Excel, fix-list worksheet and PDF downloads, and three things
-only the web app has:
+there is no server and no account. It opens as one window with a small 3D plant, and you click your way in: area, machine, alarm, fix.
+You get the same report, Excel, fix-list worksheet and PDF downloads, and a few things only the web app has:
 
-- **Watch the log play back:** a glowing clock shows every day as a ring and every ten minutes as a block, dim when quiet and amber or
-  red when there was too much. Press play and a hand sweeps through the log, slowing down at each flood, while the alarms are listed in order.
-- **Try a fix before you touch the plant:** add an on-delay or off-delay, hide an alarm behind the one it always follows, or stop
-  alarming it. The page replays your log and shows what would have been left, then writes a fix plan to copy. It is arithmetic
-  on the log, not a safety assessment.
+- **See which machine is noisy:** AlarmLens guesses the machines from your alarm names (`FIL3_...` becomes Filler 3) and colours them by
+  how many alarms they cause. It is a guess, not a drawing of your site, and you can rename a machine or change its type.
+- **Try a fix before you touch the plant:** add an on-delay or off-delay, or hide an alarm behind the one it mostly follows. The page
+  replays your log and shows what would have been left. It is arithmetic on the log, not a safety assessment.
+- **Take a short list to the review:** for each alarm choose "propose the change", "find the cause first" or "leave as it is", add a
+  note, and copy the summary.
 - **Match your columns:** if AlarmLens doesn't know your export, you pick the columns and say what its state words mean. The answers
   are remembered in your browser only.
 
-In Chrome or Edge it can also be installed as an app with its own icon and window. The local AI summary needs the desktop version. The page is built from `web/` and published by GitHub Actions on every push.
+In Chrome or Edge it can also be installed as an app with its own icon and window. AlarmLens is not a validated system. The local AI summary needs the desktop version. The page is built from `web/` and published by GitHub Actions on every push.
 
 ## Quick start (Windows)
 1. Install Python 3 from python.org.

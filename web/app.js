@@ -76,7 +76,6 @@ function pyError(e) {
 
 async function analyze(bytes, name, sample, answers) {
   last = { bytes, name, sample, answers };
-  $("match").hidden = true; $("start").classList.remove("compact");
   try {
     await getReady();
   } catch (e) {
@@ -99,8 +98,8 @@ async function analyze(bytes, name, sample, answers) {
     UI.show({ ...r, name, sample });
   } catch (e) {
     const why = pyError(e);
-    if (!seen || seen.columns.length < 3) { showError(esc(why)); return; }
-    status(""); $("start").classList.add("compact"); UI.go("log");
+    if (!seen || seen.columns.length < 3) { UI.openLog(); showError(esc(why)); return; }
+    status("");
     UI.match(seen, answers ? why : "AlarmLens could not tell which column is which. Three answers are enough.",
       (o) => analyze(bytes, name, sample, o));
   }
@@ -151,6 +150,8 @@ async function exportFile(kind, button) {
     const type = kind === "pdf" ? "application/pdf" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
     save(new Blob([data], { type }), path.split("/").pop());
     status("Downloaded " + esc(path.split("/").pop()) + ".");
+    const said = $("status").innerHTML;
+    setTimeout(() => { if ($("status").innerHTML === said) status(""); }, 5000);
   } catch (e) {
     status(`<p class="err" role="alert">That download did not work: ${esc(pyError(e))}</p>`);
   } finally {
@@ -171,23 +172,27 @@ addEventListener("dragleave", (e) => { if (!e.relatedTarget) document.body.class
 addEventListener("drop", (e) => { e.preventDefault(); document.body.classList.remove("over"); pickFile(e.dataTransfer.files[0]); });
 $("file").addEventListener("change", (e) => { pickFile(e.target.files[0]); e.target.value = ""; });
 
-document.querySelectorAll("[data-sample]").forEach((b) => b.addEventListener("click", async () => {
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-sample]");
+  if (!b) return;
   const name = b.dataset.sample;
   b.disabled = true;
   try {
     const res = await fetch("sample/" + name);
     if (!res.ok) throw new Error("sample not found");
     await analyze(new Uint8Array(await res.arrayBuffer()), name, true);
-  } catch (e) {
-    showError("Could not load the sample: " + esc(e.message));
+  } catch (err) {
+    showError("Could not load the sample: " + esc(err.message));
   } finally { b.disabled = false; }
-}));
+});
 
 $("again").addEventListener("click", () => { if (last) analyze(last.bytes, last.name, last.sample, last.answers); });
-$("dl-html").addEventListener("click", () => save(new Blob([lastHtml], { type: "text/html" }), lastName + "_alarmlens.html"));
-$("dl-xlsx").addEventListener("click", (e) => exportFile("xlsx", e.currentTarget));
-$("dl-ws").addEventListener("click", (e) => exportFile("ws", e.currentTarget));
-$("dl-pdf").addEventListener("click", (e) => exportFile("pdf", e.currentTarget));
+$("panel").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-dl]");
+  if (!b) return;
+  if (b.dataset.dl === "html") save(new Blob([lastHtml], { type: "text/html" }), lastName + "_alarmlens.html");
+  else exportFile(b.dataset.dl, b);
+});
 
 // The browser offers to install the page as an app with its own window. Show that offer as a button.
 let offer = null;

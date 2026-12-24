@@ -98,7 +98,7 @@ def test_column_names_from_the_page(tmp_path):
 
 
 @pytest.mark.parametrize("data, says", [
-    (b"", "empty"), (b"PK\x03\x04rest", "Excel"), ("When,Thing\nx,y\n", "Settings"),
+    (b"", "empty"), (b"PK\x03\x04rest", "Excel"), ("When,Thing\nx,y\n", "a time, an alarm name and a state"),
     (HEAD + "2026-11-02 00:01,A,Foo\n2026-11-02 00:05,A,Bar\n", "Settings")])
 def test_errors_make_sense_on_the_page(tmp_path, data, says):
     with pytest.raises(ValueError, match=says) as e:

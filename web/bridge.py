@@ -85,10 +85,10 @@ def page_data(df, a):
 def _for_the_page(message):
     """The desktop messages point at command-line options; point at the page's Settings instead."""
     message = re.sub(r"Tell AlarmLens which one to use, e\.g\. --col-(\w+) \"Column Name\"\.",
-                     r"Open Settings, type the name of your \1 column, then pick the file again.", message)
+                     r"AlarmLens needs a table with a time, an alarm name and a state.", message)
     return message.replace("Check which values mean 'in alarm' and 'normal' (--alarm-values / --normal-values).",
-                           "Open Settings and type your column names (time, alarm tag, state), or for a "
-                           "PI export the values that mean \"in alarm\" and \"normal\". Then pick the file again.")
+                           "For a PI export, open Settings and type the values that mean \"in alarm\" and "
+                           "\"normal\". Then pick the file again.")
 
 
 def analyze_file(path, name, opts):
