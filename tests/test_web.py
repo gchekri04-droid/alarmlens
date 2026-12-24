@@ -2,6 +2,8 @@
 import json
 import os
 import re
+import subprocess
+import shutil
 import sys
 
 import pytest
@@ -142,3 +144,13 @@ def test_unknown_columns_are_not_guessed_as_pi(tmp_path):
 def test_times_with_and_without_fractions(tmp_path):
     r = _run(tmp_path, HEAD + "2026-11-02 00:01:00,A,Raised\n2026-11-02 00:01:04.250,A,Cleared\n2026-11-03 03:05:00.5,B,Raised\n")
     assert r["activations"] == 2 and not r["notes"]
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs Node.js")
+def test_empty_values_reach_the_page_as_null():
+    """Pyodide turns None into undefined, and the page tests for null."""
+    app = open(os.path.join(ROOT, "web", "app.js"), encoding="utf-8").read()
+    code = re.search(r"function noUndefined\(x\) \{.*?\n\}", app, re.S).group(0)
+    r = subprocess.run(["node", "-e", code + "console.log(JSON.stringify(noUndefined({a:undefined,b:[[1,undefined]],c:0,d:'',e:{f:undefined}})))"],
+                       capture_output=True, text=True)
+    assert json.loads(r.stdout) == {"a": None, "b": [[1, None]], "c": 0, "d": "", "e": {"f": None}}
