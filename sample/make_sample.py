@@ -13,7 +13,7 @@ from datetime import datetime, timedelta
 
 IMPROVED = "--improved" in sys.argv
 random.seed(7 if IMPROVED else 42)
-START = datetime(2026, 11, 2, 0, 0, 0)
+START = datetime(2026, 11, 30 if IMPROVED else 2, 0, 0, 0)  # the "after" log is from four weeks later
 DAYS = 7
 
 # tag, message, priority, relative frequency

@@ -1,6 +1,7 @@
 """The web app runs the same alarmlens code in the browser; check its glue and the built site."""
 import json
 import os
+import re
 import sys
 
 import pytest
@@ -46,10 +47,18 @@ def test_downloads(tmp_path):
         assert os.path.getsize(make()) > 1000
 
 
+def _offline_files(out):
+    """Everything the installed app keeps for offline use. One missing file would stop it installing."""
+    sw = open(os.path.join(out, "sw.js"), encoding="utf-8").read()
+    shell = re.search(r"const SHELL = \[(.*?)\]", sw, re.S).group(1)
+    icons = json.load(open(os.path.join(out, "manifest.webmanifest")))["icons"]
+    return [f for f in re.findall(r'"([^"]+)"', shell) if f != "./"] + [i["src"] for i in icons]
+
+
 def test_built_site_has_every_file(tmp_path):
     out = build_site.build(str(tmp_path / "site"))
     files = json.load(open(os.path.join(out, "files.json")))
-    for f in files + ["index.html", "app.js", "sample/alarm_log_sample.csv"]:
+    for f in files + ["index.html", "app.js", "sample/alarm_log_sample.csv"] + _offline_files(out):
         assert os.path.exists(os.path.join(out, f)), f
     for f in files:  # the browser has no desktop window toolkit
         assert "tkinter" not in open(os.path.join(out, f), encoding="utf-8").read(), f
@@ -89,7 +98,7 @@ def test_column_names_from_the_page(tmp_path):
 
 
 @pytest.mark.parametrize("data, says", [
-    (b"", "empty"), (b"PK\x03\x04rest", "Excel"), ("When,Thing\nx,y\n", "Settings"),
+    (b"", "empty"), (b"PK\x03\x04rest", "Excel"), ("When,Thing\nx,y\n", "a time, an alarm name and a state"),
     (HEAD + "2026-11-02 00:01,A,Foo\n2026-11-02 00:05,A,Bar\n", "Settings")])
 def test_errors_make_sense_on_the_page(tmp_path, data, says):
     with pytest.raises(ValueError, match=says) as e:
@@ -119,3 +128,17 @@ def test_matching_columns_and_state_words(tmp_path):
     r = bridge.analyze_file(str(p), "odd.csv", {"col_time": "Occurred", "col_tag": "Point ID", "col_state": "What",
                                                 "state_map": {"KOM": "ACTIVE", "GEH": "CLEARED"}})
     assert r["activations"] == 2 and r["data"]["pairs"][0] == [[60.0, 300.0]]
+
+
+def test_unknown_columns_are_not_guessed_as_pi(tmp_path):
+    p = tmp_path / "odd.csv"
+    words = ["KOM", "GEH", "QUIT"]
+    p.write_text("Occurred;Point ID;What;Class\n" + "".join(
+        f"{1 + i % 5:02d}.11.2026 0{i % 9}:10;P{i % 4};{words[i % 3]};{1 + i % 3}\n" for i in range(60)))
+    with pytest.raises(ValueError, match="which column"):
+        bridge.analyze_file(str(p), "odd.csv", {})
+
+
+def test_times_with_and_without_fractions(tmp_path):
+    r = _run(tmp_path, HEAD + "2026-11-02 00:01:00,A,Raised\n2026-11-02 00:01:04.250,A,Cleared\n2026-11-03 03:05:00.5,B,Raised\n")
+    assert r["activations"] == 2 and not r["notes"]

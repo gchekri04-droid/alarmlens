@@ -60,6 +60,10 @@ def _parse(values, **kw):
     """pd.to_datetime, but day-first when the dates say so: 13.11.2026 style dates (dots are written
     day first), or slash dates where reading the month first leaves more rows unreadable."""
     t = pd.to_datetime(values, errors="coerce", **kw)
+    if t.isna().sum() > values.isna().sum():
+        # pandas expects every row to look like the first one, but exports often leave out .000 fractions
+        iso = pd.to_datetime(values, errors="coerce", format="ISO8601")
+        t = iso if iso.isna().sum() < t.isna().sum() else t
     text = values.dropna().astype(str).str.strip()
     dotted = text.str.match(r"\d{1,2}\.\d{1,2}\.\d{4}")
     if not len(text) or not text.str.match(r"\d{1,2}[./]\d{1,2}[./]\d{4}").any():

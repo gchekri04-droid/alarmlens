@@ -85,10 +85,10 @@ def page_data(df, a):
 def _for_the_page(message):
     """The desktop messages point at command-line options; point at the page's Settings instead."""
     message = re.sub(r"Tell AlarmLens which one to use, e\.g\. --col-(\w+) \"Column Name\"\.",
-                     r"Open Settings, type the name of your \1 column, then pick the file again.", message)
+                     r"AlarmLens needs a table with a time, an alarm name and a state.", message)
     return message.replace("Check which values mean 'in alarm' and 'normal' (--alarm-values / --normal-values).",
-                           "Open Settings and type your column names (time, alarm tag, state), or for a "
-                           "PI export the values that mean \"in alarm\" and \"normal\". Then pick the file again.")
+                           "For a PI export, open Settings and type the values that mean \"in alarm\" and "
+                           "\"normal\". Then pick the file again.")
 
 
 def analyze_file(path, name, opts):
@@ -96,6 +96,16 @@ def analyze_file(path, name, opts):
         return _analyze_file(path, name, opts)
     except ValueError as e:
         raise ValueError(_for_the_page(str(e))) from None
+
+
+def compare_file(path, name, opts):
+    """A second log, from after the change. The first one stays the log that the downloads describe."""
+    first = dict(_last)
+    try:
+        return analyze_file(path, name, opts)
+    finally:
+        _last.clear()
+        _last.update(first)
 
 
 def _analyze_file(path, name, opts):
@@ -110,6 +120,10 @@ def _analyze_file(path, name, opts):
                         dict(opts.get("state_map") or {}) or None)
     notes = []
     fmt = df.attrs.get("source_format")
+    if fmt and (opts.get("format") or "auto") == "auto" and df.attrs.get("pi_skipped", 0) > 4 * len(df):
+        # Almost nothing in it was an alarm value, so this is more likely another system's alarm list.
+        raise ValueError("AlarmLens could not tell which column is which. If this is a PI export, open Settings "
+                         "and choose the file type.")
     if fmt:
         notes.append(f"Read as {fmt} (PI import, not yet checked against a real PI export).")
         if df.attrs.get("pi_skipped"):
