@@ -1,4 +1,4 @@
-// AlarmLens web app: runs the alarmlens Python package in the browser with Pyodide.
+// AlarmLens web app: runs the alarmlens Python package in the browser with Pyodide. ui.js draws the result.
 // The chosen file is read in this tab only. Nothing is uploaded.
 "use strict";
 
@@ -11,7 +11,7 @@ const PYODIDE_BASE = override && override.startsWith("/") && !override.startsWit
 const $ = (id) => document.getElementById(id);
 const status = (html) => { $("status").innerHTML = html; };
 const busy = (text) => status(`<span class="spin" aria-hidden="true"></span>${text}`);
-let py = null, ready = null, lastName = "alarm_log", lastHtml = "";
+let py = null, ready = null, lastName = "alarm_log", lastHtml = "", last = null;
 
 function loadScript(src) {
   return new Promise((ok, fail) => {
@@ -22,7 +22,7 @@ function loadScript(src) {
 }
 
 async function boot() {
-  busy("Loading AlarmLens (the first time takes 10 to 30 seconds)...");
+  busy("Getting AlarmLens ready. The first time takes 10 to 30 seconds. You can pick a file now.");
   await loadScript(PYODIDE_BASE + "pyodide.js");
   py = await loadPyodide({ indexURL: PYODIDE_BASE });
   await py.loadPackage(["pandas"]);
@@ -33,7 +33,7 @@ async function boot() {
     py.FS.writeFile("/home/pyodide/" + f, text);
   }
   py.runPython("import sys; sys.path.insert(0, '/home/pyodide'); import bridge");
-  status("Ready. Pick an alarm log or a sample.");
+  status("");
 }
 
 function getReady() {
@@ -46,15 +46,17 @@ function options(sample) {
     format: $("o-format").value, flood_threshold: $("o-flood").value, stale_hours: $("o-stale").value,
     fleeting_s: $("o-fleet").value, priority_map: $("o-prio").value.trim(),
     alarm_values: $("o-alarm").value.trim(), normal_values: $("o-normal").value.trim(), sample,
-    // the samples use standard column names, so typed names only apply to your own file
-    ...(sample ? {} : { col_time: $("o-ctime").value.trim(), col_tag: $("o-ctag").value.trim(),
-      col_state: $("o-cstate").value.trim(), col_priority: $("o-cprio").value.trim() }),
   };
 }
 
-function esc(s) {
-  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-}
+const esc = UI.esc;
+
+// Answers from "Match your columns", kept in this browser only and found again by the file's header row.
+const memory = {
+  key: (columns) => "alarmlens:" + columns.join("|"),
+  get(columns) { try { return JSON.parse(localStorage.getItem(this.key(columns))); } catch { return null; } },
+  set(columns, answers) { try { localStorage.setItem(this.key(columns), JSON.stringify(answers)); } catch { /* private window */ } },
+};
 
 function pyError(e) {
   const msg = String(e && e.message || e);
@@ -63,37 +65,47 @@ function pyError(e) {
   return last || "Something went wrong reading this file.";
 }
 
-async function analyze(bytes, name, sample) {
+async function analyze(bytes, name, sample, answers) {
+  last = { bytes, name, sample, answers };
+  $("match").hidden = true;
   try {
     await getReady();
   } catch (e) {
-    status(""); showError("AlarmLens could not load. Check your internet connection and try again. (" + esc(e.message) + ")");
+    showError("AlarmLens could not load. Check your internet connection and try again. (" + esc(e.message) + ")");
     return;
   }
-  busy("Analyzing " + esc(name) + "...");
-  $("result").hidden = true; $("report").hidden = true;
+  busy("Reading " + esc(name) + "...");
+  await new Promise((ok) => setTimeout(ok, 30)); // let the message appear before Python takes over
+  let seen = null;
   try {
     py.FS.writeFile("/tmp/input.csv", bytes);
-    const opts = py.toPy(options(sample));
-    const r = py.globals.get("bridge").analyze_file("/tmp/input.csv", name, opts).toJs({ dict_converter: Object.fromEntries });
-    opts.destroy();
+    if (!sample) {
+      seen = call("peek", "/tmp/input.csv");
+      answers = last.answers = answers || memory.get(seen.columns);
+    }
+    const r = call("analyze_file", "/tmp/input.csv", name, { ...options(sample), ...answers });
+    if (answers && seen) memory.set(seen.columns, answers);
     lastName = name.replace(/\.[^.]+$/, "") || "alarm_log"; lastHtml = r.html;
-    $("meta").textContent = `${name} · ${r.activations.toLocaleString()} alarm activation${r.activations === 1 ? "" : "s"} · ${r.start} to ${r.end}`;
-    $("notes").innerHTML = r.notes.map((n) => `<p class="note">${esc(n)}</p>`).join("");
-    $("kpis").innerHTML = r.kpis.map((k) =>
-      `<div class="kpi ${esc(k.status)}"><small>${esc(k.name)}</small><b>${esc(k.display)}</b><small>${k.status === "na" ? "" : "Target: "}${esc(k.target)}</small></div>`).join("");
-    $("report").srcdoc = r.html;
-    $("result").hidden = false; $("report").hidden = false;
-    status("Done. The full report is below.");
-    $("result").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    status("");
+    UI.show({ ...r, name, sample });
   } catch (e) {
-    status(""); showError(esc(pyError(e)));
+    const why = pyError(e);
+    if (!seen || seen.columns.length < 3) { showError(esc(why)); return; }
+    status(""); $("result").hidden = true; $("trial").hidden = true; $("start").hidden = false; $("start").classList.add("compact");
+    UI.match(seen, answers ? why : "AlarmLens could not tell which column is which. Three answers are enough.",
+      (o) => analyze(bytes, name, sample, o));
   }
 }
 
+function call(name, ...args) {
+  const sent = args.map((a) => (typeof a === "object" ? py.toPy(a) : a));
+  const out = py.globals.get("bridge")[name](...sent);
+  sent.forEach((a) => a && a.destroy && a.destroy());
+  return out.toJs({ dict_converter: Object.fromEntries });
+}
+
 function showError(html) {
-  $("notes").innerHTML = ""; $("kpis").innerHTML = ""; $("meta").textContent = "";
-  $("status").innerHTML = `<p class="err" role="alert">${html}</p>`;
+  status(`<p class="err" role="alert">${html}</p>`);
 }
 
 function save(blob, filename) {
@@ -162,6 +174,12 @@ document.querySelectorAll("[data-sample]").forEach((b) => b.addEventListener("cl
     showError("Could not load the sample: " + esc(e.message));
   } finally { b.disabled = false; }
 }));
+
+$("again").addEventListener("click", () => { if (last) analyze(last.bytes, last.name, last.sample, last.answers); });
+$("new").addEventListener("click", () => {
+  $("result").hidden = true; $("trial").hidden = true; $("new").hidden = true; $("again").hidden = true;
+  $("start").hidden = false; $("start").classList.remove("compact"); scrollTo({ top: 0 });
+});
 
 $("dl-html").addEventListener("click", () => save(new Blob([lastHtml], { type: "text/html" }), lastName + "_alarmlens.html"));
 $("dl-xlsx").addEventListener("click", (e) => exportFile("xlsx", e.currentTarget));

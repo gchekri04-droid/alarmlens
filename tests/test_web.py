@@ -108,3 +108,14 @@ def test_log_without_priorities_is_not_a_pass(tmp_path):
 def test_short_log_gets_a_note(tmp_path):
     r = _run(tmp_path, HEAD + "2026-11-02 00:01,A,Raised\n2026-11-02 02:01,B,Raised\n")
     assert any("less than a day" in n for n in r["notes"])
+
+
+def test_matching_columns_and_state_words(tmp_path):
+    p = tmp_path / "odd.csv"
+    p.write_text("Occurred;Point ID;What\n2026-11-02 00:01;A;KOM\n2026-11-02 00:05;A;GEH\n2026-11-03 03:05;B;KOM\n")
+    seen = bridge.peek(str(p))
+    assert seen["columns"] == ["Occurred", "Point ID", "What"] and len(seen["rows"]) == 3
+    assert {v["value"] for v in seen["values"]["What"]} == {"KOM", "GEH"}
+    r = bridge.analyze_file(str(p), "odd.csv", {"col_time": "Occurred", "col_tag": "Point ID", "col_state": "What",
+                                                "state_map": {"KOM": "ACTIVE", "GEH": "CLEARED"}})
+    assert r["activations"] == 2 and r["data"]["pairs"][0] == [[60.0, 300.0]]

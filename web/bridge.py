@@ -8,8 +8,10 @@ import os
 import re
 import tempfile
 
+import pandas as pd
+
 from alarmlens.ai import rule_recommendations
-from alarmlens.load import load_alarm_log, parse_priority_map
+from alarmlens.load import load_alarm_log, normalize_state, parse_priority_map, preview_table
 from alarmlens.metrics import analyze
 from alarmlens.report import render
 
@@ -18,6 +20,66 @@ _last = {}
 
 def _split(text):
     return [x.strip() for x in (text or "").split(",") if x.strip()] or None
+
+
+def peek(path):
+    """What the "match your columns" panel shows: the headers, a few rows, a first guess, and the
+    different values of each column that could be the alarm state."""
+    raw, guess = preview_table(path)
+    values = {}
+    for c in raw.columns:
+        found = raw[c].dropna().astype(str).str.strip().value_counts()
+        if len(found) <= 40:
+            values[c] = [{"value": v, "count": int(n), "guess": normalize_state(v)} for v, n in found.head(15).items()]
+    return {"columns": [str(c) for c in raw.columns], "guess": guess, "values": values,
+            "rows": [[("" if v != v else str(v)) for v in r] for r in raw.head(3).itertuples(index=False)]}
+
+
+def page_data(df, a):
+    """The log in the compact shape the page replays: per tag, [on, off] pairs in seconds from the
+    first 10-minute slot. off is None when no clear was seen before the next activation."""
+    t0 = a.per_10min.index[0]
+    ev = df[df["state"].isin(["ACTIVE", "CLEARED"])]
+    stats = a.tag_stats.set_index("tag")
+    chat = dict(zip(a.chattering["tag"], a.chattering["bursts"]))
+    fleet = a.fleeting.set_index("tag")
+    stale = dict(zip(a.stale["tag"], a.stale["hours_active"]))
+    per = a.response["per_tag"].set_index("tag")
+    groups = {t: g for t, g in ev.groupby("tag", sort=False)}
+    tags, pairs = [], []
+    for tag, st in stats.iterrows():
+        g = groups[tag]
+        secs = ((g["time"] - t0).dt.total_seconds()).round(3).tolist()
+        out = []
+        for sec, state in zip(secs, g["state"]):
+            if state == "ACTIVE":
+                out.append([sec, None])
+            elif out and out[-1][1] is None:
+                out[-1][1] = sec
+        pairs.append(out)
+        ack = per.loc[tag] if tag in per.index else None
+        med = None if ack is None or ack["median_min"] != ack["median_min"] else float(ack["median_min"])
+        tags.append({
+            "tag": tag, "message": str(st["message"]), "priority": st["priority"], "count": int(st["count"]),
+            "bursts": int(chat.get(tag, 0)), "in_flood": int(st["in_flood"]),
+            "fleeting": int(fleet.loc[tag, "fleeting"]) if tag in fleet.index else 0,
+            "stale_hours": float(stale[tag]) if tag in stale else None,
+            "ack_min": med, "unacked": None if ack is None else int(ack["unacked"])})
+    for tag, hours in stale.items():  # stale alarms always came in at some point, so they are in stats
+        assert tag in stats.index, tag
+    r = a.response
+    return {
+        "t0": int((t0 - pd.Timestamp(0)).total_seconds()), "bins": len(a.per_10min), "tags": tags, "pairs": pairs,
+        "settings": {k: a.settings[k] for k in ("flood_threshold", "chatter_count", "chatter_window_s",
+                                                "stale_hours", "fleeting_s")},
+        "follows": [{"first": x["leader"], "then": x["follower"], "times": int(x["times"]),
+                     "pct": float(x["confidence_pct"]), "delay_s": float(x["median_delay_s"])}
+                    for _, x in a.consequential.iterrows()],
+        "floods": [{"start_s": int((x["start"] - t0).total_seconds()), "minutes": int(x["minutes"]),
+                    "alarms": int(x["alarms"]), "peak": int(x["peak"])} for _, x in a.floods.iterrows()],
+        "priority": {k: float(v) for k, v in a.priority_mix.items()},
+        "response": {k: r.get(k) for k in ("has_acks", "median_s", "p90_s", "unacked_pct")},
+    }
 
 
 def _for_the_page(message):
@@ -39,12 +101,13 @@ def analyze_file(path, name, opts):
 def _analyze_file(path, name, opts):
     """Analyze one alarm log. opts is a dict from the page; returns a dict the page can show."""
     opts = dict(opts or {})
-    columns = {f: opts.get("col_" + f) for f in ("time", "tag", "state", "priority") if opts.get("col_" + f)}
+    columns = {f: opts.get("col_" + f) for f in ("time", "tag", "state", "priority", "message") if opts.get("col_" + f)}
     fmt = opts.get("format") or "auto"
     if columns and fmt == "auto":  # naming the columns means it is a plain alarm table
         fmt = "scada"
     df = load_alarm_log(path, columns, parse_priority_map(opts.get("priority_map") or None), fmt,
-                        _split(opts.get("alarm_values")), _split(opts.get("normal_values")))
+                        _split(opts.get("alarm_values")), _split(opts.get("normal_values")),
+                        dict(opts.get("state_map") or {}) or None)
     notes = []
     fmt = df.attrs.get("source_format")
     if fmt:
@@ -80,6 +143,8 @@ def _analyze_file(path, name, opts):
         "end": f"{a.end:%Y-%m-%d %H:%M}",
         "kpis": [{"name": k.name, "display": k.display, "status": k.status, "target": k.target} for k in a.kpis],
         "notes": notes,
+        "data": page_data(df, a),
+        "recommendations": recs,
     }
 
 

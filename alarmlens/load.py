@@ -126,6 +126,12 @@ def parse_priority_map(text):
     return out
 
 
+def preview_table(path_or_buffer):
+    """(raw table, {field: the column AlarmLens would pick, or None}) for asking someone to match columns."""
+    raw = read_table(path_or_buffer)
+    return raw, {f: _find(raw.columns, f) for f in ("time", "tag", "state", "priority", "message")}
+
+
 def _looks_like_scada(raw, column_map):
     """True when the file has time/tag/state columns whose state words AlarmLens understands."""
     cols = {f: column_map.get(f) or _find(raw.columns, f) for f in ("time", "tag", "state")}
@@ -136,8 +142,9 @@ def _looks_like_scada(raw, column_map):
 
 
 def load_alarm_log(path_or_buffer, column_map=None, priority_map=None, fmt="auto",
-                   alarm_values=None, normal_values=None):
-    """fmt: "auto", "scada", "pi-values" or "pi-events". PI exports are read by alarmlens.pi."""
+                   alarm_values=None, normal_values=None, state_map=None):
+    """state_map: what this file's own state words mean, e.g. {"IN": "ACTIVE", "RTN": "CLEARED"}.
+    fmt: "auto", "scada", "pi-values" or "pi-events". PI exports are read by alarmlens.pi."""
     raw = read_table(path_or_buffer)
     column_map = dict(column_map or {})
     if fmt in ("pi-values", "pi-events") or (fmt == "auto" and not _looks_like_scada(raw, column_map)):
@@ -174,7 +181,7 @@ def load_alarm_log(path_or_buffer, column_map=None, priority_map=None, fmt="auto
         "message": raw[cols["message"]].astype(str) if cols["message"] else "",
         "priority": (raw[cols["priority"]].map(lambda v: normalize_priority(v, priority_map))
                      if cols["priority"] else "Unmapped"),
-        "state": raw[cols["state"]].map(normalize_state),
+        "state": raw[cols["state"]].map(lambda v: (state_map or {}).get(str(v).strip()) or normalize_state(v)),
     })
     if cols["area"]:
         df["area"] = raw[cols["area"]].fillna("(no area)").astype(str).str.strip()
