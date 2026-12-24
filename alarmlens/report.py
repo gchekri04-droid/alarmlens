@@ -1,7 +1,7 @@
 """Self-contained HTML report (no internet needed to open it)."""
 import html
 
-STATUS_LABEL = {"ok": "Within benchmark", "warn": "Watch", "bad": "Action needed"}
+STATUS_LABEL = {"ok": "Within benchmark", "warn": "Watch", "bad": "Action needed", "na": "Not measured"}
 
 
 def _e(x):
@@ -105,14 +105,14 @@ def render(a, recommendations, ai_text=None, ai_note=None, source_name="alarm lo
 @media (prefers-color-scheme:dark){{:root{{--bg:#04110c;--card:#0a1f17;--line:#1d3a2d;--fg:#e3e9f1;--mu:#9db3a6;--ac:#3ddc97;
 --ok:#4cc985;--warn:#f0b04e;--bad:#f07468;--okb:#13301f;--warnb:#3a2a10;--badb:#3d1917;color-scheme:dark}}}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 "Segoe UI",system-ui,sans-serif}}
-.w{{max-width:1000px;margin:0 auto;padding:28px 18px 48px;display:grid;gap:28px}}
+.w{{max-width:1000px;margin:0 auto;padding:28px 18px 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}}
 h1{{margin:0;font-size:1.7rem}}h2{{margin:0 0 12px;font-size:1.1rem}}
 .meta{{color:var(--mu);font-size:.9rem}}.sample{{background:var(--warnb);color:var(--warn);padding:8px 12px;border-radius:8px;margin:10px 0 0;font-size:.9rem}}
 .kpis{{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}}
 .kpi{{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:8px;padding:12px 14px;display:grid;gap:2px}}
-.kpi.warn{{border-left-color:var(--warn)}}.kpi.bad{{border-left-color:var(--bad)}}
+.kpi.warn{{border-left-color:var(--warn)}}.kpi.bad{{border-left-color:var(--bad)}}.kpi.na{{border-left-color:var(--mu)}}
 .kn{{font-size:.82rem;color:var(--mu)}}.kpi b{{font-size:1.5rem;font-variant-numeric:tabular-nums}}
-.st{{font-size:.75rem;font-weight:600;color:var(--ok)}}.warn .st{{color:var(--warn)}}.bad .st{{color:var(--bad)}}
+.st{{font-size:.75rem;font-weight:600;color:var(--ok)}}.warn .st{{color:var(--warn)}}.bad .st{{color:var(--bad)}}.na .st{{color:var(--mu)}}
 .tg{{font-size:.75rem;color:var(--mu)}}
 section{{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}}
 svg{{width:100%;height:auto;display:block}}.bar{{fill:var(--ac)}}.flood{{fill:var(--bad)}}
@@ -120,7 +120,7 @@ svg{{width:100%;height:auto;display:block}}.bar{{fill:var(--ac)}}.flood{{fill:va
 .tw{{overflow-x:auto}}table{{border-collapse:collapse;width:100%;font-size:.9rem}}
 th,td{{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}}th{{color:var(--mu);font-weight:600}}
 td{{font-variant-numeric:tabular-nums}}.none{{color:var(--mu);margin:0}}
-.two{{display:grid;grid-template-columns:1fr 1fr;gap:16px}}@media(max-width:700px){{.two{{grid-template-columns:1fr}}}}
+.two{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}@media(max-width:700px){{.two{{grid-template-columns:minmax(0,1fr)}}}}
 .mix{{list-style:none;padding:0;margin:0;display:grid;gap:6px}}.mix li{{display:flex;justify-content:space-between}}
 ol.recs{{margin:0;padding-left:20px;display:grid;gap:8px}}.ai{{background:var(--bg);border-radius:8px;padding:12px 14px;margin-top:14px}}
 .lbl{{font-size:.75rem;color:var(--mu);margin:0 0 6px;text-transform:uppercase;letter-spacing:.06em}}.ai p{{margin:0}}
@@ -134,7 +134,7 @@ footer{{color:var(--mu);font-size:.8rem}}
 {_response_section(a.response)}
 <section><h2>Top 10 bad actors</h2>{_table(a.top10, ["tag","message","priority","count","share_pct"], ["Tag","Message","Priority","Activations","% of load"])}</section>
 <section><h2>Consequential alarms</h2><p class="none" style="margin-bottom:10px">Pairs where the second alarm usually follows the first within 60 s. Candidates for suppression, grouping or first-out logic.</p>{_table(a.consequential, ["leader","follower","times","confidence_pct","median_delay_s"], ["First alarm","Usually followed by","Times","% of first alarm","Median delay (s)"])}</section>
-<section><h2>Fleeting alarms</h2><p class="none" style="margin-bottom:10px">Alarms that cleared again within {a.settings.get("fleeting_s", 5)} s, before an operator could act. Usually fixed with an on-delay, a deadband or a sensor check.</p>{_table(a.fleeting, ["tag","message","fleeting","activations","fleeting_pct","median_on_s"], ["Tag","Message","Fleeting","Activations","% fleeting","Median time on (s)"])}</section>
+<section><h2>Fleeting alarms</h2><p class="none" style="margin-bottom:10px">Alarms that cleared again within {a.settings.get("fleeting_s", 5):g} s, before an operator could act. Usually fixed with an on-delay, a deadband or a sensor check.</p>{_table(a.fleeting, ["tag","message","fleeting","activations","fleeting_pct","median_on_s"], ["Tag","Message","Fleeting","Activations","% fleeting","Median time on (s)"])}</section>
 <div class="two">
 <section><h2>Chattering alarms</h2>{_table(a.chattering, ["tag","bursts","activations"], ["Tag","Bursts","Activations"])}</section>
 <section><h2>Priority mix</h2><ul class="mix">{mix}</ul></section>

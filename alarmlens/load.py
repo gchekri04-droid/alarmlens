@@ -4,6 +4,8 @@ SCADA systems name their export columns differently, so common names are auto-de
 Override any of them with column_map, e.g. {"time": "Raise Time", "tag": "Source"}.
 An optional area / console column is kept as "area" when present, so a plant-wide log can be split.
 """
+import io
+
 import pandas as pd
 
 ALIASES = {
@@ -23,11 +25,54 @@ CLEARED_WORDS = {"cleared", "clear", "went out", "gone", "outgoing", "out", "nor
 ACK_WORDS = {"ack", "acked", "acknowledged", "acknowledge"}
 
 
+def read_table(path_or_buffer):
+    """Read a delimited text export as a DataFrame. Handles comma, semicolon and tab separated files
+    in UTF-8, UTF-16 or Windows (cp1252) text, which is what different SCADA and Excel versions write."""
+    if hasattr(path_or_buffer, "read"):
+        data = path_or_buffer.read()
+    else:
+        with open(path_or_buffer, "rb") as f:
+            data = f.read()
+    if isinstance(data, bytes):
+        if data[:4] in (b"PK\x03\x04", b"\xd0\xcf\x11\xe0"):
+            raise ValueError("This looks like an Excel file, not a CSV. Open it in Excel, choose "
+                             "Save As > CSV, and use that file.")
+        if data[:2] in (b"\xff\xfe", b"\xfe\xff"):
+            text = data.decode("utf-16")
+        else:
+            try:
+                text = data.decode("utf-8-sig")
+            except UnicodeDecodeError:
+                text = data.decode("cp1252", errors="replace")
+    else:
+        text = data
+    if not text.strip():
+        raise ValueError("This file is empty.")
+    header = next(line for line in text.splitlines() if line.strip())
+    sep = max(",;\t", key=header.count)  # a tie keeps the comma, which comes first
+    try:
+        return pd.read_csv(io.StringIO(text), sep=sep)
+    except pd.errors.ParserError as e:
+        raise ValueError(f"This file could not be read as a CSV table ({e}).") from e
+
+
+def _parse(values, **kw):
+    """pd.to_datetime, but day-first when the dates say so: 13.11.2026 style dates (dots are written
+    day first), or slash dates where reading the month first leaves more rows unreadable."""
+    t = pd.to_datetime(values, errors="coerce", **kw)
+    text = values.dropna().astype(str).str.strip()
+    dotted = text.str.match(r"\d{1,2}\.\d{1,2}\.\d{4}")
+    if not len(text) or not text.str.match(r"\d{1,2}[./]\d{1,2}[./]\d{4}").any():
+        return t
+    day_first = pd.to_datetime(values, errors="coerce", dayfirst=True, **kw)
+    return day_first if dotted.mean() > 0.5 or day_first.isna().sum() < t.isna().sum() else t
+
+
 def to_times(values):
     """Parse timestamps. Times with a time zone (e.g. 2026-11-02T00:07:50Z or +01:00) are converted
     to UTC and the zone is dropped, so they can be compared; returns (times, had_time_zone)."""
     try:
-        t = pd.to_datetime(values, errors="coerce")
+        t = _parse(values)
     except ValueError:  # several different UTC offsets in one file (newer pandas refuses to mix them)
         t = None
     if t is None or t.dtype == object:  # older pandas returns mixed offsets unparsed
@@ -93,7 +138,7 @@ def _looks_like_scada(raw, column_map):
 def load_alarm_log(path_or_buffer, column_map=None, priority_map=None, fmt="auto",
                    alarm_values=None, normal_values=None):
     """fmt: "auto", "scada", "pi-values" or "pi-events". PI exports are read by alarmlens.pi."""
-    raw = pd.read_csv(path_or_buffer)
+    raw = read_table(path_or_buffer)
     column_map = dict(column_map or {})
     if fmt in ("pi-values", "pi-events") or (fmt == "auto" and not _looks_like_scada(raw, column_map)):
         from .pi import detect, load_pi
@@ -101,8 +146,10 @@ def load_alarm_log(path_or_buffer, column_map=None, priority_map=None, fmt="auto
             kind = {"pi-values": "values", "pi-events": "events"}.get(fmt, "auto")
             df = load_pi(raw, kind, alarm_values, normal_values)
             if df.empty:
-                raise ValueError("No alarm changes found in this PI export. Check which values mean "
-                                 "'in alarm' and 'normal' (--alarm-values / --normal-values).")
+                what = "this PI export" if fmt != "auto" else "this file"
+                raise ValueError(f"No alarm changes found in {what}. Columns in the file: {list(raw.columns)}. "
+                                 "Check which values mean 'in alarm' and 'normal' "
+                                 "(--alarm-values / --normal-values).")
             df.attrs["dropped_rows"] = 0
             if df.attrs.get("pi_times_utc"):
                 df.attrs["times_utc"] = True

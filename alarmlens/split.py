@@ -12,7 +12,7 @@ import re
 
 from .metrics import analyze
 
-STATUS_LABEL = {"ok": "OK", "warn": "Watch", "bad": "Action"}
+STATUS_LABEL = {"ok": "OK", "warn": "Watch", "bad": "Action", "na": "Not measured"}
 
 
 def split_by_area(df, **analyze_kw):

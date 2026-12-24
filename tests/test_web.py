@@ -53,3 +53,58 @@ def test_built_site_has_every_file(tmp_path):
         assert os.path.exists(os.path.join(out, f)), f
     for f in files:  # the browser has no desktop window toolkit
         assert "tkinter" not in open(os.path.join(out, f), encoding="utf-8").read(), f
+
+
+HEAD = "Time,Tag,State\n"
+ROWS = [("2026-11-02 00:01", "A", "Raised"), ("2026-11-02 00:05", "A", "Cleared"), ("2026-11-03 03:05", "B", "Raised")]
+
+
+def _run(tmp_path, data, **opts):
+    p = tmp_path / "log.csv"
+    p.write_bytes(data if isinstance(data, bytes) else data.encode())
+    return bridge.analyze_file(str(p), "log.csv", opts)
+
+
+@pytest.mark.parametrize("sep", [",", ";", "\t"])
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-8-sig", "utf-16", "cp1252"])
+def test_other_separators_and_encodings(tmp_path, sep, encoding):
+    text = "\n".join(sep.join(r) for r in [("Time", "Tag", "State")] + [(t, tag + "é", s) for t, tag, s in ROWS])
+    assert _run(tmp_path, text.encode(encoding))["activations"] == 2
+
+
+def test_day_first_dates(tmp_path):
+    r = _run(tmp_path, "Time;Tag;State\n02.11.2026 00:01;A;Raised\n03.11.2026 00:05;A;Cleared\n")
+    assert (r["start"], r["end"]) == ("2026-11-02 00:01", "2026-11-03 00:05")
+    r = _run(tmp_path, HEAD + "12/11/2026 00:01,A,Raised\n13/11/2026 00:05,B,Raised\n")
+    assert (r["start"], r["end"]) == ("2026-11-12 00:01", "2026-11-13 00:05")
+    r = _run(tmp_path, HEAD + "11/12/2026 00:01,A,Raised\n11/13/2026 00:05,B,Raised\n")  # US dates stay US
+    assert (r["start"], r["end"]) == ("2026-11-12 00:01", "2026-11-13 00:05")
+
+
+def test_column_names_from_the_page(tmp_path):
+    text = "Occurred,Point ID,What\n" + "\n".join(",".join(r) for r in ROWS)
+    with pytest.raises(ValueError):
+        _run(tmp_path, text)
+    assert _run(tmp_path, text, col_time="Occurred", col_tag="Point ID", col_state="What")["activations"] == 2
+
+
+@pytest.mark.parametrize("data, says", [
+    (b"", "empty"), (b"PK\x03\x04rest", "Excel"), ("When,Thing\nx,y\n", "Settings"),
+    (HEAD + "2026-11-02 00:01,A,Foo\n2026-11-02 00:05,A,Bar\n", "Settings")])
+def test_errors_make_sense_on_the_page(tmp_path, data, says):
+    with pytest.raises(ValueError, match=says) as e:
+        _run(tmp_path, data)
+    assert "--" not in str(e.value)
+
+
+def test_log_without_priorities_is_not_a_pass(tmp_path):
+    r = _run(tmp_path, HEAD + "\n".join(",".join(x) for x in ROWS))
+    k = next(k for k in r["kpis"] if k["name"] == "High-priority share")
+    assert (k["status"], k["display"]) == ("na", "n/a")
+    for make in (bridge.make_excel, bridge.make_worksheet, bridge.make_pdf):
+        assert os.path.getsize(make()) > 1000
+
+
+def test_short_log_gets_a_note(tmp_path):
+    r = _run(tmp_path, HEAD + "2026-11-02 00:01,A,Raised\n2026-11-02 02:01,B,Raised\n")
+    assert any("less than a day" in n for n in r["notes"])

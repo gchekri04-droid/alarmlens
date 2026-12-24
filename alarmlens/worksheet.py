@@ -87,7 +87,7 @@ def build_worksheet(a, max_tags=20):
             steps.append("Add a deadband or on/off delay, or check the sensor")
         if tag in fleet.index:
             why.append(f"Fleeting ({int(fleet.loc[tag, 'fleeting'])} cleared within "
-                       f"{a.settings.get('fleeting_s', 5)} s)")
+                       f"{a.settings.get('fleeting_s', 5):g} s)")
             if "Add a deadband or on/off delay, or check the sensor" not in steps:
                 steps.append("Add an on-delay or deadband, or check the sensor")
         if tag in follows:

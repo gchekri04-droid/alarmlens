@@ -16,7 +16,7 @@ def rule_recommendations(a):
     if fl is not None and not fl.empty:
         top = fl.iloc[0]
         recs.append(f"Fix fleeting alarms: {top['tag']} cleared again within "
-                    f"{a.settings.get('fleeting_s', 5)} s {int(top['fleeting'])} times, before anyone could act. "
+                    f"{a.settings.get('fleeting_s', 5):g} s {int(top['fleeting'])} times, before anyone could act. "
                     "An on-delay, a deadband or a sensor check usually removes these without hiding real problems.")
     if k["Top-10 share of load"].status != "ok":
         top = a.top10.iloc[0]
@@ -40,13 +40,13 @@ def rule_recommendations(a):
                     "active or group them, so the operator sees the root cause first.")
     if not a.stale.empty:
         recs.append(f"Review {len(a.stale)} stale alarm(s), active more than "
-                    f"{a.settings['stale_hours']}h. Either the condition needs fixing or the alarm "
+                    f"{a.settings['stale_hours']:g}h. Either the condition needs fixing or the alarm "
                     "should be shelved through a controlled, documented process.")
     r = a.response
     if r.get("has_acks") and r["unacked_pct"] and r["unacked_pct"] > 5:
         recs.append(f"{r['unacked_pct']:.0f}% of alarms were never acknowledged. Review the slowest-to-acknowledge "
                     "tags. If operators routinely ignore an alarm, it may not need to be an alarm.")
-    if k["High-priority share"].status != "ok":
+    if k["High-priority share"].status in ("warn", "bad"):
         recs.append("Re-check priority assignment. Too many high-priority alarms dilute the ones "
                     "that matter. Base priority on consequence severity and time to respond.")
     if k["Alarms per day"].status == "ok" and not recs:

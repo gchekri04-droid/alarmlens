@@ -16,7 +16,7 @@ class KPI:
     value: float
     display: str
     target: str
-    status: str  # "ok" | "warn" | "bad"
+    status: str  # "ok" | "warn" | "bad" | "na" (this log can't measure it)
 
 
 @dataclass
@@ -236,6 +236,7 @@ def analyze(df, flood_threshold=10, chatter_count=3, chatter_window_s=60, stale_
     mix = active["priority"].value_counts(normalize=True).mul(100).round(1)
     mix = mix.reindex([p for p in ["High", "Medium", "Low", "Unmapped"] if p in mix.index])
     high_pct = float(mix.get("High", 0.0))
+    has_priority = bool((active["priority"] != "Unmapped").any())  # else 0% high would look like a pass
 
     kpis = [
         KPI("Alarms per day", per_day, f"{per_day:,.0f}",
@@ -251,9 +252,11 @@ def analyze(df, flood_threshold=10, chatter_count=3, chatter_window_s=60, stale_
         KPI("Chattering alarms", len(chattering), f"{len(chattering)}",
             f"0 (≥{chatter_count} activations in {chatter_window_s}s)", _grade(len(chattering), 0, None)),
         KPI("Stale alarms", len(stale), f"{len(stale)}",
-            f"< 5 active longer than {stale_hours}h", _grade(len(stale), 4, None)),
-        KPI("High-priority share", high_pct, f"{high_pct:.1f}%",
-            "~5% (typical mix ~80% low / 15% medium / 5% high)", _grade(high_pct, 7, 15)),
+            f"< 5 active longer than {stale_hours:g}h", _grade(len(stale), 4, None)),
+        KPI("High-priority share", high_pct, f"{high_pct:.1f}%" if has_priority else "n/a",
+            "~5% (typical mix ~80% low / 15% medium / 5% high)" if has_priority
+            else "no priorities AlarmLens understands in this log",
+            _grade(high_pct, 7, 15) if has_priority else "na"),
     ]
     return Analysis(start, end, n, kpis, per_10, top10, chattering, stale, mix, floods,
                     response=operator_response(df),
