@@ -18,7 +18,17 @@ measuring the problem. This tool does that measurement in seconds.
 ## Try it in your browser (no install)
 **[Open the AlarmLens web app](https://gchekri04-droid.github.io/alarmlens/)**: drop in an alarm log, or click a sample.
 It runs this same Python code inside your browser (with [Pyodide](https://pyodide.org)), so your file is never uploaded:
-there is no server and no account. You get the same report, plus Excel, fix-list worksheet and PDF downloads.
+there is no server and no account. You get the same report, Excel, fix-list worksheet and PDF downloads, and three things
+only the web app has:
+
+- **See the week as the operator did:** every ten minutes is a block, grey when quiet and coloured when there was too much. Pick a
+  block to replay its alarms in order.
+- **Try a fix before you touch the plant:** add an on-delay or off-delay, hide an alarm behind the one it always follows, or stop
+  alarming it. The page replays your log and shows what would have been left, then writes a fix plan to copy. It is arithmetic
+  on the log, not a safety assessment.
+- **Match your columns:** if AlarmLens doesn't know your export, you pick the columns and say what its state words mean. The answers
+  are remembered in your browser only.
+
 The local AI summary needs the desktop version. The page is built from `web/` and published by GitHub Actions on every push.
 
 ## Quick start (Windows)

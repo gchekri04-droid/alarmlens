@@ -3,116 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AlarmLens web app</title>
-<meta name="description" content="Free alarm log analysis in your browser. Your file never leaves your computer.">
-<style>
-:root{--bg:#f4f8f5;--card:#fff;--line:#d6e3db;--fg:#10241a;--mu:#56705f;--ac:#14915a;--acfg:#fff;
---ok:#1f8a4c;--warn:#b26a00;--bad:#c2392b;--okb:#e3f4ea;--warnb:#fdf0dc;--badb:#fbe5e3;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#04110c;--card:#0a1f17;--line:#1d3a2d;--fg:#e3e9f1;
---mu:#9db3a6;--ac:#3ddc97;--acfg:#04110c;--ok:#4cc985;--warn:#f0b04e;--bad:#f07468;--okb:#13301f;--warnb:#3a2a10;--badb:#3d1917;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#04110c;--card:#0a1f17;--line:#1d3a2d;--fg:#e3e9f1;--mu:#9db3a6;--ac:#3ddc97;--acfg:#04110c;
---ok:#4cc985;--warn:#f0b04e;--bad:#f07468;--okb:#13301f;--warnb:#3a2a10;--badb:#3d1917;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
-main{max-width:1060px;margin:0 auto;padding:28px 16px 48px;display:grid;gap:18px}
-h1{margin:0;font-size:1.9rem;letter-spacing:-.01em}
-.lead{margin:4px 0 0;color:var(--mu)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
-.drop{border:2px dashed var(--line);border-radius:12px;padding:26px 16px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
-.drop:hover,.drop.over{border-color:var(--ac);background:var(--okb)}
-.drop b{display:block;font-size:1.1rem}
-.drop span{color:var(--mu);font-size:.92rem}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-button,.btn{font:inherit;font-size:.95rem;border-radius:8px;padding:8px 14px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
-button.pri{background:var(--ac);color:var(--acfg);border-color:var(--ac);font-weight:600}
-button:disabled{opacity:.5;cursor:default}
-button:focus-visible,.drop:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.muted{color:var(--mu);font-size:.9rem}
-details summary{cursor:pointer;color:var(--mu)}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
-label{display:grid;gap:4px;font-size:.88rem;color:var(--mu)}
-input,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
-#status{min-height:1.4em}
-.note{background:var(--warnb);color:var(--warn);border-radius:8px;padding:8px 12px;font-size:.92rem;margin:0}
-.err{background:var(--badb);color:var(--bad);border-radius:8px;padding:10px 12px;margin:0}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.kpi{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:8px;padding:10px 12px}
-.kpi.warn{border-left-color:var(--warn)}.kpi.bad{border-left-color:var(--bad)}.kpi.na{border-left-color:var(--mu)}
-.kpi small{display:block;color:var(--mu)}.kpi b{font-size:1.4rem;font-variant-numeric:tabular-nums}
-iframe{width:100%;height:80vh;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-.spin{display:inline-block;width:.9em;height:.9em;border:2px solid var(--line);border-top-color:var(--ac);border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px;margin-right:6px}
-@keyframes s{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.spin{animation:none}}
-footer{color:var(--mu);font-size:.85rem}
-a{color:var(--ac)}
-[hidden]{display:none!important}
-</style>
+<title>AlarmLens</title>
+<meta name="description" content="See what your alarm system is like to work with, and try a fix before you touch the plant. Free, and your file never leaves your computer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%2300a765' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='14' cy='14' r='10.5'/%3E%3Cpath d='M22 22l7 7M8 16h3l2-6 3 9 2-3h2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header class="top">
+  <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="10.5"/><path d="M22 22l7 7M8 16h3l2-6 3 9 2-3h2"/></svg>AlarmLens</a>
+  <span class="private">Your file stays on this device</span>
+  <button id="new" class="quiet" hidden>Open another log</button>
+</header>
+
 <main>
-  <header>
-    <h1>AlarmLens</h1>
-    <p class="lead">Free alarm log analysis, right in your browser. Your file never leaves your computer: there is no upload, no account and no server.</p>
-  </header>
-
-  <section class="card" aria-labelledby="pick">
-    <h2 id="pick" style="margin:0 0 10px;font-size:1.1rem">1. Pick an alarm log</h2>
+<section id="start" class="start">
+  <div class="pitch">
+    <h1>See your alarms the way the operator does</h1>
+    <p>Drop in an alarm log. AlarmLens finds the noise, shows you when it hit, and lets you try a fix on the log before anyone touches the plant.</p>
+  </div>
+  <div class="open">
     <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose an alarm log CSV file">
-      <b>Drop a CSV file here, or tap to choose one</b>
-      <span>A SCADA alarm export, or a PI System export (point values or Event Frames)</span>
+      <b>Drop an alarm log here</b><span>or tap to choose a CSV file</span>
     </div>
-    <input id="file" type="file" accept=".csv,text/csv" hidden>
-    <div class="row" style="margin-top:12px">
-      <span class="muted">No file handy? Try made-up sample data:</span>
-      <button data-sample="alarm_log_sample.csv">SCADA sample</button>
+    <input id="file" type="file" accept=".csv,.txt,.tsv,text/csv" hidden>
+    <p class="samples">No file handy? Try made-up data:
+      <button data-sample="alarm_log_sample.csv">Alarm log</button>
       <button data-sample="pi_values_sample.csv">PI point values</button>
-      <button data-sample="pi_events_sample.csv">PI Event Frames</button>
-    </div>
-    <details style="margin-top:14px">
-      <summary>Settings (optional)</summary>
-      <div class="opts">
-        <label>File type<select id="o-format">
-          <option value="auto">Detect it for me</option><option value="scada">SCADA alarm export</option>
-          <option value="pi-values">PI point values</option><option value="pi-events">PI Event Frames</option></select></label>
-        <label>Column with the time<input id="o-ctime" placeholder="leave empty to detect"></label>
-        <label>Column with the alarm tag<input id="o-ctag" placeholder="leave empty to detect"></label>
-        <label>Column with the state (raised / cleared)<input id="o-cstate" placeholder="leave empty to detect"></label>
-        <label>Column with the priority<input id="o-cprio" placeholder="leave empty to detect"></label>
-        <label>Flood: more than this many alarms in 10 minutes<input id="o-flood" type="number" min="1" value="10"></label>
-        <label>Stale: active longer than this many hours<input id="o-stale" type="number" min="1" value="24"></label>
-        <label>Fleeting: clears within this many seconds<input id="o-fleet" type="number" min="1" value="5"></label>
-        <label>Priority names, e.g. 1=High,2=Medium,3=Low<input id="o-prio" placeholder="leave empty to detect"></label>
-        <label>PI: values that mean "in alarm"<input id="o-alarm" placeholder="e.g. ALARM,HI,1"></label>
-        <label>PI: values that mean "normal"<input id="o-normal" placeholder="e.g. NORMAL,0"></label>
-      </div>
-    </details>
+      <button data-sample="pi_events_sample.csv">PI Event Frames</button></p>
+  </div>
+</section>
+
+<p id="status" role="status" aria-live="polite"></p>
+<section id="match" class="panel" hidden aria-labelledby="match-h"></section>
+
+<div id="result" hidden>
+  <section class="verdict">
+    <div><h1 id="headline"></h1><p id="meta"></p></div>
+    <div id="notes"></div>
   </section>
 
-  <p id="status" class="muted" role="status" aria-live="polite"></p>
-
-  <section id="result" class="card" hidden aria-labelledby="res">
-    <h2 id="res" style="margin:0 0 6px;font-size:1.1rem">2. Results</h2>
-    <p id="meta" class="muted" style="margin:0 0 12px"></p>
-    <div id="notes" style="display:grid;gap:8px;margin-bottom:12px"></div>
-    <div id="kpis" class="kpis"></div>
-    <div class="row" style="margin-top:14px">
-      <button id="dl-html" class="pri">Download report (HTML)</button>
-      <button id="dl-xlsx">Excel workbook</button>
-      <button id="dl-ws">Fix-list worksheet</button>
-      <button id="dl-pdf">PDF</button>
+  <section class="week" aria-labelledby="week-h">
+    <div class="head"><h2 id="week-h">What it was like to sit there</h2>
+      <p>Each block is ten minutes. Grey is quiet. Colour means too many alarms for one person.</p></div>
+    <div class="weekgrid">
+      <div><canvas id="map" tabindex="0" role="img" aria-label="Alarms in every ten minutes of the log. Use the arrow keys to move."></canvas>
+        <div class="scale" id="scale"></div></div>
+      <aside id="slot" aria-live="polite"></aside>
     </div>
-    <p class="muted" style="margin:8px 0 0">The first Excel or PDF download takes a few seconds longer while it loads.</p>
   </section>
 
-  <iframe id="report" title="AlarmLens report" sandbox hidden></iframe>
+  <section id="kpis" class="kpis" aria-label="Key figures"></section>
 
-  <footer>
-    AlarmLens checks a log against ISA-18.2 / EEMUA 191 style rules of thumb. It is a helper, not a replacement for
-    your site's alarm philosophy, and changes still go through change control.
-    Open source: <a href="https://github.com/gchekri04-droid/alarmlens">github.com/gchekri04-droid/alarmlens</a>.
-    Part of ZYLEN, AI for the factory floor.
-  </footer>
+  <section class="bench" aria-labelledby="bench-h">
+    <div class="head"><h2 id="bench-h">Try a fix before you touch the plant</h2>
+      <p>Pick an alarm and add a delay. AlarmLens replays your log and shows what the operator would have seen.</p>
+      <button id="suggest">Suggest starting points</button></div>
+    <div class="benchgrid"><div id="list" class="list"></div><div id="tune" class="tune"></div></div>
+  </section>
+
+  <section class="more" aria-labelledby="more-h">
+    <h2 id="more-h">What else the log says</h2>
+    <div id="findings" class="findings"></div>
+  </section>
+
+  <section class="take" aria-labelledby="take-h">
+    <div><h2 id="take-h">Take it to the team</h2>
+      <p>The report and worksheet describe the log as it is. Your trial fixes are in the fix plan.</p></div>
+    <div class="row">
+      <button id="dl-ws" class="main">Fix-list worksheet</button>
+      <button id="dl-html">Report</button><button id="dl-xlsx">Excel</button><button id="dl-pdf">PDF</button>
+      <button id="plan">Copy fix plan</button>
+    </div>
+  </section>
+</div>
+
+<details class="settings"><summary>Settings and limits</summary>
+  <div class="opts">
+    <label>File type<select id="o-format"><option value="auto">Detect it for me</option><option value="scada">Alarm export</option>
+      <option value="pi-values">PI point values</option><option value="pi-events">PI Event Frames</option></select></label>
+    <label>Too many alarms in 10 minutes: more than<input id="o-flood" type="number" min="1" value="10"></label>
+    <label>Stale after this many hours<input id="o-stale" type="number" min="1" value="24"></label>
+    <label>Fleeting if it clears within (seconds)<input id="o-fleet" type="number" min="1" value="5"></label>
+    <label>Priority names<input id="o-prio" placeholder="1=High,2=Medium,3=Low"></label>
+    <label>PI values that mean in alarm<input id="o-alarm" placeholder="ALARM,HI,1"></label>
+    <label>PI values that mean normal<input id="o-normal" placeholder="NORMAL,0"></label>
+  </div>
+  <button id="again" hidden>Run again with these settings</button>
+</details>
 </main>
+
+<div id="trial" class="trial" hidden aria-live="polite"></div>
+
+<footer>
+  <p>AlarmLens compares a log with ISA-18.2 / EEMUA 191 style rules of thumb. It helps a team decide. It does not replace your alarm philosophy, and every change still goes through change control.</p>
+  <p><a id="feedback" href="https://github.com/gchekri04-droid/alarmlens/issues/new?title=AlarmLens%20feedback&amp;body=What%20did%20you%20try%3F%0A%0A%0AWhat%20happened%2C%20or%20what%20is%20missing%3F%0A%0A%0AWhich%20system%20made%20the%20export%20%28if%20you%20can%20say%29%3F%0A%0A%0A%28This%20page%20is%20public.%20Please%20do%20not%20paste%20real%20alarm%20data%2C%20tag%20names%20or%20site%20names.%29">Tell me what didn't work</a>. Nothing from your log is attached.
+  <a href="https://github.com/gchekri04-droid/alarmlens">Source code</a>. Part of ZYLEN, AI for the factory floor.</p>
+</footer>
+<script src="sim.js"></script>
+<script src="ui.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
