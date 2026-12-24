@@ -112,7 +112,15 @@ function call(name, ...args) {
   const sent = args.map((a) => (typeof a === "object" ? py.toPy(a) : a));
   const out = py.globals.get("bridge")[name](...sent);
   sent.forEach((a) => a && a.destroy && a.destroy());
-  return out.toJs({ dict_converter: Object.fromEntries });
+  return noUndefined(out.toJs({ dict_converter: Object.fromEntries }));
+}
+
+// Pyodide hands over Python's None as undefined. The page asks for null everywhere ("no clear seen", "not stale").
+function noUndefined(x) {
+  if (x === undefined) return null;
+  if (Array.isArray(x)) return x.map(noUndefined);
+  if (x && Object.getPrototypeOf(x) === Object.prototype) for (const k in x) x[k] = noUndefined(x[k]);
+  return x;
 }
 
 function showError(html) {
