@@ -110,6 +110,10 @@ def _analyze_file(path, name, opts):
                         dict(opts.get("state_map") or {}) or None)
     notes = []
     fmt = df.attrs.get("source_format")
+    if fmt and (opts.get("format") or "auto") == "auto" and df.attrs.get("pi_skipped", 0) > 4 * len(df):
+        # Almost nothing in it was an alarm value, so this is more likely another system's alarm list.
+        raise ValueError("AlarmLens could not tell which column is which. If this is a PI export, open Settings "
+                         "and choose the file type.")
     if fmt:
         notes.append(f"Read as {fmt} (PI import, not yet checked against a real PI export).")
         if df.attrs.get("pi_skipped"):

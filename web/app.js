@@ -13,15 +13,24 @@ const status = (html) => { $("status").innerHTML = html; };
 const busy = (text) => status(`<span class="spin" aria-hidden="true"></span>${text}`);
 let py = null, ready = null, lastName = "alarm_log", lastHtml = "", last = null;
 
+// sw.js keeps a copy of the app's own files (never of your log), so it opens without internet next time.
+// Wait for it briefly, so the first visit already fills that copy.
+const offlineCopy = !("serviceWorker" in navigator) ? null : Promise.race([
+  navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.controller ||
+    new Promise((ok) => navigator.serviceWorker.addEventListener("controllerchange", ok, { once: true }))),
+  new Promise((ok) => setTimeout(ok, 3000)),
+]).catch(() => null);
+
 function loadScript(src) {
   return new Promise((ok, fail) => {
     const s = document.createElement("script");
-    s.src = src; s.onload = ok; s.onerror = () => fail(new Error("Could not load " + src));
+    s.src = src; s.crossOrigin = "anonymous"; s.onload = ok; s.onerror = () => fail(new Error("Could not load " + src));
     document.head.appendChild(s);
   });
 }
 
 async function boot() {
+  await offlineCopy;
   busy("Getting AlarmLens ready. The first time takes 10 to 30 seconds. You can pick a file now.");
   await loadScript(PYODIDE_BASE + "pyodide.js");
   py = await loadPyodide({ indexURL: PYODIDE_BASE });
@@ -67,7 +76,7 @@ function pyError(e) {
 
 async function analyze(bytes, name, sample, answers) {
   last = { bytes, name, sample, answers };
-  $("match").hidden = true;
+  $("match").hidden = true; $("start").classList.remove("compact");
   try {
     await getReady();
   } catch (e) {
@@ -91,7 +100,7 @@ async function analyze(bytes, name, sample, answers) {
   } catch (e) {
     const why = pyError(e);
     if (!seen || seen.columns.length < 3) { showError(esc(why)); return; }
-    status(""); $("result").hidden = true; $("trial").hidden = true; $("start").hidden = false; $("start").classList.add("compact");
+    status(""); $("start").classList.add("compact"); UI.go("log");
     UI.match(seen, answers ? why : "AlarmLens could not tell which column is which. Three answers are enough.",
       (o) => analyze(bytes, name, sample, o));
   }
@@ -155,12 +164,11 @@ function pickFile(file) {
   file.arrayBuffer().then((buf) => analyze(new Uint8Array(buf), file.name, false));
 }
 
-const drop = $("drop");
-drop.addEventListener("click", () => $("file").click());
-drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("file").click(); } });
-drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
-drop.addEventListener("dragleave", () => drop.classList.remove("over"));
-drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); pickFile(e.dataTransfer.files[0]); });
+$("drop").addEventListener("click", () => $("file").click());
+// A file can be dropped anywhere in the window, on any screen.
+addEventListener("dragover", (e) => { e.preventDefault(); document.body.classList.add("over"); });
+addEventListener("dragleave", (e) => { if (!e.relatedTarget) document.body.classList.remove("over"); });
+addEventListener("drop", (e) => { e.preventDefault(); document.body.classList.remove("over"); pickFile(e.dataTransfer.files[0]); });
 $("file").addEventListener("change", (e) => { pickFile(e.target.files[0]); e.target.value = ""; });
 
 document.querySelectorAll("[data-sample]").forEach((b) => b.addEventListener("click", async () => {
@@ -176,15 +184,16 @@ document.querySelectorAll("[data-sample]").forEach((b) => b.addEventListener("cl
 }));
 
 $("again").addEventListener("click", () => { if (last) analyze(last.bytes, last.name, last.sample, last.answers); });
-$("new").addEventListener("click", () => {
-  $("result").hidden = true; $("trial").hidden = true; $("new").hidden = true; $("again").hidden = true;
-  $("start").hidden = false; $("start").classList.remove("compact"); scrollTo({ top: 0 });
-});
-
 $("dl-html").addEventListener("click", () => save(new Blob([lastHtml], { type: "text/html" }), lastName + "_alarmlens.html"));
 $("dl-xlsx").addEventListener("click", (e) => exportFile("xlsx", e.currentTarget));
 $("dl-ws").addEventListener("click", (e) => exportFile("ws", e.currentTarget));
 $("dl-pdf").addEventListener("click", (e) => exportFile("pdf", e.currentTarget));
+
+// The browser offers to install the page as an app with its own window. Show that offer as a button.
+let offer = null;
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); offer = e; $("install").hidden = false; });
+addEventListener("appinstalled", () => { offer = null; $("install").hidden = true; });
+$("install").addEventListener("click", async () => { if (!offer) return; const o = offer; offer = null; $("install").hidden = true; await o.prompt(); });
 
 // Start loading in the background right away, so the first analysis is quicker.
 getReady().catch(() => status("AlarmLens could not load yet. It will try again when you pick a file."));

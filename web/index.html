@@ -4,80 +4,75 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AlarmLens</title>
-<meta name="description" content="See what your alarm system is like to work with, and try a fix before you touch the plant. Free, and your file never leaves your computer.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%2300a765' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='14' cy='14' r='10.5'/%3E%3Cpath d='M22 22l7 7M8 16h3l2-6 3 9 2-3h2'/%3E%3C/svg%3E">
+<meta name="description" content="Replay a week of alarms the way the operator lived it, and try a fix before you touch the plant. Free, and your file never leaves your computer.">
+<meta name="theme-color" content="#050b09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%2300a86b' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='14' cy='14' r='10.5'/%3E%3Cpath d='M22 22l7 7M8 16h3l2-6 3 9 2-3h2'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header class="top">
-  <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="10.5"/><path d="M22 22l7 7M8 16h3l2-6 3 9 2-3h2"/></svg>AlarmLens</a>
-  <span class="private">Your file stays on this device</span>
-  <button id="new" class="quiet" hidden>Open another log</button>
-</header>
+<body data-screen="log">
+<nav class="rail" aria-label="Screens">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="10.5"/><path d="M22 22l7 7M8 16h3l2-6 3 9 2-3h2"/></svg><span>AlarmLens</span></div>
+  <button data-go="watch" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6"/></svg>Watch</button>
+  <button data-go="fix" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4"/></svg>Fix lab</button>
+  <button data-go="report" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>Report</button>
+  <button data-go="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3zM12 12v5M9.500 14.500h5"/></svg>Open log</button>
+  <button id="install" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4M4 16v4h16v-4"/></svg>Install</button>
+</nav>
 
 <main>
-<section id="start" class="start">
-  <div class="pitch">
-    <h1>See your alarms the way the operator does</h1>
-    <p>Drop in an alarm log. AlarmLens finds the noise, shows you when it hit, and lets you try a fix on the log before anyone touches the plant.</p>
-  </div>
-  <div class="open">
-    <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose an alarm log CSV file">
-      <b>Drop an alarm log here</b><span>or tap to choose a CSV file</span>
-    </div>
-    <input id="file" type="file" accept=".csv,.txt,.tsv,text/csv" hidden>
-    <p class="samples">No file handy? Try made-up data:
-      <button data-sample="alarm_log_sample.csv">Alarm log</button>
-      <button data-sample="pi_values_sample.csv">PI point values</button>
-      <button data-sample="pi_events_sample.csv">PI Event Frames</button></p>
-  </div>
-</section>
-
 <p id="status" role="status" aria-live="polite"></p>
-<section id="match" class="panel" hidden aria-labelledby="match-h"></section>
 
-<div id="result" hidden>
-  <section class="verdict">
-    <div><h1 id="headline"></h1><p id="meta"></p></div>
-    <div id="notes"></div>
+<header class="bar" data-on="watch fix report"><div><h1 id="headline"></h1><p id="meta"></p><div id="notes"></div></div><p class="private">Your file stays on this device</p></header>
+
+<div class="deck" data-on="watch fix">
+  <section id="kpis" class="box" data-on="watch" tabindex="0" aria-label="Key figures"></section>
+  <section class="box alarms" data-on="fix" aria-label="Alarms, most frequent first"><button id="suggest">Suggest starting points</button><div id="list" class="list"></div></section>
+  <section class="vis" aria-label="The whole log, ten minutes at a time">
+    <div class="viewbar"><p id="viewnote"></p><div class="seg" role="group" aria-label="View"><button data-view="clock">Clock</button><button data-view="rows">Rows</button></div></div>
+    <div class="mapbox"><canvas id="map" tabindex="0" role="img" aria-label="Alarms in every ten minutes of the log. Use the arrow keys to move."></canvas></div>
+    <canvas id="strip" aria-hidden="true"></canvas>
+    <div class="scale" id="scale"></div>
   </section>
-
-  <section class="week" aria-labelledby="week-h">
-    <div class="head"><h2 id="week-h">What it was like to sit there</h2>
-      <p>Each block is ten minutes. Grey is quiet. Colour means too many alarms for one person.</p></div>
-    <div class="weekgrid">
-      <div><canvas id="map" tabindex="0" role="img" aria-label="Alarms in every ten minutes of the log. Use the arrow keys to move."></canvas>
-        <div class="scale" id="scale"></div></div>
-      <aside id="slot" aria-live="polite"></aside>
-    </div>
-  </section>
-
-  <section id="kpis" class="kpis" aria-label="Key figures"></section>
-
-  <section class="bench" aria-labelledby="bench-h">
-    <div class="head"><h2 id="bench-h">Try a fix before you touch the plant</h2>
-      <p>Pick an alarm and add a delay. AlarmLens replays your log and shows what the operator would have seen.</p>
-      <button id="suggest">Suggest starting points</button></div>
-    <div class="benchgrid"><div id="list" class="list"></div><div id="tune" class="tune"></div></div>
-  </section>
-
-  <section class="more" aria-labelledby="more-h">
-    <h2 id="more-h">What else the log says</h2>
-    <div id="findings" class="findings"></div>
-  </section>
-
-  <section class="take" aria-labelledby="take-h">
-    <div><h2 id="take-h">Take it to the team</h2>
-      <p>The report and worksheet describe the log as it is. Your trial fixes are in the fix plan.</p></div>
-    <div class="row">
-      <button id="dl-ws" class="main">Fix-list worksheet</button>
-      <button id="dl-html">Report</button><button id="dl-xlsx">Excel</button><button id="dl-pdf">PDF</button>
-      <button id="plan">Copy fix plan</button>
-    </div>
-  </section>
+  <section id="slot" class="box" data-on="watch" aria-label="Alarms in the chosen ten minutes"></section>
+  <section id="tune" class="box tune" data-on="fix" aria-label="Try a fix"></section>
 </div>
 
-<details class="settings"><summary>Settings and limits</summary>
+<div class="player" data-on="watch fix">
+  <button id="play" class="main" aria-label="Play the log"></button>
+  <input id="scrub" type="range" min="0" value="0" aria-label="Time in the log">
+  <output id="when" for="scrub"></output>
+  <p id="trial" hidden></p><button id="t-clear" hidden>Clear fixes</button>
+</div>
+
+<div class="sheet" data-on="report">
+  <section class="take">
+    <article class="box"><h2>Your fix plan</h2><div id="planbox"></div><button id="plan" class="main">Copy fix plan</button></article>
+    <article class="box"><h2>Take it to the team</h2><p>These describe the log as it is, without your trial fixes.</p>
+      <div class="row"><button id="dl-ws">Fix-list worksheet</button><button id="dl-html">Report</button><button id="dl-xlsx">Excel</button><button id="dl-pdf">PDF</button></div></article>
+  </section>
+  <h2>What else the log says</h2>
+  <section id="findings" class="findings"></section>
+</div>
+
+<div class="sheet" data-on="log">
+  <section id="start" class="start">
+    <canvas id="scan" aria-hidden="true"></canvas>
+    <div class="pitch"><h1>Replay your alarms. Try the fix before you touch the plant.</h1>
+      <p>Open an alarm log. AlarmLens shows every ten minutes the operator sat through, and what a delay would have changed.</p></div>
+    <div class="open">
+      <button id="drop" class="drop"><b>Open an alarm log</b><span>Choose a CSV file, or drop it anywhere in this window</span></button>
+      <input id="file" type="file" accept=".csv,.txt,.tsv,text/csv" hidden>
+      <p class="samples"><span>Or try made-up data:</span>
+        <button data-sample="alarm_log_sample.csv">Alarm log</button>
+        <button data-sample="pi_values_sample.csv">PI point values</button>
+        <button data-sample="pi_events_sample.csv">PI Event Frames</button></p>
+      <p class="private">Your file stays on this device. Nothing is uploaded.</p>
+    </div>
+  </section>
+  <section id="match" class="box match" hidden aria-labelledby="match-h"></section>
+  <details class="settings"><summary>Settings and limits</summary>
   <div class="opts">
     <label>File type<select id="o-format"><option value="auto">Detect it for me</option><option value="scada">Alarm export</option>
       <option value="pi-values">PI point values</option><option value="pi-events">PI Event Frames</option></select></label>
@@ -89,16 +84,14 @@
     <label>PI values that mean normal<input id="o-normal" placeholder="NORMAL,0"></label>
   </div>
   <button id="again" hidden>Run again with these settings</button>
-</details>
+  </details>
+  <footer>
+    <p>AlarmLens compares a log with ISA-18.2 / EEMUA 191 style rules of thumb. It helps a team decide. It does not replace your alarm philosophy, and every change still goes through change control.</p>
+    <p><a id="feedback" href="https://github.com/gchekri04-droid/alarmlens/issues/new?title=AlarmLens%20feedback&amp;body=What%20did%20you%20try%3F%0A%0A%0AWhat%20happened%2C%20or%20what%20is%20missing%3F%0A%0A%0AWhich%20system%20made%20the%20export%20%28if%20you%20can%20say%29%3F%0A%0A%0A%28This%20page%20is%20public.%20Please%20do%20not%20paste%20real%20alarm%20data%2C%20tag%20names%20or%20site%20names.%29">Tell me what didn't work</a>. Nothing from your log is attached.
+    <a href="https://github.com/gchekri04-droid/alarmlens">Source code</a>. Part of ZYLEN, AI for the factory floor.</p>
+  </footer>
+</div>
 </main>
-
-<div id="trial" class="trial" hidden aria-live="polite"></div>
-
-<footer>
-  <p>AlarmLens compares a log with ISA-18.2 / EEMUA 191 style rules of thumb. It helps a team decide. It does not replace your alarm philosophy, and every change still goes through change control.</p>
-  <p><a id="feedback" href="https://github.com/gchekri04-droid/alarmlens/issues/new?title=AlarmLens%20feedback&amp;body=What%20did%20you%20try%3F%0A%0A%0AWhat%20happened%2C%20or%20what%20is%20missing%3F%0A%0A%0AWhich%20system%20made%20the%20export%20%28if%20you%20can%20say%29%3F%0A%0A%0A%28This%20page%20is%20public.%20Please%20do%20not%20paste%20real%20alarm%20data%2C%20tag%20names%20or%20site%20names.%29">Tell me what didn't work</a>. Nothing from your log is attached.
-  <a href="https://github.com/gchekri04-droid/alarmlens">Source code</a>. Part of ZYLEN, AI for the factory floor.</p>
-</footer>
 <script src="sim.js"></script>
 <script src="ui.js"></script>
 <script src="app.js"></script>

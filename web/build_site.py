@@ -21,9 +21,11 @@ def build(out):
         shutil.rmtree(out)
     os.makedirs(os.path.join(out, "alarmlens"))
     os.makedirs(os.path.join(out, "sample"))
-    for f in ("index.html", "style.css", "sim.js", "ui.js", "app.js", "bridge.py"):
+    for f in ("index.html", "style.css", "sim.js", "ui.js", "app.js", "bridge.py",
+              "sw.js", "manifest.webmanifest"):
         shutil.copy(os.path.join(ROOT, "web", f), os.path.join(out, f))
-    shutil.copytree(os.path.join(ROOT, "web", "fonts"), os.path.join(out, "fonts"))
+    for d in ("fonts", "icons"):
+        shutil.copytree(os.path.join(ROOT, "web", d), os.path.join(out, d))
     files = ["bridge.py"]
     for m in MODULES:
         shutil.copy(os.path.join(ROOT, "alarmlens", m + ".py"), os.path.join(out, "alarmlens", m + ".py"))
