@@ -74,8 +74,9 @@ function pyError(e) {
   return last || "Something went wrong reading this file.";
 }
 
-async function analyze(bytes, name, sample, answers) {
-  last = { bytes, name, sample, answers };
+// later: a log from after the change, to compare with the one that is open. It leaves the open one alone.
+async function analyze(bytes, name, sample, answers, later, fresh) {
+  if (!later) last = { bytes, name, sample, answers };
   try {
     await getReady();
   } catch (e) {
@@ -89,19 +90,21 @@ async function analyze(bytes, name, sample, answers) {
     py.FS.writeFile("/tmp/input.csv", bytes);
     if (!sample) {
       seen = call("peek", "/tmp/input.csv");
-      answers = last.answers = answers || memory.get(seen.columns);
+      answers = answers || memory.get(seen.columns);
+      if (!later) last.answers = answers;
     }
-    const r = call("analyze_file", "/tmp/input.csv", name, { ...options(sample), ...answers });
+    const r = call(later ? "compare_file" : "analyze_file", "/tmp/input.csv", name, { ...options(sample), ...answers });
     if (answers && seen) memory.set(seen.columns, answers);
+    if (later) { status(""); UI.showLater({ ...r, name, sample }); return; }
     lastName = name.replace(/\.[^.]+$/, "") || "alarm_log"; lastHtml = r.html;
     status("");
-    UI.show({ ...r, name, sample });
+    UI.show({ ...r, name, sample }, fresh);
   } catch (e) {
     const why = pyError(e);
-    if (!seen || seen.columns.length < 3) { UI.openLog(); showError(esc(why)); return; }
+    if (!seen || seen.columns.length < 3) { if (!later) UI.openLog(); showError(esc(why)); return; }
     status("");
     UI.match(seen, answers ? why : "AlarmLens could not tell which column is which. Three answers are enough.",
-      (o) => analyze(bytes, name, sample, o));
+      (o) => analyze(bytes, name, sample, o, later));
   }
 }
 
@@ -159,28 +162,33 @@ async function exportFile(kind, button) {
   }
 }
 
-function pickFile(file) {
+function pickFile(file, later) {
   if (!file) return;
   if (file.size > 200 * 1024 * 1024) { showError("That file is over 200 MB. Export a shorter period and try again."); return; }
-  file.arrayBuffer().then((buf) => analyze(new Uint8Array(buf), file.name, false));
+  file.arrayBuffer().then((buf) => analyze(new Uint8Array(buf), file.name, false, null, later));
 }
 
 $("drop").addEventListener("click", () => $("file").click());
 // A file can be dropped anywhere in the window, on any screen.
 addEventListener("dragover", (e) => { e.preventDefault(); document.body.classList.add("over"); });
 addEventListener("dragleave", (e) => { if (!e.relatedTarget) document.body.classList.remove("over"); });
-addEventListener("drop", (e) => { e.preventDefault(); document.body.classList.remove("over"); pickFile(e.dataTransfer.files[0]); });
+addEventListener("drop", (e) => { e.preventDefault(); document.body.classList.remove("over"); pickFile(e.dataTransfer.files[0], UI.comparing()); });
 $("file").addEventListener("change", (e) => { pickFile(e.target.files[0]); e.target.value = ""; });
+$("file-later").addEventListener("change", (e) => { pickFile(e.target.files[0], true); e.target.value = ""; });
 
+async function openSample(name, later, fresh) {
+  const res = await fetch("sample/" + name);
+  if (!res.ok) throw new Error("sample not found");
+  await analyze(new Uint8Array(await res.arrayBuffer()), name, true, null, later, fresh);
+}
 document.addEventListener("click", async (e) => {
+  if (e.target.closest("[data-later]")) { $("file-later").click(); return; }
+  if (e.target.closest("[data-tour]")) { Tour.start(openSample); return; }
   const b = e.target.closest("[data-sample]");
   if (!b) return;
-  const name = b.dataset.sample;
   b.disabled = true;
   try {
-    const res = await fetch("sample/" + name);
-    if (!res.ok) throw new Error("sample not found");
-    await analyze(new Uint8Array(await res.arrayBuffer()), name, true);
+    await openSample(b.dataset.sample, b.dataset.as === "later");
   } catch (err) {
     showError("Could not load the sample: " + esc(err.message));
   } finally { b.disabled = false; }

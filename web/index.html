@@ -18,7 +18,8 @@
   <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="10.500"/><path d="M22 22l7 7M9 11h10M9 15h6"/></svg>
   <button data-m="plant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"/></svg>Plant</button>
   <button data-m="list" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5M11 20v-9M17 20v-5M3 20h18"/></svg>Fix first</button>
-  <button data-m="sum" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 13l2 2 4-4"/></svg>Summary</button>
+  <button data-m="sum" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 13l2 2 4-4"/></svg>Review</button>
+  <button data-m="cmp" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6h6v14M14 20v-8h6v8M2 20h20"/></svg>Compare</button>
   <button data-m="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg>Open log</button>
   <button id="install" class="low" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4M4 16v4h16v-4"/></svg>Install</button>
   <button id="full" class="low"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>Full screen</button>
@@ -40,6 +41,7 @@
       <div class="samples"><button class="alt" data-sample="alarm_log_sample.csv">Alarm log</button>
         <button class="alt" data-sample="pi_values_sample.csv">PI point values</button>
         <button class="alt" data-sample="pi_events_sample.csv">PI Event Frames</button></div>
+      <button class="alt wide" data-tour>Watch the 2 minute tour</button>
       <details id="settings"><summary>Settings and limits</summary>
         <div class="opts">
           <label>File type<select id="o-format"><option value="auto">Detect it for me</option><option value="scada">Alarm export</option>
@@ -53,6 +55,8 @@
         </div>
         <button id="again" class="alt" hidden>Run again with these settings</button>
       </details>
+      <details><summary>Is it validated? No. What it would take</summary>
+        <p>AlarmLens is not a validated system. Before a site relies on it for regulated decisions, it would need at least this:</p><div id="validate"></div></details>
       <details><summary>About AlarmLens</summary>
         <p>AlarmLens compares a log with ISA-18.2 / EEMUA 191 style rules of thumb. It helps a team decide. It is not a validated system, it does not replace your alarm philosophy, and every change still goes through change control.</p>
         <p><a id="feedback" href="https://github.com/gchekri04-droid/alarmlens/issues/new?title=AlarmLens%20feedback&amp;body=What%20did%20you%20try%3F%0A%0A%0AWhat%20happened%2C%20or%20what%20is%20missing%3F%0A%0A%0AWhich%20system%20made%20the%20export%20%28if%20you%20can%20say%29%3F%0A%0A%0A%28This%20page%20is%20public.%20Please%20do%20not%20paste%20real%20alarm%20data%2C%20tag%20names%20or%20site%20names.%29">Tell me what didn't work</a>. Nothing from your log is attached. <a href="https://github.com/gchekri04-droid/alarmlens">Source code</a>. Part of ZYLEN, AI for the factory floor.</p>
@@ -60,10 +64,18 @@
     </div>
   </section>
 </aside>
+<section id="pack" role="dialog" aria-label="Alarm review pack" hidden>
+  <div class="packbar"><button class="go" id="pack-print">Print or save as PDF</button><button class="alt" id="pack-close">Close</button></div>
+  <div id="paper"></div>
+</section>
+<section id="tour" aria-label="Guided tour" hidden></section>
+<input id="file-later" type="file" accept=".csv,.txt,.tsv,text/csv" hidden>
 <p id="foot">Not a validated system. Your file stays on this computer.</p>
 <script src="sim.js"></script>
 <script src="plant.js"></script>
+<script src="review.js"></script>
 <script src="ui.js"></script>
+<script src="tour.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

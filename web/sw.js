@@ -2,9 +2,10 @@
 // It only sees files the page downloads. A log you open is read by the page itself and never passes through here.
 "use strict";
 const CACHE = "alarmlens";
-const SHELL = ["./", "style.css", "sim.js", "plant.js", "ui.js", "app.js", "files.json", "manifest.webmanifest",
+const SHELL = ["./", "style.css", "sim.js", "plant.js", "review.js", "ui.js", "tour.js", "app.js", "files.json", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "fonts/schibsted-grotesk-latin-400-normal.woff2",
-  "fonts/schibsted-grotesk-latin-500-normal.woff2", "fonts/schibsted-grotesk-latin-600-normal.woff2", "sample/alarm_log_sample.csv"];
+  "fonts/schibsted-grotesk-latin-500-normal.woff2", "fonts/schibsted-grotesk-latin-600-normal.woff2", "sample/alarm_log_sample.csv",
+  "sample/alarm_log_sample_after.csv"];
 const FIXED = ["cdn.jsdelivr.net", "files.pythonhosted.org"]; // the version is in the address, so a copy never goes out of date
 const FRESH = ["pypi.org", self.location.hostname];           // ask the internet first, use the copy when there is none
 

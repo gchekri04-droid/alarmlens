@@ -13,7 +13,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = ["__init__", "load", "pi", "metrics", "report", "ai", "export", "worksheet"]
-SAMPLES = ["alarm_log_sample.csv", "pi_values_sample.csv", "pi_events_sample.csv"]
+SAMPLES = ["alarm_log_sample.csv", "alarm_log_sample_after.csv", "pi_values_sample.csv", "pi_events_sample.csv"]
 
 
 def build(out):
@@ -21,7 +21,7 @@ def build(out):
         shutil.rmtree(out)
     os.makedirs(os.path.join(out, "alarmlens"))
     os.makedirs(os.path.join(out, "sample"))
-    for f in ("index.html", "style.css", "sim.js", "plant.js", "ui.js", "app.js", "bridge.py",
+    for f in ("index.html", "style.css", "sim.js", "plant.js", "review.js", "ui.js", "tour.js", "app.js", "bridge.py",
               "sw.js", "manifest.webmanifest"):
         shutil.copy(os.path.join(ROOT, "web", f), os.path.join(out, f))
     for d in ("fonts", "icons"):

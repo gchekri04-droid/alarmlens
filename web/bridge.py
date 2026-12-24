@@ -98,6 +98,16 @@ def analyze_file(path, name, opts):
         raise ValueError(_for_the_page(str(e))) from None
 
 
+def compare_file(path, name, opts):
+    """A second log, from after the change. The first one stays the log that the downloads describe."""
+    first = dict(_last)
+    try:
+        return analyze_file(path, name, opts)
+    finally:
+        _last.clear()
+        _last.update(first)
+
+
 def _analyze_file(path, name, opts):
     """Analyze one alarm log. opts is a dict from the page; returns a dict the page can show."""
     opts = dict(opts or {})

@@ -25,8 +25,12 @@ You get the same report, Excel, fix-list worksheet and PDF downloads, and a few 
   how many alarms they cause. It is a guess, not a drawing of your site, and you can rename a machine or change its type.
 - **Try a fix before you touch the plant:** add an on-delay or off-delay, or hide an alarm behind the one it mostly follows. The page
   replays your log and shows what would have been left. It is arithmetic on the log, not a safety assessment.
-- **Take a short list to the review:** for each alarm choose "propose the change", "find the cause first" or "leave as it is", add a
-  note, and copy the summary.
+- **Decide with a reason:** before a decision counts, someone says what is at risk if nobody acts, how soon to act, why, and who they are.
+  Every decision and change of decision goes into a record, kept in your browser only. It is a working record, not an audit trail.
+- **Compare before and after:** see the plant now, with your changes, and from a later log, with what you expected beside what happened.
+- **Print a review pack:** settings for automation, risks and reasons for quality, operator load for the site lead, space to sign by hand,
+  and an honest list of what it would take to validate AlarmLens.
+- **Watch a 2 minute tour** on made-up data.
 - **Match your columns:** if AlarmLens doesn't know your export, you pick the columns and say what its state words mean. The answers
   are remembered in your browser only.
 
