@@ -54,7 +54,7 @@ def render_index(results, links, source, sample=False):
                     f"<td>{a.total_activations:,}</td><td>{bad}</td>{cells}</tr>")
     first = min(a.start for _, a in results)
     last = max(a.end for _, a in results)
-    banner = ('<p class="sample">Sample data: a fictional filling line generated for demonstration. '
+    banner = ('<p class="sample">Sample data: a fictional packing line generated for demonstration. '
               "Not from any real plant.</p>") if sample else ""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

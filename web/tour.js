@@ -7,7 +7,7 @@ const Tour = (() => {
 
   // Each step puts the window in its state, then returns the caption.
   const steps = [
-    () => { T.toPlant(); return `This is a made-up filling line. In one week its operators got ${num(T.log().total)} alarms. Orange machines are the noisy ones.`; },
+    () => { T.toPlant(); return `This is a made-up factory. In one week its operators got ${num(T.log().total)} alarms. Orange machines are the noisy ones.`; },
     () => { T.go({ ...T.NONE, panel: "list" }); const l = T.log(); return `${["", "One", "Two", "Three", "Four", "Five"][l.first]} alarms cause ${Math.round(l.share * 100)}% of the noise. That is where a review should start, not on line one of a long list.`; },
     () => {
       one = Math.max(0, T.log().tags.findIndex((_, i) => T.facts(i).kind === "flicker"));
@@ -24,8 +24,8 @@ const Tour = (() => {
       const l = T.log();
       return `Four weeks later, open a new log: ${l.now["Alarms per day"].text} alarms a day became ${l.later["Alarms per day"].text}. You see which changes worked, and what got worse.`;
     },
-    () => { T.openPack(); return "One pack for the meeting. Automation sees the settings, quality sees the risks and the reasons, the site lead sees the load on operators."; },
-    () => { T.closePack(); T.toPlant(); return "AlarmLens is not a validated system, and it says so. The pack lists what it would take. Now try it with your own log."; },
+    () => { T.openPack(); return "One pack for the meeting. The engineer sees the settings, safety and quality see the risks and the reasons, the site lead sees the load on operators."; },
+    () => { T.closePack(); T.toPlant(); return "AlarmLens is not certified for anything, and it says so. The pack lists what to check before you rely on it. Now try it with your own log."; },
   ];
 
   async function show(i) {

@@ -56,7 +56,7 @@ def test_pack_shows_user_text_as_text():
       items:[{choice:'keep',risk:'product',act:'mid',why:e,who:e,role:e,at:'2026-12-01T10:00:00Z',message:e,tag:e,logged:e,before:3,after:3,does:e,priority:'Medium'}],
       log:[{at:'2026-12-01T10:00:00Z',who:e,role:e,tag:e,from:e,to:e,why:e}]})""", {"d": data, "e": evil})
     assert "<img" not in html
-    for must in ("Not approved", "not a validated system", "Made-up data", "not an audit trail"):
+    for must in ("Not approved", "not certified", "Made-up data", "not an audit trail"):
         assert must in html
 
 

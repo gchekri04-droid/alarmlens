@@ -41,9 +41,9 @@ def test_fleeting_ignores_an_alarm_that_comes_back_before_clearing():
     assert find_fleeting(log(rows), seconds=5, min_count=1).empty
 
 
-def test_sample_fleeting_is_the_chattering_reject_bin():
+def test_sample_fleeting_is_the_chattering_sorter_bin():
     a = analyze(load_alarm_log(SAMPLE))
-    assert list(a.fleeting["tag"]) == ["INS3_REJECT_BIN_FULL"]
+    assert list(a.fleeting["tag"]) == ["SORT3_BIN_FULL"]
     assert analyze(load_alarm_log(AFTER)).fleeting.empty  # fixed in the "after" log
 
 
@@ -54,10 +54,10 @@ def test_worksheet_rows_and_reasons():
     assert list(ws.columns) == FACT_COLS + TEAM_COLS
     assert ws.loc[0, "Tag"] == "CONV3_ACCUM_FULL" and ws["Tag"].is_unique
     row = ws.set_index("Tag")
-    assert "Fleeting" in row.loc["INS3_REJECT_BIN_FULL", "Why it is on this list"]
-    assert row.loc["TUN1_BELT_SPEED_DEV", "Usually follows"].startswith("TUN1_HOT_ZONE_TEMP_LO")
-    assert "suppressing it while TUN1_HOT_ZONE_TEMP_LO" in row.loc["TUN1_BELT_SPEED_DEV", "Suggested first step"]
-    assert row.loc["RAB3_DOOR_BYPASS", "Stale (hours on)"] > 24
+    assert "Fleeting" in row.loc["SORT3_BIN_FULL", "Why it is on this list"]
+    assert row.loc["OVEN1_BELT_SPEED_DEV", "Usually follows"].startswith("OVEN1_HOT_ZONE_TEMP_LO")
+    assert "suppressing it while OVEN1_HOT_ZONE_TEMP_LO" in row.loc["OVEN1_BELT_SPEED_DEV", "Suggested first step"]
+    assert row.loc["ROB3_GATE_BYPASS", "Stale (hours on)"] > 24
     assert (ws[TEAM_COLS] == "").all().all()  # the team's columns start empty
     assert len(build_worksheet(a, max_tags=5)) == 5
 
@@ -78,7 +78,7 @@ def test_worksheet_excel_has_dropdowns_and_instructions(tmp_path):
 def test_split_by_area_grades_each_console():
     df = load_alarm_log(SAMPLE)
     res = split_by_area(df)
-    assert [r[0] for r in res] == ["Filling line 3", "Wash and depyro", "Utilities"]
+    assert [r[0] for r in res] == ["Packing line 3", "Preparation", "Utilities"]
     assert sum(a.total_activations for _, a in res) == analyze(df).total_activations
     page = render_index(res, ["a.html", "b.html", "c.html"], "x.csv")
     assert page.count("n/a") >= 3  # top-10 share is meaningless for areas with 10 or fewer tags
@@ -98,7 +98,7 @@ def test_write_split_and_cli(tmp_path):
     out = tmp_path / "areas"
     index, res, problems = write_split(load_alarm_log(SAMPLE), str(out), "s.csv", worksheet=True)
     assert problems == [] and os.path.exists(index)
-    assert {"Filling_line_3.html", "Utilities_worksheet.xlsx"} <= set(os.listdir(out))
+    assert {"Packing_line_3.html", "Utilities_worksheet.xlsx"} <= set(os.listdir(out))
     assert main(["split", SAMPLE, "-o", str(tmp_path / "cli")]) == 0
     assert main(["split", SAMPLE, "--col-area", "Nope", "-o", str(tmp_path / "x")]) == 1
 

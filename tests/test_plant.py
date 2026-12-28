@@ -33,7 +33,7 @@ def names(*tags, **kw):
 
 
 def test_machine_names():
-    assert names("FIL3_NEEDLE", "FIL3_BOWL", "CAP3_TORQUE") == {"Filler 3", "Capper 3"}
+    assert names("PACK3_JAM", "PACK3_STOCK", "LAB3_OFF", "ROB3_X", "SORT3_X", "OVEN1_X", "MIX2_X") == {"Packer 3", "Labeller 3", "Robot 3", "Sorter 3", "Oven 1", "Mixer 2"}
     assert names("LINE3.FILLER_2.DOOR", "LINE3.FILLER_2.MOTOR", "LINE3.CAPPER_1.TORQUE") == {"Filler 2", "Capper 1"}
     assert names("TT-4012", "PT-4020", "LIC-4105") == {"Tags 4000", "Tags 4100"}
 
@@ -50,6 +50,6 @@ def test_odd_and_many_names():
 
 
 def test_user_can_correct_it():
-    m = plant([("X1_A", ""), ("Y1_A", "")], {"X1": {"name": "Mixer", "kind": "tank", "area": "Filling"}})["Mixer"]
-    assert (m["kind"], m["area"]) == ("tank", "Filling")
+    m = plant([("X1_A", ""), ("Y1_A", "")], {"X1": {"name": "Mixer", "kind": "tank", "area": "Packing"}})["Mixer"]
+    assert (m["kind"], m["area"]) == ("tank", "Packing")
     assert "X1" in names("X1_A", "Y1_A", saved={"X1": {"name": "", "kind": "nope", "area": "nope"}})

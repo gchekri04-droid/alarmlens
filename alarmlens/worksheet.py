@@ -31,8 +31,8 @@ HOW_TO = [
     "operator do, and how long do they have? If there is no operator action, it should not be an alarm.",
     "4. Base the proposed priority on the consequence and the time to respond.",
     "5. Pick a decision from the list, describe the change, and give it an owner.",
-    "6. Every change goes through your site's change control before it is made. In regulated "
-    "plants, assess the validation impact too.",
+    "6. Every change goes through your site's change control before it is made. "
+    "Check the effect on safety first.",
     "7. After the changes, export a new log and run:  python -m alarmlens compare before.csv after.csv",
     "",
     "These columns are commonly used in alarm rationalization (ISA-18.2 / EEMUA 191 style). "

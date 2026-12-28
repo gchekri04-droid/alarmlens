@@ -23,16 +23,16 @@ def test_event_frames_match_the_scada_log():
     assert df.attrs["source_format"] == "PI Event Frames"
     assert pi.total_activations == scada.total_activations
     assert [k.display for k in pi.kpis] == [k.display for k in scada.kpis]
-    assert list(pi.stale["tag"]) == ["RAB3 | DOOR_BYPASS"]  # the event with no end time
+    assert list(pi.stale["tag"]) == ["ROB3 | GATE_BYPASS"]  # the event with no end time
     assert df.attrs["pi_open_events"] == 1
 
 
 def test_point_values_long_and_wide():
     for name in ("pi_values_sample.csv", "pi_values_wide_sample.csv"):
         a = analyze(load_alarm_log(os.path.join(S, name)))
-        assert list(a.chattering["tag"]) == ["INS3_REJECT_BIN_FULL"]
-        assert list(a.fleeting["tag"]) == ["INS3_REJECT_BIN_FULL"]
-        assert list(a.stale["tag"]) == ["RAB3_DOOR_BYPASS"]
+        assert list(a.chattering["tag"]) == ["SORT3_BIN_FULL"]
+        assert list(a.fleeting["tag"]) == ["SORT3_BIN_FULL"]
+        assert list(a.stale["tag"]) == ["ROB3_GATE_BYPASS"]
     df = load_alarm_log(os.path.join(S, "pi_values_sample.csv"))
     assert df.attrs["pi_skipped_values"] == {"I/O Timeout": 6}
 

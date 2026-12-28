@@ -87,7 +87,7 @@ def render(a, recommendations, ai_text=None, ai_note=None, source_name="alarm lo
         ai = f'<div class="ai"><p class="lbl">AI summary · local model, review before use</p><p>{_e(ai_text).replace(chr(10), "<br>")}</p></div>'
     else:
         ai = f'<p class="none">{_e(ai_note or "AI summary not requested.")}</p>'
-    banner = ('<p class="sample">Sample data: a fictional filling line generated for demonstration. '
+    banner = ('<p class="sample">Sample data: a fictional packing line generated for demonstration. '
               'Not from any real plant.</p>') if sample else ""
     if a.settings.get("source_format"):
         banner += (f'<p class="sample">Read as {_e(a.settings["source_format"])}. The PI import is new and not yet '
