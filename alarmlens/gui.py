@@ -12,7 +12,7 @@ import webbrowser
 from tkinter import filedialog
 
 from . import hud
-from .ai import ai_summary, rule_recommendations
+from .ai import ai_summary, rule_recommendations, warm_up
 from .load import load_alarm_log
 from .metrics import analyze
 from .report import render
@@ -99,6 +99,7 @@ class AlarmLensApp:
         self.flood.pack(side="left", padx=(8, 18))
         self.use_ai = tk.BooleanVar(value=False)
         tk.Checkbutton(opts, text="AI summary (needs Ollama)", variable=self.use_ai, bg=BG, fg=MUTED,
+                       command=self._warm_ai,
                        selectcolor=PANEL, activebackground=BG, activeforeground=FG, font=f,
                        highlightthickness=0, bd=0).pack(side="left")
 
@@ -257,6 +258,11 @@ class AlarmLensApp:
         self._bar_start()
         args = (self.path, flood, self.use_ai.get(), sample or self.path == SAMPLE)
         threading.Thread(target=self._work, args=args, daemon=True).start()
+
+    def _warm_ai(self):
+        """Ticking the box loads the model in the background, so the first summary doesn't wait for it."""
+        if self.use_ai.get():
+            threading.Thread(target=warm_up, daemon=True).start()
 
     def _work(self, path, flood, use_ai, sample):
         try:
