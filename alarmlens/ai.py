@@ -51,8 +51,8 @@ def rule_recommendations(a):
                     "that matter. Base priority on consequence severity and time to respond.")
     if k["Alarms per day"].status == "ok" and not recs:
         recs.append("The alarm system is performing within the benchmark ranges. Keep monitoring.")
-    recs.append("Any change to alarm settings in a GMP system goes through change control "
-                "and is assessed for validation impact.")
+    recs.append("Any change to alarm settings follows your site's own process for changes "
+                "and is checked for safety first.")
     return recs
 
 
@@ -64,7 +64,7 @@ def build_prompt(a):
     fl = getattr(a, "fleeting", None)
     fleet = ", ".join(fl["tag"].head(5)) if fl is not None and not fl.empty else "none"
     return (
-        "You are an experienced alarm-management engineer in GMP pharmaceutical manufacturing. "
+        "You are an experienced alarm-management engineer in manufacturing. "
         "Write a short alarm-performance summary for a plant automation team (max 180 words): "
         "first one sentence on overall health, then 3 prioritized actions. Be specific, use the "
         "tag names, and do not invent data that is not given.\n\n"

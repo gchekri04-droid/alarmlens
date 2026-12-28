@@ -4,24 +4,25 @@
 "use strict";
 
 const Plant = (() => {
-  const AREAS = ["Preparation", "Filling", "Inspection and packing", "Utilities", "Other machines"];
+  const AREAS = ["Preparation", "Packing", "Sorting", "Utilities", "Other machines"];
   const row = (n, f) => Array.from({ length: n }, (_, i) => f(i));
 
   // kind: [name, area, start of the tag, words in the alarm text, width, depth, height, parts]
   // parts: b = block [x, y, z, width, depth, height, tone], c = cylinder [x, y, z, radius, height, tone]
   const KINDS = {
-    washer: ["Washer", 0, /^(WSH|WASH|VW)/, /\bwash/i, 6, 5, 4, [["b", 0, 0, 0, 6, 5, 1.4], ["b", 0.4, 0.4, 1.4, 5.2, 2.6, 2.2], ["b", 0.9, 3, 1.4, 4.2, 0.1, 1.6, "g"], ...row(6, (i) => ["c", 0.9 + i * 0.8, 4, 1.4, 0.22, 0.6, "w"])]],
-    tunnel: ["Tunnel", 0, /^(TUN|TNL|DEP)/, /tunnel/i, 8.5, 4.5, 4.6, [["b", 0, 0, 0, 8.5, 4.5, 1.2], ["b", 0.5, 0.3, 1.2, 2, 3.9, 2], ["b", 2.5, 0.3, 1.2, 3.5, 3.9, 2.8], ["b", 6, 0.3, 1.2, 2, 3.9, 2], ["c", 3.4, 2, 4, 0.5, 1.3, "k"], ["c", 5, 2, 4, 0.5, 1.3, "k"]]],
-    autoclave: ["Autoclave", 0, /^(AUT|ACL|STER)/, /autoclave|steriliz|sterilis/i, 4.5, 5, 4.4, [["b", 0, 0, 0, 4.5, 5, 4.2], ["b", 0.8, 5, 0.8, 2.9, 0.1, 2.8, "k"]]],
+    mixer: ["Mixer", 0, /^(MIX|BLEND|AGIT)/, /\bmix(er|ing)\b|blender|agitator/i, 5, 5, 5.2, [["b", 0, 0, 0, 5, 5, 0.6], ["b", 0.2, 0.2, 0.6, 1.2, 1.6, 3], ["c", 2.8, 2.7, 0.6, 1.9, 2.7], ["c", 2.8, 2.7, 3.3, 0.6, 1.3, "k"]]],
+    washer: ["Washer", 0, /^(WSH|WASH)/, /\bwash/i, 6, 5, 4, [["b", 0, 0, 0, 6, 5, 1.4], ["b", 0.4, 0.4, 1.4, 5.2, 2.6, 2.2], ["b", 0.9, 3, 1.4, 4.2, 0.1, 1.6, "g"], ...row(6, (i) => ["c", 0.9 + i * 0.8, 4, 1.4, 0.22, 0.6, "w"])]],
+    oven: ["Oven", 0, /^(OVEN|OVN|TUN|TNL|FURN|KILN|DRY)/, /\boven\b|tunnel|furnace|\bkiln\b|\bdryer\b/i, 8.5, 4.5, 4.6, [["b", 0, 0, 0, 8.5, 4.5, 1.2], ["b", 0.5, 0.3, 1.2, 2, 3.9, 2], ["b", 2.5, 0.3, 1.2, 3.5, 3.9, 2.8], ["b", 6, 0.3, 1.2, 2, 3.9, 2], ["c", 3.4, 2, 4, 0.5, 1.3, "k"], ["c", 5, 2, 4, 0.5, 1.3, "k"]]],
+    robot: ["Robot", 1, /^(ROB|RBT)/, /\brobot/i, 4.6, 5, 4.8, [["b", 0, 0, 0, 4.6, 5, 0.6], ["c", 2.1, 1.6, 0.6, 1, 1.3], ["b", 1.6, 1.1, 1.9, 1, 1, 2.1], ["b", 1.6, 1.1, 4, 1, 3, 0.7], ["c", 2.1, 3.7, 2.9, 0.28, 1.1, "k"], ["b", 1.3, 3.1, 0.6, 1.6, 1.3, 1, "w"]]],
     filler: ["Filler", 1, /^(FIL|FLR)/, /\bfill(er|ing)\b/i, 6.5, 5.5, 4.4, [["b", 0, 0, 0, 6.5, 5.5, 1.2], ["b", 0.4, 0.4, 1.2, 1.4, 1.4, 3], ["b", 0.4, 0.4, 4.2, 5.6, 1.2, 0.6], ...row(5, (i) => ["c", 2.4 + i * 0.8, 1.1, 2.7, 0.1, 1.5, "k"]), ["c", 1.6, 3.7, 1.2, 1.1, 1.5, "w"], ...row(5, (i) => ["c", 3.4 + i * 0.65, 3.8, 1.2, 0.22, 0.7, "w"])]],
-    isolator: ["Isolator", 1, /^(RAB|ISO)/, /\brabs\b|isolator|glove/i, 3.6, 6, 4.8, [["b", 0, 0, 0, 3.6, 6, 1], ["b", 0.2, 0.2, 1, 3.2, 5.6, 3, "g"], ["b", 0, 0, 4, 3.6, 6, 0.7]]],
-    capper: ["Capper", 1, /^(CAP(?!A)|CRIMP)/, /\bcapper|crimp/i, 4, 4.6, 4.8, [["b", 0, 0, 0, 4, 4.6, 1.2], ["c", 2, 2, 1.2, 1.4, 1.2], ["c", 2, 2, 2.4, 0.5, 1, "k"], ["c", 2, 2, 3.4, 1.2, 0.8]]],
-    dryer: ["Freeze dryer", 1, /^(LYO|FRZ)/, /freeze.?dr|lyo/i, 6, 5.5, 5, [["b", 0, 0, 0, 6, 5.5, 4.6], ["b", 1, 5.5, 0.9, 4, 0.1, 3, "g"], ["c", 1.3, 1.2, 4.6, 0.6, 0.8, "k"]]],
-    inspection: ["Inspection", 2, /^(INS|AVI|VIS)/, /inspection|camera/i, 7, 5, 4.6, [["b", 0, 0, 0, 7, 5, 1.2], ["b", 0.4, 0.4, 1.2, 3, 3.6, 2.6], ["b", 4, 0.8, 1.2, 2.6, 2.6, 1.6], ["b", 1.2, 4, 1.8, 1.4, 0.1, 1.2, "k"], ["b", 5.2, 3.7, 0, 1.5, 1.6, 2, "w"]]],
+    capper: ["Capper", 1, /^(CAP(?!A))/, /\bcapper/i, 4, 4.6, 4.8, [["b", 0, 0, 0, 4, 4.6, 1.2], ["c", 2, 2, 1.2, 1.4, 1.2], ["c", 2, 2, 2.4, 0.5, 1, "k"], ["c", 2, 2, 3.4, 1.2, 0.8]]],
+    labeller: ["Labeller", 1, /^(LAB|LBL)/, /\blabel/i, 4.6, 4.6, 4.4, [["b", 0, 0, 0, 4.6, 4.6, 1.2], ["b", 0.3, 0.3, 1.2, 1.5, 1.5, 2.8], ["c", 3.1, 1.3, 1.2, 1.05, 0.9, "w"], ["c", 3.1, 1.3, 2.1, 0.4, 0.8, "k"], ...row(4, (i) => ["c", 0.8 + i * 1, 3.7, 1.2, 0.26, 0.8, "w"])]],
+    packer: ["Packer", 1, /^(PACK|PKG|CART|PAL)/, /carton|pallet|packer|packing/i, 6, 4.5, 3.6, [["b", 0, 0, 0, 6, 4.5, 1.2], ["b", 0.4, 0.5, 1.2, 2.4, 3.2, 2.2], ...row(3, (i) => ["b", 3.3 + i * 0.85, 1.6, 1.2, 0.6, 1.2, 0.8, "w"])]],
+    sorter: ["Sorter", 2, /^(SORT|SRT)/, /\bsort(er|ing)\b/i, 7.5, 5, 4.2, [["b", 0, 0.4, 0, 7.5, 2.2, 1.2], ["b", 2.2, 0, 1.2, 1.3, 3, 2.8], ["b", 2.5, 3, 1.9, 0.7, 0.1, 1, "k"], ...row(3, (i) => ["b", 0.4 + i * 2.4, 3.2, 0, 1.8, 1.6, 1.1, "w"]), ...row(3, (i) => ["b", 4.1 + i * 1.1, 1, 1.2, 0.7, 0.8, 0.6, "w"])]],
+    inspection: ["Inspection", 2, /^(INS|VIS|CAM)/, /inspection|camera/i, 7, 5, 4.6, [["b", 0, 0, 0, 7, 5, 1.2], ["b", 0.4, 0.4, 1.2, 3, 3.6, 2.6], ["b", 4, 0.8, 1.2, 2.6, 2.6, 1.6], ["b", 1.2, 4, 1.8, 1.4, 0.1, 1.2, "k"], ["b", 5.2, 3.7, 0, 1.5, 1.6, 2, "w"]]],
     conveyor: ["Conveyor", 2, /^(CONV|CNV|ACC)/, /conveyor|accumulation/i, 7.5, 5, 2.4, [["b", 0, 1, 0, 7.5, 0.3, 1], ["b", 0, 3.5, 0, 7.5, 0.3, 1], ["b", 0, 0.8, 1, 7.5, 3.2, 0.35], ...row(3, (j) => row(9, (i) => ["c", 0.6 + i * 0.78, 1.4 + j * 0.95, 1.35, 0.24, 0.7, "w"])).flat()]],
-    packer: ["Packer", 2, /^(PACK|PKG|CART|LAB|LBL|PAL)/, /label|carton|pallet|packer|packing/i, 6, 4.5, 3.6, [["b", 0, 0, 0, 6, 4.5, 1.2], ["b", 0.4, 0.5, 1.2, 2.4, 3.2, 2.2], ...row(3, (i) => ["b", 3.3 + i * 0.85, 1.6, 1.2, 0.6, 1.2, 0.8, "w"])]],
-    tank: ["Tank", 3, /^(WFI|PW|TK|TNK|TANK|VES|REA|BIO|MIX|CIP)/, /\btank|vessel|reactor|water|\bwfi\b/i, 3.6, 3.6, 5.4, [["c", 1.8, 1.8, 0, 1.6, 4.2], ["c", 1.8, 1.8, 4.2, 0.5, 0.6, "k"]]],
-    air: ["Air system", 3, /^(CDA|AIR|AHU|HVAC|COMP)/, /\bair\b|compressor|hvac/i, 3.6, 4, 3.6, [["b", 0, 0, 0, 3.6, 4, 0.4], ["b", 0.3, 0.3, 0.4, 2.9, 1.8, 2.6], ["c", 1.8, 3, 0.4, 0.8, 2]]],
+    tank: ["Tank", 3, /^(BOIL|CHIL|TK|TNK|TANK|VES|REA|WATER)/, /\btank|vessel|reactor|boiler|chiller|water/i, 3.6, 3.6, 5.4, [["c", 1.8, 1.8, 0, 1.6, 4.2], ["c", 1.8, 1.8, 4.2, 0.5, 0.6, "k"]]],
+    air: ["Air system", 3, /^(AIR|AHU|HVAC|COMP)/, /\bair\b|compressor|hvac/i, 3.6, 4, 3.6, [["b", 0, 0, 0, 3.6, 4, 0.4], ["b", 0.3, 0.3, 0.4, 2.9, 1.8, 2.6], ["c", 1.8, 3, 0.4, 0.8, 2]]],
     gas: ["Gas supply", 3, /^(N2|O2|CO2|NIT|GAS)/, /nitrogen|oxygen|\bgas\b/i, 3, 3.6, 5, [["c", 0.8, 0.8, 0, 0.65, 4], ["c", 2.2, 0.8, 0, 0.65, 4], ["c", 0.8, 2.3, 0, 0.65, 4], ["c", 2.2, 2.3, 0, 0.65, 4]]],
     machine: ["Machine", 4, /^$/, /^$/, 4.4, 4.4, 3.8, [["b", 0, 0, 0, 4.4, 4.4, 1], ["b", 0.4, 0.4, 1, 3.6, 2.4, 2.6], ["b", 0.9, 2.8, 1.6, 1.4, 0.1, 1.2, "k"]]],
   };
@@ -29,7 +30,7 @@ const Plant = (() => {
 
   const split = (tag) => tag.toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
 
-  // The part of each tag that says which machine it is: "FIL3" in FIL3_NEEDLE_BLOCK, "FILLER 2" in FILLER_2_DOOR,
+  // The part of each tag that says which machine it is: "PACK3" in PACK3_INFEED_JAM, "FILLER 2" in FILLER_2_DOOR,
   // or the number series for instrument tags such as TT-4012, where the letters only say what is measured.
   function keys(tags) {
     let parts = tags.map(split);

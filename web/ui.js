@@ -9,7 +9,7 @@ const UI = (() => {
   const calm = matchMedia("(prefers-reduced-motion: reduce)"), small = matchMedia("(max-width: 760px)");
   const middle = (a) => a.sort((x, y) => x - y)[a.length >> 1];
   const LABEL = Review.LABEL;
-  const EXAMPLE = ["WSH1_A", "TUN1_A", "FIL1_A", "RAB1_A", "CAP1_A", "INS1_A", "CONV1_A", "PACK1_A", "WFI_A", "N2_A", "CDA_A"];
+  const EXAMPLE = ["MIX1_A", "OVEN1_A", "PACK1_A", "ROB1_A", "LAB1_A", "SORT1_A", "CONV1_A", "INS1_A", "BOILER_A", "GAS_A", "AIR_A"];
 
   let file = null, d = null, base = null, now = null, days = 0, first = 0, share = 0, facts = [];
   let plant = Plant.from(EXAMPLE.map((tag, i) => ({ tag, message: "", count: 11 - i })));
@@ -334,7 +334,7 @@ const UI = (() => {
     const mark = { ok: "OK", warn: "Watch", bad: "Too high", na: "" };
     frame("For the alarm review", `${k.length ? `<div class="two"><div><b>${a}</b><span class="mute">alarms a day now</span></div><div class="a"><b>${b}</b><span class="mute">with your changes</span></div></div>
       <ol class="li">${k.map((i) => item(i, `${does(i)}. ${decided[i].why}`, tone(i))).join("")}</ol>
-      <p class="mute">Calculated by replaying the log. Not a safety assessment. Changes go through change control.</p>
+      <p class="mute">Calculated by replaying the log. Not a safety assessment. Changes follow your site's own process.</p>
       <button class="go" id="pack-open">Open the review pack</button><button class="alt wide" id="copy">Copy as text</button>` : '<p class="say">Nothing decided yet. Pick what to do for an alarm and it shows up here, with who decided and why.</p><button class="go" id="start">Show what to fix first</button>'}
       ${log.length ? `<details><summary>Decision record (${log.length})</summary><ul class="rec">${log.slice().reverse().map((x) => `<li><b>${esc(x.tag)}</b><span>Was: ${esc(x.from)}</span><span>Now: ${esc(x.to)}</span><span>${esc(x.why)}</span><small>${esc(x.who)}${x.role ? `, ${esc(x.role)}` : ""}, ${esc(Review.when(x.at))}</small></li>`).join("")}</ul>
         <p>${file.sample ? "Made-up data is not kept." : "Kept in this browser only."} Names are typed in, so this is a working record and not an audit trail.</p><button class="alt" id="wipe">Clear this review</button></details>` : ""}
@@ -351,7 +351,7 @@ const UI = (() => {
       const button = e.currentTarget;
       const lines = [`Alarm review, ${file.start} to ${file.end}${file.sample ? " (made-up data)" : ""}`, "", `Alarms a day: ${a} now, ${b} with the proposed changes`, "",
         ...k.map((i, j) => { const x = decided[i]; return `${j + 1}. ${text(i)} (${d.tags[i].tag}), ${num(d.tags[i].count)} alarms\n   ${does(i)}${x.choice === "change" ? `, ${num(d.tags[i].count)} to ${num(now.counts[i])}` : ""}\n   At risk: ${Review.RISK[x.risk][0]}${x.act ? `, act within: ${Review.ACT[x.act][0].toLowerCase()}` : ""}\n   Why: ${x.why} (${x.who}${x.role ? `, ${x.role}` : ""}, ${Review.when(x.at)})`; }),
-        "", "Calculated by replaying the log in AlarmLens, which is not a validated system. Not a safety assessment. Changes go through change control."];
+        "", "Calculated by replaying the log in AlarmLens, which is not a certified tool. Not a safety assessment. Changes follow your site's own process."];
       try { await navigator.clipboard.writeText(lines.join("\n")); button.textContent = "Copied"; } catch { button.textContent = "Copy was blocked"; }
       setTimeout(() => { button.textContent = "Copy as text"; }, 1800);
     };
@@ -491,7 +491,7 @@ const UI = (() => {
     el("hud").querySelector(".go").onclick = () => go({ ...NONE, panel: "list" });
     if (el("h-notes")) el("h-notes").onclick = () => go({ ...NONE, panel: "log" });
     el("about").innerHTML = `<p class="say">Now open: <b>${esc(r.name)}</b>${r.sample ? ", made-up data" : ""}. ${num(r.activations)} alarm${r.activations === 1 ? "" : "s"} from ${r.start} to ${r.end}.</p>${r.notes.map((n) => `<p class="care">${esc(n)}</p>`).join("")}<h3>Open another log</h3>`;
-    el("foot").textContent = `${r.sample ? "Made-up data. " : ""}Machines are guessed from alarm names. Not a validated system.`;
+    el("foot").textContent = `${r.sample ? "Made-up data. " : ""}Machines are guessed from alarm names. Not a certified tool.`;
     el("again").hidden = false;
     cam = null; enter();
   }
@@ -525,7 +525,7 @@ const UI = (() => {
   el("hud").innerHTML = '<p>See which machines cause the alarm noise.</p><div class="pair"><button class="go" id="h-open">Open an alarm log</button><button class="quiet" data-sample="alarm_log_sample.csv">Try made-up data</button><button class="quiet" data-tour>Watch the 2 minute tour</button></div>';
   el("h-open").onclick = () => go({ ...NONE, panel: "log" });
   build(); enter();
-  el("validate").innerHTML = Review.validateList() + "<h3>Read more</h3>" + Review.sourceList();
+  el("checks").innerHTML = Review.checkList() + "<h3>Read more</h3>" + Review.sourceList();
 
   // What the guided tour (tour.js) needs to drive the same window.
   const tour = { ready: () => !!d, go, toAlarm, toPlant, openPack, closePack, NONE, el,

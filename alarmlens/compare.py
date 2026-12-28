@@ -95,7 +95,7 @@ def render_compare(a_before, a_after, rows, reduced, increased, gone, new,
             + f". Alarm load {load['before']} → {load['after']} per day.")
     chips = lambda xs: ("".join(f'<span class="chip">{_e(x)}</span>' for x in xs)
                         if xs else '<p class="none">None.</p>')
-    banner = ('<p class="sample">Sample data: two fictional logs for the same fictional filling line. '
+    banner = ('<p class="sample">Sample data: two fictional logs for the same fictional packing line. '
               'Not from any real plant.</p>') if sample else ""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
